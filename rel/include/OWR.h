@@ -3,7 +3,7 @@
 #include "visibility.h"
 #include <AP/rel_patch_definitions.h>
 #include <gc/OSModule.h>
-#include <gc/OS.h>
+#include <gc/os.h>
 #include <gc/types.h>
 #include <StateManager.h>
 #include <ttyd/battle_database_common.h>
