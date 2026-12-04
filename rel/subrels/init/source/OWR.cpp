@@ -955,10 +955,10 @@ namespace mod::owr
         auto randBellCost = []() -> int8_t
         {
             static const int cum[7] = {1, 3, 7, 11, 15, 18, 20};
-            int r = irand(20);
+            int ur = irand(20);
             for (int i = 0; i < 7; i++)
             {
-                if (r < cum[i])
+                if (ur < cum[i])
                     return static_cast<int8_t>(i);
             }
             return 6; // unreachable, defensive
