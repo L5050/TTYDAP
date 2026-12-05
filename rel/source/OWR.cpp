@@ -4351,7 +4351,7 @@ namespace mod::owr
     {
         updateRtaTimer();
         updatePaperModePersistence();
-        boss_preview::Update();
+        //boss_preview::Update();
         mod::field_enemy::Update();
         client_teleport::Update();
 
