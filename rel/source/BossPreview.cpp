@@ -30,35 +30,34 @@ namespace mod::boss_preview
         constexpr int kBlooperEncounter = 19;
         constexpr int kGoldenFuzzyEncounter = 4;
         constexpr uint8_t kHooktail = 0x17;
-        // NPC names in the game use Shift-JIS, regardless of source encoding.
-        constexpr char kHooktailNpcName[] = "\x83\x53\x83\x93\x83\x6f\x83\x6f";
-        constexpr char kBlooperNpcName[] = "\x83\x51\x83\x62\x83\x5c\x81\x5b";
-        constexpr char kGoldenFuzzyNpcName[] = "\x83\x53\x81\x5b\x83\x8b\x83\x68\x83\x60\x83\x87\x83\x8d\x83\x7b\x83\x93";
-        constexpr char kSirensNpcName[] = "\x83\x7d\x83\x57\x83\x87\x83\x8a\x83\x93";
-        constexpr char kMarilynNpcName[] = "\x83\x7d\x83\x8a\x83\x8a\x83\x93";
-        constexpr char kVivianNpcName[] = "\x83\x72\x83\x72\x83\x41\x83\x93";
-        constexpr char kMagnusNpcName[] = "\x83\x7b\x83\x58\x83\x8d\x83\x7b\x83\x62\x83\x67";
-        constexpr char kMagnusEmblemNpcName[] = "\x83\x7b\x83\x58\x83\x8d\x83\x7b\x83\x62\x83\x67\x83\x6f\x83\x63";
-        constexpr char kMagnusCockpitNpcName[] = "\x83\x7b\x83\x58\x83\x8d\x83\x7b\x83\x62\x83\x67\x83\x7d\x83\x8b";
-        constexpr char kRawkNpcName[] = "\x93\x47\x82\x50";
-        constexpr char kGrubbaNpcName[] = "\x83\x7d\x83\x62\x83\x60\x83\x87\x83\x4b\x83\x93\x83\x58";
-        constexpr char kNormalGrubbaNpcName[] = "\x83\x4b\x83\x93\x83\x58";
-        constexpr char kDooplissNpcName[] = "\x83\x89\x83\x93\x83\x79\x83\x8b";
-        constexpr char kFakeMarioNpcName[] = "\x82\xc9\x82\xb9\x83\x7d\x83\x8a\x83\x49";
-        constexpr char kAtomicBooNpcName[] = "\x83\x41\x83\x67\x83\x7e\x83\x62\x83\x4e\x83\x65\x83\x8c\x83\x54";
+        constexpr char kHooktailNpcName[] = "ゴンババ";
+        constexpr char kBlooperNpcName[] = "ゲッソー";
+        constexpr char kGoldenFuzzyNpcName[] = "ゴールドチョロボン";
+        constexpr char kSirensNpcName[] = "マジョリン";
+        constexpr char kMarilynNpcName[] = "マリリン";
+        constexpr char kVivianNpcName[] = "ビビアン";
+        constexpr char kMagnusNpcName[] = "ボスロボット";
+        constexpr char kMagnusEmblemNpcName[] = "ボスロボットバツ";
+        constexpr char kMagnusCockpitNpcName[] = "ボスロボットマル";
+        constexpr char kRawkNpcName[] = "敵１";
+        constexpr char kGrubbaNpcName[] = "マッチョガンス";
+        constexpr char kNormalGrubbaNpcName[] = "ガンス";
+        constexpr char kDooplissNpcName[] = "ランペル";
+        constexpr char kFakeMarioNpcName[] = "にせマリオ";
+        constexpr char kAtomicBooNpcName[] = "アトミックテレサ";
         constexpr const char *kFakePartnerNames[] = {
-            "\x83\x4e\x83\x8a\x83\x58\x83\x60\x81\x5b\x83\x6b", "\x83\x6d\x83\x52\x83\x5e\x83\x8d\x83\x45", "\x83\x4e\x83\x89\x83\x45\x83\x5f", "\x83\x88\x83\x62\x83\x56\x81\x5b",
+            "クリスチーヌ", "ノコタロウ", "クラウダ", "ヨッシー",
         };
-        constexpr char kCortezNpcName[] = "\x83\x52\x83\x8b\x83\x65\x83\x58";
-        constexpr char kCrumpNpcName[] = "\x91\xe6\x8e\x4f\x90\xa8\x97\xcd\x8a\xb2\x95\x94";
-        constexpr char kMagnus2NpcName[] = "\x83\x8d\x83\x7b\x83\x62\x83\x67";
-        constexpr char kGloomtailNpcName[] = "\x83\x7b\x83\x93\x83\x6f\x83\x6f";
-        constexpr char kGrodusNpcName[] = "\x83\x56\x83\x85\x83\x8a\x83\x87\x81\x5b";
-        constexpr char kBowserNpcName[] = "\x83\x4e\x83\x62\x83\x70";
-        constexpr char kKammyNpcName[] = "\x83\x6f\x83\x6f";
-        constexpr char kBlackPeachNpcName[] = "\x83\x75\x83\x89\x83\x62\x83\x4e\x83\x73\x81\x5b\x83\x60";
-        constexpr char kQueenNpcName[] = "\x89\x65\x82\xcc\x8f\x97\x89\xa4";
-        constexpr char kFakeNpcName[] = "\x82\xc9\x82\xb9";
+        constexpr char kCortezNpcName[] = "コルテス";
+        constexpr char kCrumpNpcName[] = "第三勢力幹部";
+        constexpr char kMagnus2NpcName[] = "ロボット";
+        constexpr char kGloomtailNpcName[] = "ボンババ";
+        constexpr char kGrodusNpcName[] = "シュリョー";
+        constexpr char kBowserNpcName[] = "クッパ";
+        constexpr char kKammyNpcName[] = "ババ";
+        constexpr char kBlackPeachNpcName[] = "ブラックピーチ";
+        constexpr char kQueenNpcName[] = "影の女王";
+        constexpr char kFakeNpcName[] = "にせ";
         struct Scene
         {
             const char *room;
@@ -87,7 +86,7 @@ namespace mod::boss_preview
             {"las_28", kBowserNpcName, 11, 0x90},
             {"las_29", kBlackPeachNpcName, 13, 0x94},
             {"las_29", kBlackPeachNpcName, 14, 0x95},
-            {"jon_06", "\x93\x47", 8, 0xab},
+            {"jon_06", "敵", 8, 0xab},
         };
         int sEncounter = -1;
         bool sSmorgFormed = false;
@@ -99,65 +98,70 @@ namespace mod::boss_preview
             for (const auto &scene : kScenes)
                 if (std::strcmp(room, scene.room) == 0)
                 {
-                    if (scene.encounter == 8)
-                    {
-                        if (ttyd::swdrv::swByteGet(1321) != 99 || ttyd::swdrv::swGet(5085)) continue;
-                    }
-                    else if (scene.encounter == 9)
-                    {
-                        if (ttyd::swdrv::swByteGet(1708) != 8) continue;
-                    }
-                    else if (scene.encounter == 10)
-                    {
-                        if (ttyd::swdrv::swGet(6072)) continue;
-                    }
-                    else if (scene.encounter >= 11 && scene.encounter <= 14)
-                    {
-                        if (sPalaceEncounter != scene.encounter) continue;
-                    }
-                    else if (scene.encounter == 0)
-                    {
-                        if (ttyd::swdrv::swByteGet(1707) >= 16) continue;
-                    }
-                    else if (scene.encounter == 18)
-                    {
-                        if (ttyd::swdrv::swByteGet(1706) != 35) continue;
-                    }
-                    else if (scene.encounter == 17)
-                    {
-                        const int story = ttyd::swdrv::swByteGet(1717);
-                        if (story != 9 && story != 10) continue;
-                    }
-                    else if (scene.encounter == 16)
-                    {
-                        const int story = ttyd::swdrv::swByteGet(1717);
-                        if (story != 16 && story != 17) continue;
-                    }
-                    else if (scene.encounter == 7)
-                    {
-                        if (ttyd::swdrv::swByteGet(1715) >= 2) continue;
-                    }
-                    else if (scene.encounter == 6)
-                    {
-                        if (ttyd::swdrv::swByteGet(1715) != 5) continue;
-                    }
-                    else if (scene.encounter == 5)
-                    {
-                        if (ttyd::swdrv::swByteGet(1716) < 2) continue;
-                    }
-                    else if (scene.encounter == 21)
-                    {
-                        // The previous match result can survive into Grubba's scene.
-                        const int story = ttyd::swdrv::swByteGet(1703);
-                        if (story == 19 || story == 20) continue;
-                        if (ttyd::swdrv::swByteGet(501) != 0 ||
-                            !(ttyd::swdrv::swGet(2388) || ttyd::swdrv::swGet(2389) || ttyd::swdrv::swGet(2383)))
-                            continue;
-                    }
-                    else if (scene.encounter == 20)
-                    {
-                        const int story = ttyd::swdrv::swByteGet(1703);
-                        if (story != 19 && story != 20) continue;
+                    switch (scene.encounter) {
+                        case 8:
+                            if (ttyd::swdrv::swByteGet(1321) != 99 || ttyd::swdrv::swGet(5085)) 
+                                continue;
+                            break;
+                        case 9:
+                            if (ttyd::swdrv::swByteGet(1708) != 8) 
+                                continue;
+                            break;
+                        case 10:
+                            if (ttyd::swdrv::swGet(6072)) 
+                                continue;
+                            break;
+                        case 11 ... 14:
+                            if (sPalaceEncounter != scene.encounter) 
+                                continue;
+                            break;
+                        case 0:
+                            if (ttyd::swdrv::swByteGet(1707) >= 16) 
+                                continue;
+                            break;
+                        case 18:
+                            if (ttyd::swdrv::swByteGet(1706) != 35) 
+                                continue;
+                            break;
+                        case 17:
+                        {
+                            const int story = ttyd::swdrv::swByteGet(1717);
+                            if (story != 9 && story != 10) 
+                                continue;
+                            break;
+                        }
+                        case 16:
+                        {
+                            const int story = ttyd::swdrv::swByteGet(1717);
+                            if (story != 16 && story != 17) 
+                                continue;
+                        }
+                        case 7:
+                            if (ttyd::swdrv::swByteGet(1715) >= 2) 
+                                continue;
+                        case 6:
+                            if (ttyd::swdrv::swByteGet(1715) != 5) 
+                                continue;
+                        case 5:
+                            if (ttyd::swdrv::swByteGet(1716) < 2) 
+                                continue;
+                        case 21:
+                        {
+                            // The previous match result can survive into Grubba's scene.
+                            const int story = ttyd::swdrv::swByteGet(1703);
+                            if (story == 19 || story == 20) 
+                                continue;
+                            if (ttyd::swdrv::swByteGet(501) != 0 || !(ttyd::swdrv::swGet(2388) || ttyd::swdrv::swGet(2389) || ttyd::swdrv::swGet(2383))) 
+                                continue;
+                            break;
+                        }
+                        case 20:
+                        {
+                            const int story = ttyd::swdrv::swByteGet(1703);
+                            if (story != 19 && story != 20) 
+                                continue;
+                            break;
+                        }
                     }
                     return &scene;
                 }
@@ -188,7 +192,8 @@ namespace mod::boss_preview
                 // The opening line is spoken from offscreen, before Beldam
                 // emerges. Keep its native camera and text anchor until then.
                 const auto *npc = ::npcNameToPtr_NoAssert(scene->npcName);
-                if (!npc || npc->position.y < -10.0f) return false;
+                if (!npc || npc->position.y < -10.0f) 
+                    return false;
             }
             return scene && (scene->encounter != 0 || sMagnus2Revealed) && (scene->encounter != 18 || sSmorgFormed) && (scene->encounter != 23 ||
                 (ttyd::swdrv::swByteGet(1702) >= 13 && ttyd::swdrv::swByteGet(1712) <= 2));
@@ -207,6 +212,7 @@ namespace mod::boss_preview
             if (!scene) return nullptr;
             return ::npcNameToPtr_NoAssert(scene->npcName);
         }
+
         int32_t sPreviewPose = -1;
         int32_t sSourcePose = -1;
         uint8_t sEnemyId = 0;
@@ -232,13 +238,11 @@ namespace mod::boss_preview
             bool talking = false;
             float rowOffset = 0.0f;
             float scale = 1.0f;
-        };
-        ExtraVisual sExtras[5];
+        } sExtras[5];
         int sExtraCount = 0;
         int sCockpitGroup = -1;
         struct SmorgChain { int start = -1; int end = -1; };
         SmorgChain sSmorgChains[47];
-
 
         constexpr const char *kSmorgChains[47][2] = {
             {"joint_00", "jointdai1_A01"},
@@ -292,34 +296,51 @@ namespace mod::boss_preview
 
         const char *IdlePose(const BattleUnitKindPart &part)
         {
-            if (!part.pose_table) return nullptr;
+            if (!part.pose_table) 
+                return nullptr;
             // Pose 1 is the sleep/status pose; 28 is the normal standing pose.
             for (auto *entry = part.pose_table; entry->name; ++entry)
-                if (entry->id == 28) return entry->name;
+                if (entry->id == 28) 
+                    return entry->name;
             return nullptr;
         }
 
+        struct TalkPoseEntry {
+            const char *pModelName;
+            const char *pTalkPoseName;
+            int n;
+        };
+        const TalkPoseEntry gTalkPoseTable[] = {
+            { "c_gesso", nullptr, -1 },
+            { "c_gonbaba", "GNB_T_1", 9 },
+            { "c_vivian", "PTR_T_1", -1 },
+            { "c_majyorin", "MJR_T_1", -1 },
+            { "c_maririn", "MRR_T_1", -1 },
+            { "c_koopa", "KPA_T_1", -1 },
+            { "c_mario", "EM_T_1", -1 },
+            { "c_chorobon_k", "CBN_T_1", -1 },
+            { "c_korutesu3", "KRT_T_2", -1 },
+            { "c_b_peach_b", "KRT_T_1", -1 },
+            { "c_q_kage_f", "KRT_T_1", -1 },
+            { "c_mb_robo_", "MGN_T_1", 10 },
+            { "c_kamek_bb", "T_2", -1 },
+            { "c_q_kage_b", nullptr, -1 },
+            { "c_q_kage_h", nullptr, -1 },
+            { "c_b_hand", nullptr, -1 },
+            { "c_n_moa_a", nullptr, -1 },
+        };
+
         const char *TalkPose(const char *model)
         {
-            // Use the native model's talking pose, including its animation prefix.
-            if (std::strcmp(model, "c_gesso") == 0) return nullptr;
-            if (std::strncmp(model, "c_gonbaba", 9) == 0) return "GNB_T_1";
-            if (std::strcmp(model, "c_vivian") == 0) return "PTR_T_1";
-            if (std::strcmp(model, "c_majyorin") == 0) return "MJR_T_1";
-            if (std::strcmp(model, "c_maririn") == 0) return "MRR_T_1";
-            if (std::strcmp(model, "c_koopa") == 0) return "KPA_T_1";
-            if (std::strcmp(model, "c_mario") == 0) return "EM_T_1";
-            if (std::strcmp(model, "c_chorobon_k") == 0) return "CBN_T_1";
-            if (std::strcmp(model, "c_korutesu3") == 0) return "KRT_T_2";
-            if (std::strcmp(model, "c_b_peach_b") == 0 ||
-                std::strcmp(model, "c_q_kage_f") == 0) return "KRT_T_1";
-            if (std::strncmp(model, "c_mb_robo_", 10) == 0) return "MGN_T_1";
-            if (std::strcmp(model, "c_kamek_bb") == 0) return "T_2";
-            // Static attachments have no mouth/talking animation.
-            if (std::strcmp(model, "c_q_kage_b") == 0 ||
-                std::strcmp(model, "c_q_kage_h") == 0 ||
-                std::strcmp(model, "c_b_hand") == 0 ||
-                std::strcmp(model, "c_n_moa_a") == 0) return nullptr;
+            for (TalkPoseEntry cur : gTalkPoseTable) {
+                if (cur.n < 0) {
+                    if (std::strcmp(cur.pModelName, model)) 
+                        return cur.pTalkPoseName;
+                } else {
+                    if (std::strncmp(cur.pModelName, model, cur.n)) 
+                        return cur.pTalkPoseName;
+                }
+            }
             return "T_1";
         }
 
@@ -334,8 +355,8 @@ namespace mod::boss_preview
         void ConfigureExtra(int index, const char *model, const char *idle, float x, float scale)
         {
             auto &extra = sExtras[index];
-            if (!model || !idle || std::strlen(model) >= sizeof(extra.model) ||
-                std::strlen(idle) >= sizeof(extra.idle)) return;
+            if (!model || !idle || std::strlen(model) >= sizeof(extra.model) || std::strlen(idle) >= sizeof(extra.idle)) 
+                return;
             std::strcpy(extra.model, model);
             std::strcpy(extra.idle, idle);
             extra.talk = TalkPose(model);
@@ -347,13 +368,16 @@ namespace mod::boss_preview
         void ConfigureCompanion(int index, uint8_t enemy, float side)
         {
             auto *kind = ttyd::battle_unit::GetUnitKindById(enemy);
-            if (!kind || !kind->parts || kind->num_parts <= 0) return;
+            if (!kind || !kind->parts || kind->num_parts <= 0) 
+                return;
+
             const auto &part = kind->parts[0];
             const float scale = kind->height > 0 ? std::clamp(140.0f / kind->height, 0.25f, 1.0f) : 1.0f;
             auto *lead = ttyd::battle_unit::GetUnitKindById(sEnemyId);
             const float leadWidth = lead ? lead->width * sVisualScale : 40.0f;
             const float width = kind->width * scale;
             const float spacing = std::max(50.0f, (leadWidth + width) * 0.5f + 30.0f);
+
             ConfigureExtra(index, part.model_name, IdlePose(part), side * spacing, scale);
             sExtras[index].talk = nullptr;
         }
@@ -362,11 +386,14 @@ namespace mod::boss_preview
         // positions (AnimPose + 0x15c/0x160) for their attached visuals.
         bool GroupPosition(int32_t pose, int group, gc::vec3 &position)
         {
-            auto *raw = reinterpret_cast<uint8_t *>(ttyd::animdrv::animPoseGetAnimPosePtr(pose));
-            if (!raw) return false;
-            const int count = *reinterpret_cast<int32_t *>(raw + 0x160);
-            auto **buffer = *reinterpret_cast<gc::vec3 ***>(raw + 0x15c);
-            if (group < 0 || group >= count || !buffer || !*buffer) return false;
+            uint8_t *raw = reinterpret_cast<uint8_t *>(ttyd::animdrv::animPoseGetAnimPosePtr(pose));
+            if (!raw) 
+                return false;
+
+            const int32_t count = *reinterpret_cast<int32_t *>(raw + 0x160);
+            gc::vec3 **buffer = *reinterpret_cast<gc::vec3 ***>(raw + 0x15c);
+            if (group < 0 || group >= count || !buffer || !*buffer) 
+                return false;
             position = (*buffer)[group];
             return __builtin_isfinite(position.x) && __builtin_isfinite(position.y) && __builtin_isfinite(position.z);
         }
@@ -376,6 +403,7 @@ namespace mod::boss_preview
             const auto *scene = CurrentScene();
             if (!scene || scene->encounter != 13 || position.y < -100.0f)
                 return position;
+
             ttyd::hitdrv::HitCheckQuery query = {};
             query.targetPosition = position;
             query.targetPosition.y += 30.0f;
@@ -401,8 +429,7 @@ namespace mod::boss_preview
 
         bool HasGhostTail(const char *model)
         {
-            return std::strcmp(model, "c_vivian") == 0 || std::strcmp(model, "c_majyorin") == 0 ||
-                   std::strcmp(model, "c_maririn") == 0;
+            return std::strcmp(model, "c_vivian") == 0 || std::strcmp(model, "c_majyorin") == 0 || std::strcmp(model, "c_maririn") == 0;
         }
 
 
@@ -465,10 +492,12 @@ namespace mod::boss_preview
 
         void Reset()
         {
-            for (auto &extra : sExtras) extra = ExtraVisual{};
+            for (ExtraVisual &extra : sExtras) 
+                extra = ExtraVisual{};
             sExtraCount = 0;
             sCockpitGroup = -1;
-            for (auto &chain : sSmorgChains) chain = SmorgChain{};
+            for (SmorgChain &chain : sSmorgChains) 
+                chain = SmorgChain{};
             sPreviewPose = -1;
             sSourcePose = -1;
             sEnemyId = 0;
@@ -494,8 +523,10 @@ namespace mod::boss_preview
             gc::vec3 cameraPosition;
             std::memcpy(&cameraPosition, static_cast<uint8_t *>(camGetPtr(4)) + 0x0c, sizeof(cameraPosition));
             gc::vec3 facing = {cameraPosition.x - position.x, 0.0f, cameraPosition.z - position.z};
-            if (facing.x == 0.0f && facing.z == 0.0f) facing.z = 1.0f;
+            if (facing.x == 0.0f && facing.z == 0.0f) 
+                facing.z = 1.0f;
             gc::mtx::PSVECNormalize(&facing, &facing);
+            
             // The Sirens are approached from the right. Paper models must
             // flip horizontally while keeping their front/depth layers toward
             // the camera; a half turn exposes their rear artwork. This applies
@@ -508,15 +539,21 @@ namespace mod::boss_preview
                 facing.z = -facing.z;
             }
             gc::mat3x4 visual = {};
-            visual.a[0] = facing.z * scale; visual.a[2] = facing.x * scale;
+            visual.a[0] = facing.z * scale;
+            visual.a[2] = facing.x * scale;
             visual.a[5] = scale;
-            visual.a[8] = -facing.x * scale; visual.a[10] = facing.z * scale;
+            visual.a[8] = -facing.x * scale;
+            visual.a[10] = facing.z * scale;
+
             if (mirrorPaper)
             {
                 visual.a[0] = -visual.a[0];
                 visual.a[8] = -visual.a[8];
             }
-            visual.a[3] = position.x; visual.a[7] = position.y; visual.a[11] = position.z;
+            visual.a[3] = position.x;
+            visual.a[7] = position.y;
+            visual.a[11] = position.z;
+
             return visual;
         }
 
@@ -531,19 +568,24 @@ namespace mod::boss_preview
         void DrawSmorg(const gc::mat3x4 &matrix, float scale)
         {
             for (int i = 0; i < sExtraCount; ++i)
-                if (sExtras[i].pose < 0) return;
+                if (sExtras[i].pose < 0) 
+                    return;
+
             // Native Smorg has separate body, three tentacle and mouth rigs.
             // Evaluate each at the same origin before reading their chain joints.
             DrawBattlePart(sPreviewPose, matrix, scale);
             for (int i = 1; i < sExtraCount; ++i)
                 DrawBattlePart(sExtras[i].pose, matrix, scale);
+
             for (int i = 0; i < 750; ++i)
             {
                 const int chainIndex = i % 47;
-                const auto &chain = sSmorgChains[chainIndex];
+                const SmorgChain &chain = sSmorgChains[chainIndex];
                 const int rig = chainIndex < 15 ? sExtras[3 - chainIndex / 5].pose : sPreviewPose;
                 gc::vec3 start, end;
-                if (!GroupPosition(rig, chain.start, start) || !GroupPosition(rig, chain.end, end)) continue;
+                if (!GroupPosition(rig, chain.start, start) || !GroupPosition(rig, chain.end, end)) 
+                    continue;
+
                 // Match the battle's chain interpolation and +/-10 unit spread.
                 // Deterministic samples avoid changing the game's random sequence.
                 uint32_t sample = static_cast<uint32_t>(i + 1) * 2654435761u;
@@ -566,22 +608,28 @@ namespace mod::boss_preview
         {
             for (int i = 0; i < sExtraCount; ++i)
             {
-                const auto &extra = sExtras[i];
-                if (extra.pose < 0) continue;
+                const ExtraVisual &extra = sExtras[i];
+                if (extra.pose < 0) 
+                    continue;
                 auto point = position;
                 if (extra.anchorParent >= 0)
                 {
                     const auto &parent = sExtras[extra.anchorParent];
-                    if (parent.pose < 0 || !GroupPosition(parent.pose, extra.anchorGroup, point)) continue;
+                    if (parent.pose < 0 || !GroupPosition(parent.pose, extra.anchorGroup, point)) 
+                        continue;
                 }
-                auto matrix = FacingMatrix(point, extra.scale);
+                gc::mat3x4 matrix = FacingMatrix(point, extra.scale);
                 gc::vec3 shifted;
-                auto offset = extra.offset;
+                gc::vec3 offset = extra.offset;
                 gc::mtx::PSMTXMultVec(&matrix, &offset, &shifted);
-                matrix.a[3] = shifted.x; matrix.a[7] = shifted.y; matrix.a[11] = shifted.z;
+                matrix.a[3] = shifted.x;
+                matrix.a[7] = shifted.y;
+                matrix.a[11] = shifted.z;
                 if (extra.mirror)
                 {
-                    matrix.a[0] = -matrix.a[0]; matrix.a[4] = -matrix.a[4]; matrix.a[8] = -matrix.a[8];
+                    matrix.a[0] = -matrix.a[0];
+                    matrix.a[4] = -matrix.a[4];
+                    matrix.a[8] = -matrix.a[8];
                 }
                 sDrawTrampoline(extra.pose, &matrix, stage, 0.0f, scale);
             }
@@ -589,64 +637,58 @@ namespace mod::boss_preview
 
         void DrawHook(int32_t pose, const gc::mat3x4 *matrix, int32_t stage, float rotation, float scale)
         {
+            const auto *scene = FindScene(_globalWorkPtr->currentMapName);
             if (CanDrawFieldPreview() && owr::gState && owr::gState->apSettings &&
                 owr::gState->apSettings->bossRandomizer &&
-                owr::gState->bossLoadouts[FindScene(_globalWorkPtr->currentMapName)->encounter].enemyIds[0] !=
-                    FindScene(_globalWorkPtr->currentMapName)->originalEnemy)
+                owr::gState->bossLoadouts[scene->encounter].enemyIds[0] != scene->originalEnemy)
             {
-                const auto *scene = FindScene(_globalWorkPtr->currentMapName);
                 // Remove the native supporting models as a group. Their scripts
                 // still run so movement, battle triggers and rewards stay intact.
                 if (SceneReady(scene))
                 {
                     const char *hidden[4] = {};
-                    if (scene->encounter == 9)
-                    {
-                        hidden[0] = kMarilynNpcName;
-                        hidden[1] = kDooplissNpcName;
-                        hidden[2] = kFakeNpcName;
-                    }
-                    else if (scene->encounter == 11)
-                    {
-                        hidden[0] = kKammyNpcName;
-                    }
-                    else if (scene->encounter == 13 || scene->encounter == 14)
-                    {
-                        hidden[0] = kQueenNpcName;
-                    }
-                    else if (scene->encounter == 23)
-                    {
-                        hidden[0] = kMarilynNpcName;
-                        hidden[1] = kVivianNpcName;
-                    }
-                    else if (scene->encounter == 15)
-                    {
-                        hidden[0] = kMagnusEmblemNpcName;
-                        hidden[1] = kMagnusCockpitNpcName;
-                    }
-                    else if (scene->encounter == 18)
-                    {
-                        hidden[0] = "moa_a";
-                        hidden[1] = "moa_b";
-                    }
-                    else if (scene->encounter == 6)
-                    {
-                        std::copy(kFakePartnerNames, kFakePartnerNames + 4, hidden);
-                    }
-                    else if (scene->encounter == 20)
-                    {
-                        // Keep normal Grubba during the machine scene, then
-                        // hide him while the transformed replacement is visible.
-                        auto *macho = ::npcNameToPtr_NoAssert(kGrubbaNpcName);
-                        if (macho && macho->position.y >= 0.0f)
-                            hidden[0] = kNormalGrubbaNpcName;
+                    switch (scene->encounter) {
+                        case 9:
+                            hidden[0] = kMarilynNpcName;
+                            hidden[1] = kDooplissNpcName;
+                            hidden[2] = kFakeNpcName;
+                            break;
+                        case 11:
+                            hidden[0] = kKammyNpcName;
+                            break;
+                        case 13 ... 14:
+                            hidden[0] = kQueenNpcName;
+                            break;
+                        case 23:
+                            hidden[0] = kMarilynNpcName;
+                            hidden[1] = kVivianNpcName;
+                            break;
+                        case 15:
+                            hidden[0] = kMagnusEmblemNpcName;
+                            hidden[1] = kMagnusCockpitNpcName;
+                            break;
+                        case 18:
+                            hidden[0] = "moa_a";
+                            hidden[1] = "moa_b";
+                            break;
+                        case 6:
+                            std::copy(kFakePartnerNames, kFakePartnerNames + 4, hidden);
+                            break;
+                        case 20:
+                            // Keep normal Grubba during the machine scene, then
+                            // hide him while the transformed replacement is visible.
+                            auto *macho = ::npcNameToPtr_NoAssert(kGrubbaNpcName);
+                            if (macho && macho->position.y >= 0.0f)
+                                hidden[0] = kNormalGrubbaNpcName;
+                            break;
                     }
                     for (const char *name : hidden)
                         if (name)
                             if (auto *part = ::npcNameToPtr_NoAssert(name))
-                                if (static_cast<int32_t>(part->poseId) == pose) return;
+                                if (static_cast<int32_t>(part->poseId) == pose) 
+                                    return;
                 }
-                auto *npc = ::npcNameToPtr_NoAssert(scene->npcName);
+                NpcEntry *npc = ::npcNameToPtr_NoAssert(scene->npcName);
                 if (SceneReady(scene) && npc && static_cast<int32_t>(npc->poseId) == pose &&
                     npc->scale.x > 0.001f && npc->scale.y > 0.001f && npc->scale.z > 0.001f)
                 {
@@ -668,11 +710,12 @@ namespace mod::boss_preview
                         sDrawTrampoline(sPreviewPose, matrix, stage, rotation, scale);
                         return;
                     }
-                    if (sEnemyId == 0x6b && stage != 1) return;
-                    auto position = VisualPosition(npc);
+                    if (sEnemyId == 0x6b && stage != 1) 
+                        return;
+                    gc::vec3 position = VisualPosition(npc);
                     if (sEnemyId == 0x6b)
                     {
-                        const auto visual = FacingMatrix(position, sVisualScale, !HasVolumeRig());
+                        const gc::mat3x4 visual = FacingMatrix(position, sVisualScale, !HasVolumeRig());
                         DrawSmorg(visual, scale);
                         return;
                     }
@@ -680,14 +723,16 @@ namespace mod::boss_preview
                     {
                         // Do not show Peach alone while the attached assets load.
                         for (int i = 0; i < sExtraCount; ++i)
-                            if (sExtras[i].pose < 0) return;
+                            if (sExtras[i].pose < 0) 
+                                return;
+
                         // Keep translucent hair and hands in the NPC's late pass,
                         // after the room and opaque body have written their depth.
                         DrawShadowQueen(position, stage, scale);
                         // Native phase 2 suspends Peach 40 units above the body.
                         position.y += 42.0f * sVisualScale;
                     }
-                    auto visual = FacingMatrix(position, sVisualScale, !HasVolumeRig());
+                    gc::mat3x4 visual = FacingMatrix(position, sVisualScale, !HasVolumeRig());
                     if (sEnemyId == 0x22 || sEnemyId == 0x79)
                     {
                         // Both Magnus battle scripts use a -55 degree base yaw.
@@ -702,15 +747,18 @@ namespace mod::boss_preview
                     if (sEnemyId != 0x95)
                         for (int i = 0; i < sExtraCount; ++i)
                         {
-                            const auto &extra = sExtras[i];
-                            if (extra.pose < 0) continue;
-                            auto extraPosition = position;
+                            const ExtraVisual &extra = sExtras[i];
+                            if (extra.pose < 0) 
+                                continue;
+                            gc::vec3 extraPosition = position;
                             if (sEnemyId == 0x22 || sEnemyId == 0x79)
                             {
-                                if (!GroupPosition(sPreviewPose, sCockpitGroup, extraPosition)) continue;
+                                if (!GroupPosition(sPreviewPose, sCockpitGroup, extraPosition)) 
+                                    continue;
                             }
-                            else extraPosition = RowPosition(position, extra.rowOffset);
-                            const auto extraMatrix = FacingMatrix(extraPosition, extra.scale, !HasVolumeRig());
+                            else 
+                                extraPosition = RowPosition(position, extra.rowOffset);
+                            const gc::mat3x4 extraMatrix = FacingMatrix(extraPosition, extra.scale, !HasVolumeRig());
                             sDrawTrampoline(extra.pose, &extraMatrix, stage, 0.0f, scale);
                         }
                     return;
@@ -722,46 +770,57 @@ namespace mod::boss_preview
 
     KEEP_FUNC bool IsBossSceneNpc(const NpcEntry *npc)
     {
-        if (!npc) return false;
+        if (!npc) 
+            return false;
+
         const char *room = ttyd::seq_mapchange::_next_map;
-        if (!room || !room[0]) return false;
+        if (!room || !room[0]) 
+            return false;
         const auto matches = [npc](const char *name) {
             return name && ::npcNameToPtr_NoAssert(name) == npc;
         };
+
         // Protect actors before scene activation, throughout transformations,
         // and after battle. Story flags and randomizer settings are irrelevant.
         for (const auto &scene : kScenes)
         {
-            if (std::strcmp(room, scene.room) != 0) continue;
-            if (matches(scene.npcName)) return true;
+            if (std::strcmp(room, scene.room) != 0) 
+                continue;
+            if (matches(scene.npcName)) 
+                return true;
             switch (scene.encounter)
             {
-            case 23:
-            case 9:
-                if (matches(kMarilynNpcName) || matches(kVivianNpcName) ||
-                    matches(kDooplissNpcName) || matches(kFakeNpcName)) return true;
-                break;
-            case 15:
-                if (matches(kMagnusEmblemNpcName) || matches(kMagnusCockpitNpcName) ||
-                    matches(kCrumpNpcName)) return true;
-                break;
-            case 20:
-                if (matches(kNormalGrubbaNpcName)) return true;
-                break;
-            case 6:
-                for (const char *name : kFakePartnerNames)
-                    if (matches(name)) return true;
-                break;
-            case 18:
-                if (matches("moa_a") || matches("moa_b")) return true;
-                break;
-            case 11:
-                if (matches(kKammyNpcName)) return true;
-                break;
-            case 13:
-            case 14:
-                if (matches(kQueenNpcName)) return true;
-                break;
+                case 23:
+                case 9:
+                    if (matches(kMarilynNpcName) || matches(kVivianNpcName) || matches(kDooplissNpcName) || matches(kFakeNpcName)) 
+                        return true;
+                    break;
+                case 15:
+                    if (matches(kMagnusEmblemNpcName) || matches(kMagnusCockpitNpcName) || matches(kCrumpNpcName)) 
+                        return true;
+                    break;
+                case 20:
+                    if (matches(kNormalGrubbaNpcName)) 
+                        return true;
+                    break;
+                case 6:
+                    for (const char *name : kFakePartnerNames)
+                        if (matches(name)) 
+                            return true;
+                    break;
+                case 18:
+                    if (matches("moa_a") || matches("moa_b")) 
+                        return true;
+                    break;
+                case 11:
+                    if (matches(kKammyNpcName)) 
+                        return true;
+                    break;
+                case 13:
+                case 14:
+                    if (matches(kQueenNpcName)) 
+                        return true;
+                    break;
             }
         }
         return false;
@@ -795,17 +854,18 @@ namespace mod::boss_preview
 
     KEEP_FUNC int32_t SceneCamera(ttyd::evtmgr::EvtEntry *evt, bool firstCall)
     {
-        auto *npc = PreviewNpc();
+        NpcEntry *npc = PreviewNpc();
         if (!Active() || UsesOriginalDragonScene() || !InPreviewRoom() || !npc ||
             (InBlooperRoom() && !sBlooperEmerged))
             return ttyd::evt_cam::evt_cam3d_evt_set(evt, firstCall);
         auto *original = evt->evtArguments;
         int32_t args[8];
         std::copy(original, original + 8, args);
+
         // Use the same world position as the renderer. Clamp only the camera's
         // target height while Hooktail's entrance script keeps the NPC hidden.
-        const auto boss = VisualPosition(npc);
-        const auto mario = ttyd::mario::marioGetPtr()->playerPosition;
+        const gc::vec3 boss = VisualPosition(npc);
+        const gc::vec3 mario = ttyd::mario::marioGetPtr()->playerPosition;
         const float halfWidth = sEnemyId == 0x21 || sEnemyId == 0x87 || sEnemyId == 0x90 || sEnemyId == 0x95 ? 100.0f : 50.0f;
         const float left = std::min(mario.x - 60.0f, boss.x - halfWidth);
         const float right = std::max(mario.x + 50.0f, boss.x + halfWidth);
@@ -818,6 +878,7 @@ namespace mod::boss_preview
         const float distance = std::max(FrontCameraRoom() ? 400.0f : 500.0f, (right - left + 100.0f) * 1.4f);
         // Look into the room from the entrance side, with a gentle downward tilt.
         const bool blooper = InBlooperRoom();
+
         args[0] = static_cast<int32_t>(x - distance * (FrontCameraRoom() ? 0.0f : (blooper ? 0.35f : 0.6f)));
         args[1] = static_cast<int32_t>(y + 85.0f);
         args[2] = static_cast<int32_t>(z + distance * (FrontCameraRoom() ? 1.0f : (blooper ? 0.94f : 0.8f)));
@@ -851,6 +912,7 @@ namespace mod::boss_preview
         auto *original = evt->evtArguments;
         int32_t args[8];
         std::copy(original, original + 8, args);
+
         // Retain the rooftop reveal's pans, tilt, durations and easing. Map its
         // leg/body/head framing to the replacement's height above the roof.
         const float targetY = ttyd::evtmgr_cmd::evtGetFloat(evt, original[4]);
@@ -860,11 +922,13 @@ namespace mod::boss_preview
         const float targetZ = ttyd::evtmgr_cmd::evtGetFloat(evt, original[5]);
         const float eyeX = ttyd::evtmgr_cmd::evtGetFloat(evt, original[0]);
         const float eyeZ = ttyd::evtmgr_cmd::evtGetFloat(evt, original[2]);
+
         // Pull back along the viewing direction so the angle stays the same.
         args[0] = static_cast<int32_t>(targetX + (eyeX - targetX) * 1.15f);
         args[1] = static_cast<int32_t>(y + (eyeY - targetY) * 1.15f);
         args[2] = static_cast<int32_t>(targetZ + (eyeZ - targetZ) * 1.15f);
         args[4] = static_cast<int32_t>(y);
+
         if (sExtraCount > 0 && eyeZ > targetZ && (eyeZ - targetZ) * 1.15f < 450.0f)
             args[2] = static_cast<int32_t>(targetZ + 450.0f);
         evt->evtArguments = args;
@@ -919,6 +983,7 @@ namespace mod::boss_preview
         auto *original = evt->evtArguments;
         int32_t args[8];
         std::copy(original, original + 8, args);
+
         // Keep vanilla's reveal, cockpit zoom and landing pan. Lower the eye
         // and target together so the movement and viewing angle stay intact.
         // Decode event floats before adjusting them; some camera coordinates
@@ -949,6 +1014,7 @@ namespace mod::boss_preview
         auto *original = evt->evtArguments;
         int32_t args[8];
         std::copy(original, original + 8, args);
+
         // Preserve the cockpit zoom and landing pan, adapting their target
         // height to the replacement as it follows the robot's scripted root.
         const float targetY = ttyd::evtmgr_cmd::evtGetFloat(evt, original[4]);
@@ -956,6 +1022,7 @@ namespace mod::boss_preview
         const float y = VisualPosition(npc).y + (targetY - npc->position.y) * sHeight / 180.0f;
         args[1] = static_cast<int32_t>(y + eyeY - targetY);
         args[4] = static_cast<int32_t>(y);
+
         if (sExtraCount > 0)
         {
             const float eyeZ = ttyd::evtmgr_cmd::evtGetFloat(evt, original[2]);
@@ -971,9 +1038,10 @@ namespace mod::boss_preview
 
     KEEP_FUNC int32_t SceneTextAnchor(ttyd::evtmgr::EvtEntry *evt, bool firstCall)
     {
-        auto *npc = PreviewNpc();
+        NpcEntry *npc = PreviewNpc();
         if (!Active() || UsesOriginalDragonScene() || !InPreviewRoom() || !npc)
             return ttyd::evt_msg::evt_msg_toge(evt, firstCall);
+
         auto *original = evt->evtArguments;
         const auto boss = VisualPosition(npc);
         int32_t args[] = {original[0], static_cast<int32_t>(boss.x),
@@ -990,10 +1058,10 @@ namespace mod::boss_preview
         if (firstCall && Active() && !UsesOriginalDragonScene() &&
             (FrontCameraRoom() || CurrentScene()->encounter == 10 || (InBlooperRoom() && sBlooperEmerged)))
         {
-            if (auto *npc = PreviewNpc())
+            if (NpcEntry *npc = PreviewNpc())
             {
                 auto *original = evt->evtArguments;
-                const auto position = VisualPosition(npc);
+                const gc::vec3 position = VisualPosition(npc);
                 int32_t anchor[] = {2, static_cast<int32_t>(position.x),
                     static_cast<int32_t>(position.y + sHeight + 15.0f), static_cast<int32_t>(position.z)};
                 evt->evtArguments = anchor;
@@ -1033,9 +1101,11 @@ namespace mod::boss_preview
         {
             if (sPreviewPose >= 0)
                 ttyd::animdrv::animPoseRelease(sPreviewPose);
-            for (auto &extra : sExtras)
-                if (extra.pose >= 0) ttyd::animdrv::animPoseRelease(extra.pose);
+            for (ExtraVisual &extra : sExtras)
+                if (extra.pose >= 0) 
+                    ttyd::animdrv::animPoseRelease(extra.pose);
             Reset();
+            
             auto *kind = ttyd::battle_unit::GetUnitKindById(enemy);
             if (!kind || !kind->parts || kind->num_parts <= 0)
                 return;
@@ -1044,6 +1114,7 @@ namespace mod::boss_preview
             if (!part.model_name || !idle || std::strlen(part.model_name) >= sizeof(sModel) ||
                 std::strlen(idle) >= sizeof(sIdle))
                 return;
+            
             std::strcpy(sModel, part.model_name);
             std::strcpy(sIdle, idle);
             // Vivian's field standing pose differs from her battle neutral pose.
@@ -1054,6 +1125,7 @@ namespace mod::boss_preview
             sHeight = kind->height > 0 ? kind->height * sVisualScale : 80.0f;
             sEnemyId = enemy;
             sEncounter = scene->encounter;
+
             if (enemy == 0x5d)
             {
                 std::strcpy(sModel, "c_korutesu3");
@@ -1120,12 +1192,13 @@ namespace mod::boss_preview
                 ttyd::animdrv::animPoseWorldPositionEvalOn(sPreviewPose);
             if (enemy == 0x22 || enemy == 0x79)
                 sCockpitGroup = ttyd::animdrv::animPoseGetGroupIdx(sPreviewPose, "locator17");
-            if (enemy == 0x6b)
+            if (enemy == 0x6b) {
                 for (int i = 0; i < 47; ++i)
                 {
                     sSmorgChains[i].start = ttyd::animdrv::animPoseGetGroupIdx(sPreviewPose, kSmorgChains[i][0]);
                     sSmorgChains[i].end = ttyd::animdrv::animPoseGetGroupIdx(sPreviewPose, kSmorgChains[i][1]);
                 }
+            }
         }
 
         sSourcePose = static_cast<int32_t>(npc->poseId);
@@ -1133,14 +1206,15 @@ namespace mod::boss_preview
         if (InBlooperRoom() && source &&
             (std::strcmp(source, "GSO_O_1") == 0 || std::strcmp(source, "GSO_O_2") == 0))
             sBlooperEmerged = true;
+        
         if ((source && std::strcmp(source, sSourceAnim) != 0) || sTalking != sWasTalking)
         {
             const char *animation = sTalking && sTalk ? sTalk : sIdle;
-            if (UsesOriginalDragonScene() && source)
+            if (UsesOriginalDragonScene() && source) {
                 animation = source;
-            else if (!sTalking && std::strcmp(sModel, "c_vivian") == 0 && source &&
-                     std::strncmp(source, "GNB_H_", 6) == 0)
+            } else if (!sTalking && std::strcmp(sModel, "c_vivian") == 0 && source && std::strncmp(source, "GNB_H_", 6) == 0) {
                 animation = std::strcmp(source, "GNB_H_1") == 0 ? "PTR_D_1" : "PTR_D_2";
+            }
             SelectAnimation(sPreviewPose, animation, sIdle);
             if (source)
             {
@@ -1149,6 +1223,7 @@ namespace mod::boss_preview
             }
             sWasTalking = sTalking;
         }
+
         if (HasGhostTail(sModel))
         {
             // Vivian's lower body is generated by the animation driver from a
@@ -1157,14 +1232,17 @@ namespace mod::boss_preview
             ttyd::animdrv::animPoseVivianMain(sPreviewPose, &ground);
         }
         ttyd::animdrv::animPoseMain(sPreviewPose);
+
         for (int i = 0; i < sExtraCount; ++i)
         {
-            auto &extra = sExtras[i];
+            ExtraVisual &extra = sExtras[i];
             if (extra.pose < 0)
             {
-                if (!ttyd::animdrv::animGroupBaseAsync(extra.model, 0, nullptr)) continue;
+                if (!ttyd::animdrv::animGroupBaseAsync(extra.model, 0, nullptr)) 
+                    continue;
                 extra.pose = ttyd::animdrv::animPoseEntry(extra.model, 0);
-                if (extra.pose < 0) continue;
+                if (extra.pose < 0) 
+                    continue;
                 SelectAnimation(extra.pose, sTalking && extra.talk ? extra.talk : extra.idle, extra.idle);
                 extra.talking = sTalking;
                 if ((enemy == 0x95 && i <= 2) || (enemy == 0x6b && i > 0))
@@ -1175,8 +1253,8 @@ namespace mod::boss_preview
             }
             if (enemy == 0x95 && extra.anchorParent >= 0 && extra.anchorGroup < 0)
             {
-                const auto &parent = sExtras[extra.anchorParent];
-                if (parent.pose >= 0)
+                const ExtraVisual &parent = sExtras[extra.anchorParent];
+                if (parent.pose >= 0) 
                     extra.anchorGroup = ttyd::animdrv::animPoseGetGroupIdx(parent.pose, "locator12");
             }
             if (extra.talking != sTalking)
@@ -1186,7 +1264,7 @@ namespace mod::boss_preview
             }
             if (HasGhostTail(extra.model))
             {
-                const auto ground = RowPosition(VisualPosition(npc), extra.rowOffset);
+                const gc::vec3 ground = RowPosition(VisualPosition(npc), extra.rowOffset);
                 ttyd::animdrv::animPoseVivianMain(extra.pose, &ground);
             }
             ttyd::animdrv::animPoseMain(extra.pose);
