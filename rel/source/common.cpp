@@ -6,10 +6,10 @@ namespace mod::common
     using ::ttyd::common::AttackParams;
     using ::ttyd::common::ItemData;
 
-    constexpr uint32_t r13 = 0x8041CF20;
+    constexpr uint32_t tblPtr = 0x8041CF20;
 
     // Header-accessible
-    const char *kNextMap = reinterpret_cast<const char *>(r13 + 0x16A8);
+    const char *kNextMap = reinterpret_cast<const char *>(tblPtr + 0x16A8);
     ItemData *kItemDataArr = reinterpret_cast<ItemData *>(0x803108A8);
     AttackParams *kSuperHammerRecoilParams = reinterpret_cast<AttackParams *>(0x80353F68);
     AttackParams *kUltraHammerRecoilParams = reinterpret_cast<AttackParams *>(0x803540E8);
@@ -39,7 +39,7 @@ namespace mod::common
     const int32_t kUltraHammerChestDespawnIdOffset = 0x3C8E4;
 
     // Save data related offsets.
-    char **kSaveDataPtr = reinterpret_cast<char **>(r13 - 0x6F50);
+    char **kSaveDataPtr = reinterpret_cast<char **>(tblPtr - 0x6F50);
     const uint32_t kCurrentMapOffset = 0x012C;
     const uint32_t kCurrentAreaOffset = 0x013C;
     const uint32_t kLoadedRelPtrOffset = 0x0160;
@@ -49,16 +49,16 @@ namespace mod::common
     const uint32_t kFilenameOffset = 0x11BC;
 
     // Pouch (Player stats / inventory) related offsets.
-    char **kPouchPtr = reinterpret_cast<char **>(r13 + 0x1BE0);
+    char **kPouchPtr = reinterpret_cast<char **>(tblPtr + 0x1BE0);
     const uint32_t kKeyItemsOffset = 0x00A0;
 
     // Battle related offsets.
-    char **kBattlePtr = reinterpret_cast<char **>(r13 + 0x1C70);
+    char **kBattlePtr = reinterpret_cast<char **>(tblPtr + 0x1C70);
     const uint32_t kBattleMenuOffset = 0x1C78;
 
     // Status window offsets.
     // TODO: Figure out what this structure actually is.
-    char **kUnknownStatusWindowStructPtr = reinterpret_cast<char **>(r13 + 0x1CCC);
+    char **kUnknownStatusWindowStructPtr = reinterpret_cast<char **>(tblPtr + 0x1CCC);
     const uint32_t kStatusWindowHeightOffset = 0x24;
 
     const char *GetCurrentArea()

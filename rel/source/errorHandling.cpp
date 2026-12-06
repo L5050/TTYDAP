@@ -263,27 +263,25 @@ static void initMapHeapError(const void *address, uint16_t inUse, bool isBattleH
         usedOrFreeString = "free";
     }
 
-#ifdef TTYD_JP
+    #ifdef TTYD_JP
     const char *format = "Map Heap (%s) corrupt at 0x%08" PRIX32 "\n";
-#else
+    #else
     // Get the battle text if checking the battle heap
     const char *currentHeap = nullptr;
-
     if (isBattleHeap)
     {
         currentHeap = "Battle ";
     }
-
     const char *format = "%sMap Heap (%s) corrupt at 0x%08" PRIX32 "\n";
-#endif
-    int32_t index = heapCorruptionInfo->getBufferIndex();
+    #endif
 
+    int32_t index = heapCorruptionInfo->getBufferIndex();
     index += snprintf(heapCorruptionInfo->initBufferEntry(index),
                       heapCorruptionInfo->getBufferSize() - index,
                       format,
-#ifndef TTYD_JP
+                      #ifndef TTYD_JP
                       currentHeap,
-#endif
+                      #endif
                       usedOrFreeString,
                       reinterpret_cast<uint32_t>(address));
 
@@ -324,8 +322,7 @@ void checkHeaps()
     const ttyd::memory::SmartWork *smartWorkPtr = ttyd::memory::_smartWorkPtr;
     void **smartStart = reinterpret_cast<void **>(&ttyd::memory::heapStart);
     void **smartEnd = reinterpret_cast<void **>(&ttyd::memory::heapEnd);
-    const uint32_t smartHeapSize = reinterpret_cast<uint32_t>(smartEnd[ttyd::memory::HEAP_SMART]) -
-                                   reinterpret_cast<uint32_t>(smartStart[ttyd::memory::HEAP_SMART]);
+    const uint32_t smartHeapSize = reinterpret_cast<uint32_t>(smartEnd[ttyd::memory::HEAP_SMART]) - reinterpret_cast<uint32_t>(smartStart[ttyd::memory::HEAP_SMART]);
 
     // Check the used entries
     const ttyd::memory::SmartAllocationData *tempChunk = smartWorkPtr->pFirstUsed;
@@ -349,10 +346,10 @@ void checkHeaps()
 
     if (addressWithError)
     {
-#ifdef TTYD_JP
+    #ifdef TTYD_JP
         initMapHeapError(addressWithError, static_cast<const ttyd::memory::MapAllocEntry *>(addressWithError)->inUse);
     }
-#else
+    #else
         initMapHeapError(addressWithError, static_cast<const ttyd::memory::MapAllocEntry *>(addressWithError)->inUse, false);
     }
 
