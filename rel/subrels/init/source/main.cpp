@@ -35,8 +35,8 @@ namespace mod
         applyGameFixes();
         applyVariousGamePatches();
 
-        if (multiplayerEnabled())
-            ghosts::Init();
+        //if (multiplayerEnabled())
+            //ghosts::Init();
 
         // Initialize typesetting early
         ttyd::fontmgr::fontmgrTexSetup();

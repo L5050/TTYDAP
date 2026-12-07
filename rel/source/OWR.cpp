@@ -2916,11 +2916,13 @@ namespace mod::owr
     // would have called the original twice and set the battle up regardless.
     KEEP_FUNC void npcSetupBattleInfoHook(::NpcEntry *npc, void *info)
     {
+      /*
         if (ghosts::g_ghostState != nullptr &&
             ghosts::g_ghostState->selfGameRole != ghosts::kGameRoleNone)
         {
             info = nullptr;
         }
+        */
         g_npcSetupBattleInfo_trampoline(npc, info);
     }
 

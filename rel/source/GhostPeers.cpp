@@ -2943,8 +2943,8 @@ namespace mod::ghosts
     KEEP_FUNC void animPoseAutoReleaseHook(int32_t group)
     {
         boss_preview::BeforeAutoRelease(group);
-        if (group == kPoseGroup && g_initialized)
-            ReleaseAllGhostPoses();
+        //if (group == kPoseGroup && g_initialized)
+            //ReleaseAllGhostPoses();
 
         if (g_animPoseAutoRelease_trampoline != nullptr)
             g_animPoseAutoRelease_trampoline(group);
