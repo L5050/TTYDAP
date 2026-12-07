@@ -63,7 +63,7 @@ namespace mod::owr
         mod::ghosts::GhostState *ghostStatePtr;    // 0x3C
         uint8_t yoshiNameBuffer[0x20];             // 0x40
         uint8_t bossStatScaling;                   // 0x60
-        uint8_t consoleMode;                       // 0x61
+        uint8_t hardMode;                       // 0x61
         uint8_t moonSpeed;                         // 0x62
         uint8_t troubles;                          // 0x63
         uint8_t bossScalingNerfs;                  // 0x64

@@ -26,6 +26,10 @@ namespace mod
 
     inline bool platformIsConsole()
     {
+        return true;
+    }
+    inline bool hardMode()
+    {
         return *reinterpret_cast<volatile uint8_t *>(0x80003281) != 0; // patcher flag: 1=console
     }
     inline bool multiplayerEnabled() { return false; }
