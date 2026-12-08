@@ -575,7 +575,7 @@ void monosiriItemCheck(int unit_id)
 
     gState->newTattle = true;
     ttyd::battle_audience::BattleAudience_SetPresentTargetUnitId(
-        ttyd::battle_unit::BtlUnit_GetUnitId(BattleGetPartyPtr(_battleWorkPtr))); // Goombella
+        ttyd::battle_unit::BtlUnit_GetUnitId(BattleGetPartyPtr(g_BattleWork))); // Goombella
     ttyd::battle_audience::BattleAudience_SetPresentItemNo(itemId);
     ttyd::battle_audience::BattleAudience_SetPresentItemType(0); // Non-damaging items
     if (itemId >= 114 && itemId <= 120)

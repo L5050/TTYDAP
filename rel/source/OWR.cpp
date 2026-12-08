@@ -2713,7 +2713,7 @@ namespace mod::owr
 
     KEEP_FUNC void ExecAllUnitBattleEndEvent_Hook()
     {
-        void *bw = ttyd::battle::_battleWorkPtr;
+        ttyd::battle::BattleWork *bw = ttyd::battle::g_BattleWork;
         for (int32_t i = 0; i < 0x40; i++)
         {
             BattleWorkUnit *u = reinterpret_cast<BattleWorkUnit *>(ttyd::battle::BattleGetUnitPtr(bw, i));
@@ -2789,7 +2789,7 @@ namespace mod::owr
             const char *currentMap = mod::common::GetCurrentMap();
             if (!currentMap || strcmp(currentMap, "las_29") != 0)
             {
-                void *bw = ttyd::battle::_battleWorkPtr;
+                ttyd::battle::BattleWork *bw = ttyd::battle::g_BattleWork;
                 for (int32_t i = 0; i < 0x40; i++)
                 {
                     BattleWorkUnit *u = reinterpret_cast<BattleWorkUnit *>(ttyd::battle::BattleGetUnitPtr(bw, i));
@@ -2806,7 +2806,7 @@ namespace mod::owr
         return g_InterruptStop_trampoline(evt, isFirstCall);
     }
 
-    KEEP_FUNC int32_t BattleCheckConcludedHook(void *battleWork)
+    KEEP_FUNC int32_t BattleCheckConcludedHook(ttyd::battle::BattleWork *battleWork)
     {
         int32_t concluded = g_BattleCheckConcluded_trampoline(battleWork);
         if (concluded && (gState->apSettings->bossRandomizer != 0))
@@ -2852,7 +2852,7 @@ namespace mod::owr
         return false;
     }
 
-    KEEP_FUNC void btlseqFirstAct_Hook(void *battleWork)
+    KEEP_FUNC void btlseqFirstAct_Hook(ttyd::battle::BattleWork *battleWork)
     {
         if ((gState->apSettings->enemyRandomizer != 0))
         {
@@ -3549,7 +3549,7 @@ namespace mod::owr
         const int32_t targetId = ttyd::evtmgr_cmd::evtGetValue(evt, evt->evtArguments[1]);
         const int32_t unitIdx = ttyd::battle::BattleTransID(evt, targetId);
         const BattleWorkUnit *unit =
-            reinterpret_cast<BattleWorkUnit *>(ttyd::battle::BattleGetUnitPtr(ttyd::battle::_battleWorkPtr, unitIdx));
+            reinterpret_cast<BattleWorkUnit *>(ttyd::battle::BattleGetUnitPtr(ttyd::battle::g_BattleWork, unitIdx));
         if (!unit)
             return ret;
 

@@ -628,6 +628,7 @@ namespace ttyd::battle
         // BattleStoreCoin
         // BattlePartyInfoWorkInit
         void _EquipItem(battle_unit::BattleWorkUnit *unit, uint32_t unk0, int32_t item);
+        void _ExecAllUnitBattleEndEvent();
         void BtlUnit_EquipItem(battle_unit::BattleWorkUnit *unit, uint32_t unk0, int32_t item);
         // BattleTransPartyIdToUnitKind
         // BattleTransPartyId
@@ -646,6 +647,7 @@ namespace ttyd::battle
         int32_t BattleGetSeq(BattleWork *battleWork, int32_t level);
         void BattleSetSeq(BattleWork *battleWork, int32_t level, int32_t state);
         // BattleSetMarioParamToFieldBattle
+        int32_t BattleTransID(ttyd::evtmgr::EvtEntry *evt, int32_t unit_id);
         void Btl_UnitSetup(BattleWork *battleWork);
         // BattleEnd
         // BattleMain
