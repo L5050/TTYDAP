@@ -6,7 +6,6 @@
 #include "relmgr.h"
 #include "util.h"
 #include "visibility.h"
-#include "GhostPeers.h"
 #include <AP/rel_patch_definitions.h>
 #include <gc/gx.h>
 #include <gc/OSModule.h>
@@ -2875,26 +2874,6 @@ namespace mod::owr
             }
         }
         g_btlseqFirstAct_trampoline(battleWork);
-    }
-
-    KEEP_FUNC int main__psndSFXOnHook(int idOrName, int vol, int pan, int a4, const void *pos, int a6, int a7, int a8)
-    {
-        const int channel = g_main__psndSFXOn_trampoline(idOrName, vol, pan, a4, pos, a6, a7, a8);
-        if (channel != -1)
-        {
-            const int slot = channel & 0xFF;
-            const volatile uint32_t *entry = reinterpret_cast<volatile uint32_t *>(0x803DF988 + slot * 0x28);
-            const uint32_t f0 = *entry;
-            if (f0 != 0xFFFFFFFFu)
-                ghosts::OnLocalSfxFired(static_cast<int>(f0 & 0x1FFF), pos != nullptr, channel);
-        }
-        return channel;
-    }
-
-    KEEP_FUNC int psndSFXOffHook(int channel)
-    {
-        ghosts::OnLocalSfxStopped(channel);
-        return g_psndSFXOff_trampoline(channel);
     }
 
     // Suppress overworld battles for the duration of a hide-and-seek round.

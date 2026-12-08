@@ -1,7 +1,6 @@
 #include "errorHandling.h"
 #include "mod.h"
 #include "tracker.h"
-#include "GhostPeers.h"
 #include "patch.h"
 #include "relmgr.h"
 #include "visibility.h"

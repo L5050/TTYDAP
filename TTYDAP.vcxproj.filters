@@ -453,9 +453,6 @@
     <ClInclude Include="rel\include\gc\os.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="rel\include\GhostPeers.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="rel\include\ttyd\gor_irai.h">
       <Filter>Header Files</Filter>
     </ClInclude>

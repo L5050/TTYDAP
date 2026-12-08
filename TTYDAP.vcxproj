@@ -158,7 +158,6 @@
     <ClInclude Include="rel\include\gc\pad.h" />
     <ClInclude Include="rel\include\gc\si.h" />
     <ClInclude Include="rel\include\gc\types.h" />
-    <ClInclude Include="rel\include\GhostPeers.h" />
     <ClInclude Include="rel\include\keyboard.h" />
     <ClInclude Include="rel\include\mod.h" />
     <ClInclude Include="rel\include\OWR.h" />

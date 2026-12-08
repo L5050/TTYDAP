@@ -90,8 +90,6 @@ namespace mod::owr
     bool checkIfInGameNotBattle();
     void checkRecipeGoal();
     void ScaleUnitStats(BattleUnitKind *unit, RelId rel);
-    int main__psndSFXOnHook(int idOrName, int vol, int pan, int a4, const void *pos, int a6, int a7, int a8);
-    int psndSFXOffHook(int channel);
     void npcSetupBattleInfoHook(::NpcEntry *npc, void *info);
     int32_t pouchRemoveItemHook(int32_t item);
     int32_t pouchRemoveDiscardedItem(int32_t item);
