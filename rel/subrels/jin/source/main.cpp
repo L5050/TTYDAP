@@ -1,7 +1,6 @@
 #include "AP/rel_patch_definitions.h"
 #include "evt_cmd.h"
 #include "OWR.h"
-#include "BossPreview.h"
 #include "patch.h"
 #include "subrel_jin.h"
 #include "ttyd/battle_unit.h"
@@ -143,16 +142,6 @@ namespace mod
 
         jin_ki_data_evt_01[15] = GSWF(6107);
 
-        for (int word : {44, 89, 248, 283, 301})
-            jin_ranperu_toujou[word] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        for (int word : {134, 200})
-            jin_ranperu_toujou[word] = reinterpret_cast<int32_t>(boss_preview::SceneRelativeCamera);
-        for (int word : {68, 101, 227, 260, 295})
-            jin_ranperu_toujou[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        for (int word : {105, 136, 174, 192, 210, 228, 246, 319, 344})
-            jin_ranperu_lastbattle[word] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        for (int word : {99, 124, 168, 186, 204, 222, 240, 270, 333})
-            jin_ranperu_lastbattle[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
         if (gState->apSettings->bossRandomizer && gState->bossLoadouts[6].enemyIds[0] != 0x4f)
         {
             // Preserve every command's size: the event-entry label scanner
@@ -168,11 +157,6 @@ namespace mod
             for (int word : {306, 309, 313, 317})
                 jin_ranperu_lastbattle[word] = reinterpret_cast<int32_t>(SkipRematchDialogue);
         }
-
-        // Keep the native camera release before Atomic Boo's final dive.
-        // A fixed reveal frame leaves the camera aimed above the landing spot.
-        for (int word : {840})
-            jin_senteresa_evt[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
 
         jin_ranperu_toujou[327] = GSW(1715);
         jin_ranperu_toujou[328] = 2;

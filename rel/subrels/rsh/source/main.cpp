@@ -1,7 +1,6 @@
 #include "subrel_rsh.h"
 #include "evt_cmd.h"
 #include "OWR.h"
-#include "BossPreview.h"
 #include "patch.h"
 #include "AP/rel_patch_definitions.h"
 #include "ttyd/battle_unit.h"
@@ -788,27 +787,6 @@ namespace mod
         return 2;
     }
 
-    static void SmorgSwarmDisplay()
-    {
-        // The fused swarm has its own renderer, independent of the base NPC.
-        // Keep it for the buildup and passenger release, hide it for replacements.
-        if (!boss_preview::HasSmorgReplacement()) rsh_roof_moamoa_dispent();
-    }
-
-    static int32_t SmorgFusion(evtmgr::EvtEntry *evt, bool firstCall)
-    {
-        if (firstCall) boss_preview::SetSmorgFormed(false);
-        const int32_t result = rsh_evt_moamoa_fusion(evt, firstCall);
-        if (result == 2) boss_preview::SetSmorgFormed(true);
-        return result;
-    }
-
-    static int32_t SmorgDefeated(evtmgr::EvtEntry *evt, bool firstCall)
-    {
-        boss_preview::SetSmorgFormed(false);
-        return evt_npc::evt_npc_set_anim(evt, firstCall);
-    }
-
     void main()
     {
         rsh_simi_check[24] = GSW(1706);
@@ -1456,13 +1434,6 @@ namespace mod
 
         rsh_roof_moamoa_init[141] = reinterpret_cast<int32_t>(SmorgTransformSound);
         rsh_evt_great_moamoa[14] = reinterpret_cast<int32_t>(SmorgIntro);
-        rsh_roof_moamoa_init[160] = reinterpret_cast<int32_t>(SmorgSwarmDisplay);
-        rsh_evt_great_moamoa[143] = reinterpret_cast<int32_t>(SmorgFusion);
-        rsh_evt_great_moamoa[488] = reinterpret_cast<int32_t>(SmorgDefeated);
-        for (int word : {236, 291, 367, 395, 407, 454})
-            rsh_evt_great_moamoa[word] = reinterpret_cast<int32_t>(boss_preview::SmorgCamera);
-        for (int word : {379, 387, 446})
-            rsh_evt_great_moamoa[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
 
         std::copy(&rsh_evt_great_moamoa[43], &rsh_evt_great_moamoa[475], sSmorgIntroWords);
 

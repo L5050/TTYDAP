@@ -1,4 +1,3 @@
-#include "BossPreview.h"
 #include "AP/rel_patch_definitions.h"
 #include "evt_cmd.h"
 #include "OWR.h"
@@ -157,10 +156,6 @@ namespace mod
         win_witchtrio_picture[514] = GSW(1702);
         win_witchtrio_picture[515] = 13;
 
-        for (int word : {128, 186, 218, 238, 258, 335, 515})
-            win_mario_vs_witchtrio[word] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        for (int word : {144, 198, 230, 250, 276, 323, 347, 362, 370, 395, 409, 420, 429})
-            win_mario_vs_witchtrio[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
         if (gState && gState->apSettings && gState->apSettings->bossRandomizer &&
             gState->bossLoadouts[23].enemyIds[0] != 0x21)
         {
@@ -179,8 +174,6 @@ namespace mod
             for (int word = 414; word < 434; ++word)
                 win_mario_vs_witchtrio[word] = EVT_HELPER_CMD(0, 0);
         }
-        win_witchtrio_lose[110] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        win_witchtrio_lose[205] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
 
         win_mario_vs_witchtrio[548] = GSW(1712);
         win_mario_vs_witchtrio[549] = 2;

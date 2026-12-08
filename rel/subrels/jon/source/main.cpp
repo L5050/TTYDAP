@@ -1,4 +1,3 @@
-#include "BossPreview.h"
 #include "subrel_jon.h"
 #include "evt_cmd.h"
 #include "OWR.h"
@@ -72,7 +71,7 @@ namespace mod
         jon_iri_12_enemy_dead_event[8] = 2;
 
         // Vanilla's "not yet found" checks are GSWF(5406)==0; under the state
-        // counter that means 1772 < 2, NOT ==1 â€” talking to Pine T. Jr. (which
+        // counter that means 1772 < 2, NOT ==1 â€? talking to Pine T. Jr. (which
         // sets 1) is optional, so a player going straight to the pit sits at 0.
         // With ==1 the find dialogue never fired for them and 1772 never hit 2,
         // losing the dad on the next floor.
@@ -116,10 +115,6 @@ namespace mod
 
         jon_evt_iri_30_bomb_rakugaki[148] = GSWF(6357);
 
-        // Keep native timing, fog and rewards. Only adapt the pre-battle
-        // camera for replacements; shared dragon rigs retain the native shots.
-        for (int word : {170, 184, 196})
-            jon_zonbaba_first_event[word] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
         if (gState->apSettings->bossRandomizer)
         {
             const uint8_t enemy = gState->bossLoadouts[8].enemyIds[0];

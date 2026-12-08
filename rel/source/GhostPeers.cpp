@@ -1,5 +1,4 @@
 #include "GhostPeers.h"
-#include "BossPreview.h"
 #include "OWR.h"
 #include "StateManager.h"
 #include "mod.h"
@@ -143,7 +142,7 @@ namespace mod::ghosts
 
             // Last-seen peer.mapName, used to detect cross-map
             // transitions so we can drop the SFX queue once on
-            // arrival â€” otherwise pre-arrival landing/footstep SFX
+            // arrival â€? otherwise pre-arrival landing/footstep SFX
             // sitting in the ring replay as a "room entered" chorus.
             char lastMapName[16];
 
@@ -271,7 +270,7 @@ namespace mod::ghosts
             // Mario-firing SFX from pssfxlist (overworld + voice).
             // Battle-only Mario SFX (BTL_MARIO_*, MARIO_BATTLE_*,
             // MARIO_DAMAGE_*, MARIO_GUARD/CHARGE/APPEAL, etc., plus
-            // VOICE_MARIO_BATTLE_ACTION/ACROBAT/JUMP) are excluded â€”
+            // VOICE_MARIO_BATTLE_ACTION/ACROBAT/JUMP) are excluded â€?
             // battle is single-player, no peer can be in our battle,
             // and broadcasting them produces a 'crowd murmur' chatter
             // from peers in their own battles. See SFX_TABLE.csv +
@@ -460,11 +459,11 @@ namespace mod::ghosts
             0x704,
             0x705,
             0x7B5,
-            // Water / sea / ship ambient â€” re-added after the
+            // Water / sea / ship ambient â€? re-added after the
             // "Mario-only substring" pass dropped them. Routes
             // through psndSFXOn so the existing hook captures them;
             // mot_ship.s itself does not call psndENV*. Restores
-            // boat-ride water ambient for peers on the Rogueport â†”
+            // boat-ride water ambient for peers on the Rogueport â†?
             // Keelhaul Key boat sequence.
             0x8D9,
             0x8DA,
@@ -679,7 +678,7 @@ namespace mod::ghosts
         }
 
         // sfxIds that genuinely LOOP and need explicit stop on receivers.
-        // SampleActiveLoops must publish only these â€” NOT the whole mirror
+        // SampleActiveLoops must publish only these â€? NOT the whole mirror
         // whitelist. One-shots (jump, footsteps, landing) allocate a channel
         // that the engine frees without ever calling psndSFXOff, so their
         // entries linger in g_localChannelMap; if they were sampled into
@@ -773,7 +772,7 @@ namespace mod::ghosts
             // loop so state-sync never restarted it (plane/boat went silent;
             // tube, which has no fold, was spared). Every current loop is a
             // single sustained sound within one motion, so motion-only is
-            // sufficient â€” the loop stops cleanly when motionId returns to
+            // sufficient â€? the loop stops cleanly when motionId returns to
             // idle/walk at mode end.
             g_inReceiverReplay = true;
             for (auto &e : slot.activeLoops)
@@ -782,7 +781,7 @@ namespace mod::ghosts
                     continue;
 
                 // Ring-managed short loops (e.g. 0x162) never arm the motion
-                // latch â€” their source SE is briefer than kAnimStabilityFrames.
+                // latch â€? their source SE is briefer than kAnimStabilityFrames.
                 // Bound them by elapsed frames so they don't drone forever.
                 if (e.ringManaged)
                 {
@@ -1325,8 +1324,8 @@ namespace mod::ghosts
                 {
                     // Sort the new events by ascending seq and consume each off
                     // the wire THIS frame. State-sync loops (in peer.activeLoops)
-                    // are owned by the diff and skipped. Everything else â€” plain
-                    // one-shots AND anim-bound starts â€” is copied into the
+                    // are owned by the diff and skipped. Everything else â€? plain
+                    // one-shots AND anim-bound starts â€? is copied into the
                     // mod-side FIFO, which is drained one per cooldown below. The
                     // FIFO owns replay timing, so a deferred sound survives even
                     // after the wire stops exposing it (the loopback SFX window
@@ -1378,7 +1377,7 @@ namespace mod::ghosts
                         // handed straight to psndSFXOn_3D. The loop path was
                         // filtered but the ring was not, so a peer running a
                         // modified client could make everyone else's game play
-                        // any sound in the table â€” or an id that is not in it.
+                        // any sound in the table â€? or an id that is not in it.
                         if (!SfxIsAllowed(ev.sfxId))
                             continue;
 
@@ -1397,8 +1396,8 @@ namespace mod::ghosts
 
             // Drain the replay FIFO: at most one per cooldown window,
             // wire-independent. Anim-bound ids (0x161/0x162/...) are re-triggered
-            // â€” any previous instance is stopped first so the engine doesn't
-            // refuse the new play on a still-held channel â€” and tracked so the
+            // â€? any previous instance is stopped first so the engine doesn't
+            // refuse the new play on a still-held channel â€? and tracked so the
             // janitor / lifetime cap can stop them. Plain ids just play.
             if (slot.sfxReplayCooldown == 0 && slot.sfxQueueCount > 0 && PeerOnLocalMap(peer))
             {
@@ -1780,7 +1779,7 @@ namespace mod::ghosts
                 // long glide the engine recycles that pssfx slot for other
                 // SFX, so psndSFXChk(old_handle) returns the generation-
                 // mismatch sentinel even though the loop is still audibly
-                // playing â€” which silenced plane/boat entirely while sparing
+                // playing â€? which silenced plane/boat entirely while sparing
                 // tube (short, re-fired). The ring-exclusion fix already
                 // removed the original never-stops cause, so the liveness
                 // gate was both unnecessary and harmful.
@@ -1838,7 +1837,7 @@ namespace mod::ghosts
         if (block == nullptr)
         {
             // The client is gone or the block was torn down. Hand control back
-            // before bailing out â€” there is nobody left to clear selfFrozen,
+            // before bailing out â€? there is nobody left to clear selfFrozen,
             // so returning while still holding the lock strands the player.
             ReleaseOurInputLock();
             for (int i = 0; i < kMaxPeers; ++i) ReleaseSlot(g_slots[i]);
@@ -1876,7 +1875,7 @@ namespace mod::ghosts
         // hand back control that the hammer lock still wants held.
         {
             // Dead-man's switch. A freeze can legitimately last minutes (the
-            // whole hide phase), so it cannot simply time out â€” instead the
+            // whole hide phase), so it cannot simply time out â€? instead the
             // client re-arms it every tick and we drop the lock once it stops.
             // A client that never touches the counter is an older build with
             // no watchdog, and is honoured indefinitely as it always was.
@@ -1983,7 +1982,7 @@ namespace mod::ghosts
             ApplyPeerToSlot(peer, slot);
 
             // (removed) hitFramesRemaining decrement. Field no longer
-            // gates rendering â€” see the prediction-removal note above.
+            // gates rendering â€? see the prediction-removal note above.
 
             if (!slot.renderInitialized)
             {
@@ -2129,7 +2128,7 @@ namespace mod::ghosts
                     //     mot_hammer2 (P_H_1A, motion_id 0x13) pin
                     //     the body pose (forward/rear/effects).
                     //   - N_marioForceVivianAnime in party_vivian.s
-                    //     pins the *paper* pose (mp+0x240) â€” the
+                    //     pins the *paper* pose (mp+0x240) â€? the
                     //     animId index returned by marioAnimeId
                     //     resolves to mp[0x240] for Vivian.
                     // Pin both so any motion that uses the
@@ -2228,7 +2227,7 @@ namespace mod::ghosts
                         break;
                     }
                     case 0x1C:
-                        // kVivian (Veil â€” hide in shadow). Paper rig
+                        // kVivian (Veil â€? hide in shadow). Paper rig
                         // is "p_bibi" (str_p_bibi_802f898c in
                         // party_vivian.s). Without this case the
                         // publisher wrote an empty paper_agb during
@@ -2337,7 +2336,7 @@ namespace mod::ghosts
                     ttyd::mario_motion::marioChgMot(ttyd::mario_motion::MarioMotion::kStay);
                     ttyd::mario::marioPaperOff();
 
-                    // Damage grunt â€” same SFX mot_damage.s fires (line 122).
+                    // Damage grunt â€? same SFX mot_damage.s fires (line 122).
                     // The hook captures it into the SFX ring so every other
                     // peer hears it on us.
                     ttyd::pmario_sound::psndSFXOn(0x0BA);
@@ -2345,7 +2344,7 @@ namespace mod::ghosts
                     // Input lock for the stagger duration. Released by the
                     // marioChkKey-verified path below. We skip the cinematic-
                     // letterbox suppression the original evt_mario_set_pose
-                    // did â€” leaving it on broke shadow rendering elsewhere.
+                    // did â€? leaving it on broke shadow rendering elsewhere.
                     ttyd::mario::marioKeyOff();
                     g_hitLockApplied = true;
                     g_hitLockRemaining = kHitLockDurationFrames;
@@ -2914,7 +2913,7 @@ namespace mod::ghosts
         // motion/anim janitor). If a loop start went through the ring and got
         // processed in a frame before its sfxId appeared in peer.activeLoops,
         // the receiver started it via the plain one-shot path (psndSFXOn_3D)
-        // â€” untracked, so nothing could ever stop it. That was the
+        // â€? untracked, so nothing could ever stop it. That was the
         // never-stopping-loop bug.
         if (!SfxIsAllowed(sfxId))
             return;
@@ -2942,7 +2941,6 @@ namespace mod::ghosts
     // if the engine's pass wouldn't have covered them - no leak, no double-free.
     KEEP_FUNC void animPoseAutoReleaseHook(int32_t group)
     {
-        boss_preview::BeforeAutoRelease(group);
         //if (group == kPoseGroup && g_initialized)
             //ReleaseAllGhostPoses();
 

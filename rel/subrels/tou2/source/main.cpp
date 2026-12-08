@@ -1,4 +1,3 @@
-#include "BossPreview.h"
 #include "AP/rel_patch_definitions.h"
 #include "evt_cmd.h"
 #include "OWR.h"
@@ -172,28 +171,6 @@ namespace mod
         tou2_evt_default_lose[113] = 28;
         tou2_evt_default_lose[118] = 28;
 
-        for (int word : {34, 283, 542})
-            tou2_evt_champ_opening[word] = reinterpret_cast<int32_t>(boss_preview::ArenaCamera);
-        for (int word : {85, 247, 506, 753})
-            tou2_evt_champ_opening_re[word] = reinterpret_cast<int32_t>(boss_preview::ArenaCamera);
-        for (int word : {285, 301})
-            tou2_evt_champ_opening_re[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        for (int word : {578, 589, 731})
-            tou2_evt_default_opening[word] = reinterpret_cast<int32_t>(boss_preview::ArenaCamera);
-        for (int word : {657})
-            tou2_evt_default_opening[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        for (int word : {135, 297})
-            tou2_evt_champion[word] = reinterpret_cast<int32_t>(boss_preview::ArenaCamera);
-        for (int word : {335, 351})
-            tou2_evt_champion[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        for (int word : {22, 121})
-            tou2_evt_champion2[word] = reinterpret_cast<int32_t>(boss_preview::ArenaCamera);
-        for (int word : {133})
-            tou2_evt_champion2[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        for (int word : {734, 846, 866})
-            tou2_evt_boss[word] = reinterpret_cast<int32_t>(boss_preview::ArenaCamera);
-        for (int word : {802, 858})
-            tou2_evt_boss[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
         tou2_evt_champ_opening[49] = reinterpret_cast<int32_t>(RawkBelt);
         tou2_evt_default_opening[168] = reinterpret_cast<int32_t>(RawkBelt);
         tou2_evt_champion[69] = reinterpret_cast<int32_t>(RawkBelt);

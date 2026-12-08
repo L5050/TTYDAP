@@ -1,4 +1,3 @@
-#include "BossPreview.h"
 #include "subrel_las.h"
 #include "evt_cmd.h"
 #include "OWR.h"
@@ -78,45 +77,6 @@ extern int32_t las_key_tbl_05[];
 extern int32_t las_key_tbl_22[];
 extern int32_t las_key_tbl_25[];
 
-static int32_t SkipGloomtailRoar(ttyd::evtmgr::EvtEntry *, bool)
-{
-    return 2;
-}
-
-static int32_t GloomtailPreviewCamera(ttyd::evtmgr::EvtEntry *evt, bool firstCall)
-{
-    if (firstCall)
-    {
-        // Vanilla restores the entrance wall for the partner close-up. The
-        // replacement's angled shot crosses it again, so hide the wall and
-        // foreground arch whenever returning to a replacement boss shot.
-        auto *original = evt->evtArguments;
-        int32_t wallArgs[] = {1, 1, PTR("S_kesu"), 1};
-        evt->evtArguments = wallArgs;
-        ttyd::evt_map::evt_mapobj_flag_onoff(evt, true);
-        int32_t archArgs[] = {1, 1, PTR("S_archi1"), 1};
-        evt->evtArguments = archArgs;
-        ttyd::evt_map::evt_mapobj_flag_onoff(evt, true);
-        evt->evtArguments = original;
-    }
-    return mod::boss_preview::SceneCamera(evt, firstCall);
-}
-
-static int32_t RestoreGloomtailPreviewGeometry(ttyd::evtmgr::EvtEntry *evt, bool firstCall)
-{
-    // The native call restores the arch after battle; also restore the wall
-    // hidden for the replacement's pre-battle camera.
-    if (firstCall)
-    {
-        auto *original = evt->evtArguments;
-        int32_t args[] = {1, 0, PTR("S_kesu"), 1};
-        evt->evtArguments = args;
-        ttyd::evt_map::evt_mapobj_flag_onoff(evt, true);
-        evt->evtArguments = original;
-    }
-    return ttyd::evt_map::evt_mapobj_flag_onoff(evt, firstCall);
-}
-
 // clang-format off
 EVT_BEGIN(stairs_revert)
     IF_LARGE_EQUAL(GSW(1708), 8)
@@ -193,36 +153,6 @@ EVT_DEFINE_USER_FUNC(sqPhase1BattleResult)
 
 namespace mod
 {
-    static int32_t GrodusDialogue(evtmgr::EvtEntry *evt, bool firstCall)
-    {
-        if (firstCall) boss_preview::SetPalaceEncounter(12);
-        return boss_preview::SceneDialogue(evt, firstCall);
-    }
-
-    static int32_t BowserReveal(evtmgr::EvtEntry *evt, bool firstCall)
-    {
-        if (firstCall) boss_preview::SetPalaceEncounter(11);
-        return evt_npc::evt_npc_set_position(evt, firstCall);
-    }
-
-    static int32_t Queen1Reveal(evtmgr::EvtEntry *evt, bool firstCall)
-    {
-        if (firstCall) boss_preview::SetPalaceEncounter(13);
-        return evt_npc::evt_npc_set_position(evt, firstCall);
-    }
-
-    static int32_t Queen2Reveal(evtmgr::EvtEntry *evt, bool firstCall)
-    {
-        if (firstCall) boss_preview::SetPalaceEncounter(14);
-        return evt_npc::evt_npc_set_position(evt, firstCall);
-    }
-
-    static int32_t QueenDefeated(evtmgr::EvtEntry *evt, bool firstCall)
-    {
-        if (firstCall) boss_preview::SetPalaceEncounter(-1);
-        return evt_npc::evt_npc_set_position(evt, firstCall);
-    }
-
     void main()
     {
         las_first_evt_00[160] = GSW(1708);
@@ -272,127 +202,6 @@ namespace mod
 
         las_first_evt_09[195] = GSW(1708);
         las_first_evt_09[196] = 6;
-
-        las_majyorin_evt_main[54] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[65] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_majyorin_evt_main[135] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[158] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_majyorin_evt_main[172] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[238] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[247] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[253] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[259] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[273] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[279] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[306] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_majyorin_evt_main[318] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[324] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[330] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_majyorin_evt_main[336] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        // Anchor the dragon script's explicit speech points to the replacement.
-        const int gloomtailSpeechWords[] = {235, 295, 337};
-        for (int word : gloomtailSpeechWords)
-            las_bonbaba_evt[word] = reinterpret_cast<int32_t>(boss_preview::SceneTextAnchor);
-        las_bonbaba_evt[102] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_bonbaba_evt[211] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_bonbaba_evt[241] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_bonbaba_evt[271] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_bonbaba_evt[301] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_bonbaba_evt[313] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_bonbaba_evt[343] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_bonbaba_evt[349] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        const uint8_t gloomtailReplacement = gState->bossLoadouts[10].enemyIds[0];
-        if (gState->apSettings->bossRandomizer && gloomtailReplacement != 0x17 &&
-            gloomtailReplacement != 0x84 && gloomtailReplacement != 0xab)
-        {
-            const int cameraWords[] = {211, 271, 313, 349};
-            for (int word : cameraWords)
-                las_bonbaba_evt[word] = reinterpret_cast<int32_t>(GloomtailPreviewCamera);
-            las_bonbaba_evt[373] = reinterpret_cast<int32_t>(RestoreGloomtailPreviewGeometry);
-            las_bonbaba_evt[154] = reinterpret_cast<int32_t>(SkipGloomtailRoar);
-        }
-        las_syuryo_evt[83] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_syuryo_evt[89] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_syuryo_evt[107] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_syuryo_evt[113] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_syuryo_evt[127] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_syuryo_evt[168] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_syuryo_evt[182] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_syuryo_evt[188] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_syuryo_evt[208] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_syuryo_evt[234] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_syuryo_evt[248] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_syuryo_evt[254] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_syuryo_evt[268] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_syuryo_evt[296] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_syuryo_evt[310] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_syuryo_evt[372] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_syuryo_evt[395] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_syuryo_evt[401] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_koopa_evt[167] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_koopa_evt[625] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_koopa_evt[642] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_koopa_evt[672] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_koopa_evt[700] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_koopa_evt[951] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_koopa_evt[963] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_koopa_evt[1060] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_koopa_evt[1072] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_koopa_evt[1121] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_koopa_evt[1135] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_koopa_evt[1141] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3[90] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3[170] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[213] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3[234] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[577] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[734] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3[752] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[885] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[904] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3[932] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[958] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3[1000] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[1055] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3[1078] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[1112] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3[1129] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[1176] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[1228] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[1238] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3[1261] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3[1278] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_1[91] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_1[134] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_1[187] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_1[201] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_2[84] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[420] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[437] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_2[531] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[608] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_2[672] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[689] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_2[753] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[770] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_2[867] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[882] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_2[1149] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[1251] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_2[1257] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[1623] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[1638] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_2[1721] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[1738] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_2[1744] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_last_evt_3_2[1759] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        las_last_evt_3_2[1765] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        las_syuryo_evt[83] = reinterpret_cast<int32_t>(GrodusDialogue);
-        las_koopa_evt[152] = reinterpret_cast<int32_t>(BowserReveal);
-        las_last_evt_3[45] = reinterpret_cast<int32_t>(Queen1Reveal);
-        las_last_evt_3_1[45] = reinterpret_cast<int32_t>(Queen2Reveal);
-        las_last_evt_3_2[38] = reinterpret_cast<int32_t>(Queen2Reveal);
-        las_last_evt_4[31] = reinterpret_cast<int32_t>(QueenDefeated);
 
         las_majyorin_evt_main[632] = GSW(1708);
         las_majyorin_evt_main[633] = 9;

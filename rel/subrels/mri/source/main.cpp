@@ -1,4 +1,3 @@
-#include "BossPreview.h"
 #include "SmartHeap.h"
 #include "AP/rel_patch_definitions.h"
 #include "evt_cmd.h"
@@ -853,14 +852,6 @@ namespace mod
         mri_rival_nakama[1077] = EVT_HELPER_CMD(2, 53);
         mri_rival_nakama[1125] = GSW(1713);
         mri_rival_nakama[1126] = 5;
-
-        // Keep Crump's approach and the elder's dialogue; adapt only the
-        // robot's reveal, speech and fight staging to the replacement.
-        for (int word : {751, 954, 972, 1054, 1102})
-            mri_boss_battle[word] = reinterpret_cast<int32_t>(boss_preview::MagnusTransformCamera);
-        mri_boss_battle[1208] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        mri_boss_battle[966] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
-        mri_boss_battle_win[1] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
 
         mri_boss_battle[1133] = GSW(1713);
         mri_boss_battle[1134] = 10;

@@ -1,7 +1,6 @@
 #include "AP/rel_patch_definitions.h"
 #include "evt_cmd.h"
 #include "OWR.h"
-#include "BossPreview.h"
 #include "patch.h"
 #include "subrel_gon.h"
 #include "ttyd/battle_unit.h"
@@ -63,39 +62,6 @@ extern int32_t gon_key_tbl_04[];
 extern int32_t gon_key_tbl00_05[];
 extern int32_t gon_key_tbl01_05[];
 extern int32_t gon_key_tbl_08[];
-
-static int32_t SkipPreviewEvent(ttyd::evtmgr::EvtEntry *, bool)
-{
-    return 2;
-}
-
-static int32_t HooktailPreviewGeometry(ttyd::evtmgr::EvtEntry *evt, bool firstCall)
-{
-    // Called on the native wall restore: keep it hidden until battle so the
-    // closer angled shots cannot cross the entrance wall or foreground door.
-    auto *original = evt->evtArguments;
-    int32_t args[] = {original[0], 1, original[2], original[3]};
-    evt->evtArguments = args;
-    const int32_t result = ttyd::evt_map::evt_mapobj_flag_onoff(evt, firstCall);
-    evt->evtArguments = original;
-    return result;
-}
-
-static int32_t RestoreHooktailPreviewCamera(ttyd::evtmgr::EvtEntry *evt, bool firstCall)
-{
-    if (firstCall)
-    {
-        auto *original = evt->evtArguments;
-        for (const char *name : {"door10", "kesu"})
-        {
-            int32_t args[] = {1, 0, PTR(name), 1};
-            evt->evtArguments = args;
-            ttyd::evt_map::evt_mapobj_flag_onoff(evt, true);
-        }
-        evt->evtArguments = original;
-    }
-    return ttyd::evt_cam::evt_cam3d_evt_set(evt, firstCall);
-}
 
 // clang-format off
 EVT_BEGIN(gon_evt_majin2_item)
@@ -256,10 +222,6 @@ namespace mod
         if (gState->apSettings->bossRandomizer && hooktailReplacement != 0x17 &&
             hooktailReplacement != 0x84 && hooktailReplacement != 0xab)
         {
-            for (int word : {291, 297})
-                gon_gonbaba_event[word] = reinterpret_cast<int32_t>(HooktailPreviewGeometry);
-            gon_gonbaba_event[395] = reinterpret_cast<int32_t>(RestoreHooktailPreviewCamera);
-
             // Shorter dramatic waits for characters that do not perform the
             // dragon entrance animations. Camera moves retain their full duration.
             const int timings[][2] = {
@@ -268,21 +230,7 @@ namespace mod
             };
             for (const auto &timing : timings)
                 gon_gonbaba_event[timing[0]] = timing[1];
-            // SFX_STG1_GNB_ROAR2 belongs only to dragon replacements.
-            gon_gonbaba_event[173] = reinterpret_cast<int32_t>(SkipPreviewEvent);
-            // The 15 ms shake commands interrupt the preceding 4500 ms move.
-            // Non-dragons keep the framing steady until that move completes.
-            for (int word : {231, 243})
-                gon_gonbaba_event[word] = reinterpret_cast<int32_t>(SkipPreviewEvent);
         }
-
-        // Dragon replacements delegate these calls to the original scene.
-        for (int word : {201, 279, 326, 361})
-            gon_gonbaba_event[word] = reinterpret_cast<int32_t>(boss_preview::SceneCamera);
-        for (int word : {267, 314, 347})
-            gon_gonbaba_event[word] = reinterpret_cast<int32_t>(boss_preview::SceneTextAnchor);
-        for (int word : {273, 320, 353, 577})
-            gon_gonbaba_event[word] = reinterpret_cast<int32_t>(boss_preview::SceneDialogue);
 
         gon_gonbaba_event[1384] = GSW(1711);
         gon_gonbaba_event[1385] = 7;

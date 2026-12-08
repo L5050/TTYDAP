@@ -1,4 +1,3 @@
-#include "BossPreview.h"
 #include "ClientTeleport.h"
 #include "SaveBlock.h"
 #include "evt_cmd.h"
@@ -1179,7 +1178,6 @@ namespace mod::owr
             patch::hookFunction(reinterpret_cast<PsndBGMOnFDFn>(main_psndBGMOn_f_d), psndBGMOn_f_d_Hook);
 
         mirror::InstallMirrorModeHooks();
-        boss_preview::InstallHooks();
         client_teleport::Init();
 
         int32_t *const effLoadPosMtxSites[] = {&effDamageStarDisp[259], &effDamageStarDisp[446],
