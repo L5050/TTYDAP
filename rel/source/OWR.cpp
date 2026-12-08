@@ -1,7 +1,6 @@
 #include "customWarp.h"
 #include "ClientTeleport.h"
 #include "SaveBlock.h"
-#include "MirrorMode.h"
 #include "tracker.h"
 #include "relmgr.h"
 #include "util.h"
@@ -1713,7 +1712,6 @@ namespace mod::owr
         if (new_module != nullptr && result)
         {
             gSelf->OnModuleLoaded(new_module);
-            mod::mirror::SyncCullingTable(new_module->id);
             mod::tracker::trackerClearPanelTints();
         }
         return result;

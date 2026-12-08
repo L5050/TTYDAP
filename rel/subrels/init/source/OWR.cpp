@@ -1,7 +1,6 @@
 #include "ClientTeleport.h"
 #include "SaveBlock.h"
 #include "evt_cmd.h"
-#include "MirrorMode.h"
 #include "OWR.h"
 #include "patch.h"
 #include "tracker.h"
@@ -1175,47 +1174,7 @@ namespace mod::owr
         g_psndBGMOn_f_d_trampoline =
             patch::hookFunction(reinterpret_cast<PsndBGMOnFDFn>(main_psndBGMOn_f_d), psndBGMOn_f_d_Hook);
 
-        mirror::InstallMirrorModeHooks();
         client_teleport::Init();
-
-        int32_t *const effLoadPosMtxSites[] = {&effDamageStarDisp[259], &effDamageStarDisp[446],
-                                               &effDamageStarDisp[604], &effMissStarDisp[140], &effNumberGX[356],
-                                               // HP/FP recovery popups (icon + number blocks)
-                                               &effRecoveryDisp[167], &effRecoveryDisp[360],
-                                               &effRecoveryDisp3[243], &effRecoveryDisp4[200]};
-        for (int32_t *site : effLoadPosMtxSites)
-        {
-            patch::writeBranchBL(site, reinterpret_cast<void *>(mirror::mirrorEffLoadPosMtx));
-        }
-        // animPoseDrawMtx sites: NICE/GOOD/GREAT rating text model.
-        int32_t *const effAnimPoseSites[] = {&effNiceDisp[74], &effNiceDisp[80], &effNiceDisp[86]};
-        for (int32_t *site : effAnimPoseSites)
-        {
-            patch::writeBranchBL(site, reinterpret_cast<void *>(mirror::mirrorEffAnimPoseDrawMtx));
-        }
-        patch::writeBranchBL(&effAcrobatDisp[41], reinterpret_cast<void *>(mirror::mirrorEffConcatReflect));
-        // Level-up stat picker (_lvup_select_object_disp): world-reflect the
-        // HP/FP/BP board draws about the battle center.
-        int32_t *const lvupPlane2Sites[] = {&_lvup_select_object_disp[102], &_lvup_select_object_disp[183],
-                                            &_lvup_select_object_disp[264]};
-        for (int32_t *site : lvupPlane2Sites)
-        {
-            patch::writeBranchBL(site, reinterpret_cast<void *>(mirror::mirrorLvupTexPlane2));
-        }
-        int32_t *const lvupPlaneSites[] = {&_lvup_select_object_disp[123], &_lvup_select_object_disp[204],
-                                           &_lvup_select_object_disp[285]};
-        for (int32_t *site : lvupPlaneSites)
-        {
-            patch::writeBranchBL(site, reinterpret_cast<void *>(mirror::mirrorLvupTexPlane));
-        }
-        // Stat values + icon under each board.
-        int32_t *const lvupIconNumberSites[] = {&_lvup_select_object_disp[343], &_lvup_select_object_disp[394],
-                                                &_lvup_select_object_disp[478]};
-        for (int32_t *site : lvupIconNumberSites)
-        {
-            patch::writeBranchBL(site, reinterpret_cast<void *>(mirror::mirrorLvupIconNumber));
-        }
-        patch::writeBranchBL(&_lvup_select_object_disp[428], reinterpret_cast<void *>(mirror::mirrorLvupIconCol));
 
         // Hook gaugeDisp with a standard branch since the original function does not need to be called
         patch::writeBranch(statuswindow::gaugeDisp, DisplayStarPowerOrbs);
