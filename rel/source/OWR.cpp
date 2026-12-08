@@ -1,6 +1,5 @@
 #include "customWarp.h"
 #include "BossPreview.h"
-#include "FieldEnemy.h"
 #include "ClientTeleport.h"
 #include "SaveBlock.h"
 #include "MirrorMode.h"
@@ -2222,7 +2221,6 @@ namespace mod::owr
     KEEP_FUNC void _load_Hook(const char *mapName, const char *entranceName, const char *beroName)
     {
         mod::save_block::ResetMap();
-        mod::field_enemy::ResetMap();
         g__load_trampoline(mapName, entranceName, beroName);
         for (int i = 8; i < 16; i++) gState->state_msgWork[i] = 0;
         ttyd::msgdrv::msgLoad("mod", 2);
@@ -2255,7 +2253,6 @@ namespace mod::owr
     // alias another area's setups at the same address) once it unloads.
     static void ResetOriginalKindMap()
     {
-        mod::field_enemy::ResetGroups();
         g_origKindMapCount = 0;
         g_resizedEnemySetupCount = 0;
     }
@@ -2334,7 +2331,6 @@ namespace mod::owr
         }
         group->enemy_data = units;
         group->num_enemies = count;
-        mod::field_enemy::RegisterGroup(group);
     }
 
     KEEP_FUNC void ApplyEnemyGroups(BattleGroupSetup *const *groups, const BattleGroupIndexRange &range)
@@ -2912,7 +2908,7 @@ namespace mod::owr
     // keep their encounters.
     //
     // Note the single trampoline call. This was disabled by commenting out the
-    // guard, which left the unconditional call above it â€” uncommenting as-is
+    // guard, which left the unconditional call above it â€? uncommenting as-is
     // would have called the original twice and set the battle up regardless.
     KEEP_FUNC void npcSetupBattleInfoHook(::NpcEntry *npc, void *info)
     {
@@ -3607,7 +3603,7 @@ namespace mod::owr
             {
                 // pouchGetItemHook parks the first copy of these in the key items
                 // inventory while their trouble is active, but pouchCheckItem is
-                // range-based and never scans key items for consumable ids â€” so
+                // range-based and never scans key items for consumable ids â€? so
                 // possession checks (trouble talk evts, item-select windows) missed
                 // the protected copy. Only count it on the field: battle keeps the
                 // vanilla count so in-battle effects (e.g. Life Shroom's auto-

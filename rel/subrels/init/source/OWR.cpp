@@ -1,5 +1,4 @@
 #include "BossPreview.h"
-#include "FieldEnemy.h"
 #include "ClientTeleport.h"
 #include "SaveBlock.h"
 #include "evt_cmd.h"
@@ -1117,7 +1116,6 @@ namespace mod::owr
         gState = &gSelf->state;
 
         mod::save_block::Init();
-        mod::field_enemy::InstallHooks();
         ApplyMainAssemblyPatches();
         ApplyMainScriptPatches();
         ApplyItemDataTablePatches();
