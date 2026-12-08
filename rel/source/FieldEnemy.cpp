@@ -561,6 +561,7 @@ KEEP_FUNC bool WaitInitHook() {
 
 }
 KEEP_FUNC void ResetMap() {
+  return;
 #ifdef TTYD_US
     sCount = sActorCount = 0;
     sOwner = nullptr;
@@ -568,18 +569,21 @@ KEEP_FUNC void ResetMap() {
 #endif
 }
 KEEP_FUNC void ResetGroups() {
+  return;
 #ifdef TTYD_US
     ResetMap();
     sGroupCount = 0;
 #endif
 }
 KEEP_FUNC void RegisterGroup(ttyd::battle_database_common::BattleGroupSetup *group) {
+  return;
 #ifdef TTYD_US
     for (int i = 0; i < sGroupCount; ++i) if (sGroups[i] == group) return;
     if (group && sGroupCount < 150) sGroups[sGroupCount++] = group;
 #endif
 }
 KEEP_FUNC void Update() {
+  return;
 #ifdef TTYD_US
     // Event-created enemies may assign their battle information after setup.
     if (seqdrv::seqGetSeq() != seqdrv::SeqIndex::kGame || sOwner || sBatchDeferred || !sGroupCount) return;
@@ -602,6 +606,7 @@ KEEP_FUNC void Update() {
 #endif
 }
 KEEP_FUNC void InstallHooks() {
+  return;
     sSetup = patch::hookFunction(ttyd::evt_npc::evt_npc_setup, SetupHook);
     sExecInit = patch::hookFunction(::npcExecAllInitEvt, ExecInitHook);
     sWaitInit = patch::hookFunction(::npcWaitAllInitEvtEnd, WaitInitHook);
