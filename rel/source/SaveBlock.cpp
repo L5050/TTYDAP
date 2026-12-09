@@ -33,9 +33,11 @@ namespace mod::save_block
 
     static void registerInterior(const uint32_t *definition, const float *runtime, const char *group)
     {
-        if (!definition || !group) return;
+        if (!definition || !group) 
+            return;
         for (uint32_t i = 0; i < interiorCount; ++i)
-            if (interiors[i].definition == definition) return;
+            if (interiors[i].definition == definition) 
+                return;
         if (interiorCount < sizeof(interiors) / sizeof(interiors[0]))
             interiors[interiorCount++] = {definition, runtime, group};
     }
@@ -50,10 +52,10 @@ namespace mod::save_block
     {
         const int32_t output = evt->evtArguments[1];
         const int32_t result = doorEntryTrampoline(evt, firstCall);
-        auto *runtime = reinterpret_cast<const uint32_t *>(ttyd::evtmgr_cmd::evtGetValue(evt, output));
+        const uint32_t *runtime = reinterpret_cast<const uint32_t *>(ttyd::evtmgr_cmd::evtGetValue(evt, output));
         if (runtime)
         {
-            auto *definition = reinterpret_cast<const uint32_t *>(runtime[0]);
+            const uint32_t *definition = reinterpret_cast<const uint32_t *>(runtime[0]);
             registerInterior(definition, reinterpret_cast<const float *>(runtime), nameAt(definition, 0x2c));
         }
         return result;
@@ -63,30 +65,38 @@ namespace mod::save_block
     {
         if (ttyd::evtmgr_cmd::evtGetValue(evt, evt->evtArguments[1]) == 3)
         {
-            auto *definition = reinterpret_cast<const uint32_t *>(
-                ttyd::evtmgr_cmd::evtGetValue(evt, evt->evtArguments[0]));
-            if (definition) registerInterior(definition, nullptr, nameAt(definition, 0x20));
+            auto *definition = reinterpret_cast<const uint32_t *>(ttyd::evtmgr_cmd::evtGetValue(evt, evt->evtArguments[0]));
+            if (definition) 
+                registerInterior(definition, nullptr, nameAt(definition, 0x20));
         }
         return doorParamTrampoline(evt, firstCall);
     }
 
+    typedef const uint32_t *(*GetMapObjFunc)(const char *);
+    typedef void (*HitObjGetPosFunc)(const char *, vec3 *);
+    typedef void (*DoorPositionFunc)(uint32_t, const char *, const char *, const char *, vec3 *, vec3 *, int32_t);
+
     static bool getInteriorExit(vec3 &position)
     {
-        auto mapGetMapObj = reinterpret_cast<const uint32_t *(*)(const char *)>(0x8001f878);
-        auto hitObjGetPos = reinterpret_cast<void (*)(const char *, vec3 *)>(0x8001449c);
-        auto doorPosition = reinterpret_cast<void (*)(uint32_t, const char *, const char *, const char *,
-                                                     vec3 *, vec3 *, int32_t)>(0x800e884c);
+        GetMapObjFunc mapGetMapObj = reinterpret_cast<GetMapObjFunc>(0x8001f878);
+        HitObjGetPosFunc hitObjGetPos = reinterpret_cast<HitObjGetPosFunc>(0x8001449c);
+        DoorPositionFunc doorPosition = reinterpret_cast<DoorPositionFunc>(0x800e884c);
+
         for (uint32_t i = 0; i < interiorCount; ++i)
         {
             const auto &interior = interiors[i];
             const auto *object = mapGetMapObj(interior.group);
             // Door initialization hides the interior; entering clears flag 1.
-            if (!object || (object[0] & 1)) continue;
+            if (!object || (object[0] & 1)) 
+                continue;
+
             const auto *definition = interior.definition;
             if (interior.runtime)
             {
                 const char *outsideHit = nameAt(definition, 0x10);
-                if (!outsideHit) continue;
+                if (!outsideHit) 
+                    continue;
+
                 hitObjGetPos(outsideHit, &position);
                 // in_pos is the exterior approach point; out_pos is indoors.
                 position.x = interior.runtime[1];
@@ -94,11 +104,11 @@ namespace mod::save_block
             }
             else
             {
-                if (!nameAt(definition, 0x10)) continue;
+                if (!nameAt(definition, 0x10)) 
+                    continue;
                 vec3 inside = {};
                 // Mode 5 returns the exterior approach point; mode 4 is indoors.
-                doorPosition(definition[1], nameAt(definition, 0x0c), nameAt(definition, 0x10),
-                             nameAt(definition, 0x14), &inside, &position, 0);
+                doorPosition(definition[1], nameAt(definition, 0x0c), nameAt(definition, 0x10), nameAt(definition, 0x14), &inside, &position, 0);
             }
             return true;
         }
@@ -113,10 +123,12 @@ namespace mod::save_block
         query.targetPosition.y += 30.0f;
         query.targetDirection.y = -1.0f;
         query.inOutTargetDistance = 150.0f;
+
         // Use the same collision filter as Mario's normal ground search.
         auto groundFilter = reinterpret_cast<PFN_HitFilterFunction>(0x800915e4);
-        if (hitCheckVecFilter(&query, groundFilter) && query.hitNormal.y > 0.5f)
+        if (hitCheckVecFilter(&query, groundFilter) && query.hitNormal.y > 0.5f) 
             position.y = query.hitPosition.y;
+
         // evt_mario_get_pos mode 1 subtracts this vanilla foot clearance.
         position.y += 1.0f;
     }
@@ -135,7 +147,7 @@ namespace mod::save_block
         vec3 exit = {};
         if (itemSaveActive)
         {
-            auto *savedWork = static_cast<GlobalWork *>(destination);
+            GlobalWork *savedWork = static_cast<GlobalWork *>(destination);
             if (getInteriorExit(exit))
             {
                 placeFeetOnFloor(exit);
