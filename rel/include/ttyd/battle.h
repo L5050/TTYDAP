@@ -539,7 +539,7 @@ namespace ttyd::battle
         int8_t pad_work[0x1fc * 4];
         BattleWorkCommand command_work;
         BattleWorkActionCommandManager ac_manager_work;
-        ttyd::npcdrv::FbatBattleInformation *fbat_info;
+        FbatBattleInformation *fbat_info;
         int8_t status_window_related[0x14];
         int8_t unk_02750[4];
         int8_t camera_work[0x104];
