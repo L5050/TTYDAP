@@ -155,7 +155,8 @@ const uint16_t GSWF_ARR[] = {
     3880,
 
     // Visited Rogueport
-    6300};
+    6300
+};
 constexpr int32_t GSWF_ARR_SIZE = sizeof(GSWF_ARR) / sizeof(GSWF_ARR[0]);
 
 namespace mod::ap_cooking
@@ -228,12 +229,7 @@ namespace mod::owr
     KEEP_VAR int32_t (*g_pouchCheckItem_trampoline)(int32_t) = nullptr;
     KEEP_VAR int32_t (*g_sandersBombHitPosition_trampoline)(ttyd::evtmgr::EvtEntry *, bool) = nullptr;
     KEEP_VAR void (*g_swSet_trampoline)(int) = nullptr;
-    KEEP_VAR int32_t (*g_BattleCalculateDamage_trampoline)(BattleWorkUnit *,
-                                                           BattleWorkUnit *,
-                                                           BattleWorkUnitPart *,
-                                                           BattleWeapon *,
-                                                           uint32_t *,
-                                                           uint32_t) = nullptr;
+    KEEP_VAR int32_t (*g_BattleCalculateDamage_trampoline)(BattleWorkUnit *, BattleWorkUnit *, BattleWorkUnitPart *, BattleWeapon *, uint32_t *, uint32_t) = nullptr;
     KEEP_VAR int32_t (*g_InterruptStop_trampoline)(ttyd::evtmgr::EvtEntry *, bool) = nullptr;
     KEEP_VAR int32_t (*g_BattleCheckConcluded_trampoline)(void *) = nullptr;
     KEEP_VAR void (*g_btlseqFirstAct_trampoline)(void *) = nullptr;
@@ -335,8 +331,7 @@ namespace mod::owr
         const bool apEnabled = static_cast<bool>(gState->apSettings->apEnabled);
         if (apEnabled)
         {
-            ttyd::mario_pouch::pouchSetPartyColor(static_cast<uint8_t>(ttyd::party::PartyMembers::kYoshi),
-                                                  gState->apSettings->yoshiColor);
+            ttyd::mario_pouch::pouchSetPartyColor(static_cast<uint8_t>(ttyd::party::PartyMembers::kYoshi), gState->apSettings->yoshiColor);
 
             ttyd::mario_pouch::pouchSetYoshiName(gState->apSettings->yoshiName);
 
@@ -642,8 +637,7 @@ namespace mod::owr
             int32_t min_val = 0, max_val = 99, initial_val = 0, step_val = 1;
             const char *params = pos + 10;
 
-            const int32_t parsed =
-                sscanf(params, " %" PRId32 " %" PRId32 " %" PRId32 " %" PRId32, &min_val, &max_val, &initial_val, &step_val);
+            const int32_t parsed = sscanf(params, " %" PRId32 " %" PRId32 " %" PRId32 " %" PRId32, &min_val, &max_val, &initial_val, &step_val);
 
             const int32_t initial = ttyd::swdrv::swByteGet(1724);
             if (initial > 0)
@@ -902,8 +896,7 @@ namespace mod::owr
             sToastCount--;
 
             const char *name = "???";
-            if (item >= 0 && item < static_cast<int32_t>(sizeof(ttyd::item_data::itemDataTable) /
-                                                         sizeof(ttyd::item_data::itemDataTable[0])))
+            if (item >= 0 && item < static_cast<int32_t>(sizeof(ttyd::item_data::itemDataTable) / sizeof(ttyd::item_data::itemDataTable[0])))
             {
                 const char *nameKey = ttyd::item_data::itemDataTable[item].name;
                 if (nameKey)
@@ -1029,8 +1022,14 @@ namespace mod::owr
             // Sender names are plain text, never game message commands.
             // Older clients can leave a truncated '<...>' tag in the ring;
             // FontGetMessageWidth then dereferences msgGetCommand's null result.
-            entry.sender[n] = c == '<' ? '(' : c == '>' ? ')' :
-                              (c >= 0x20 && c < 0x7F) ? c : '?';
+            if (c == '<') 
+                entry.sender[n] = '(';
+            else if (c == '>') 
+                entry.sender[n] = ')';
+            else if (c >= 0x20 && c < 0x7F) 
+                entry.sender[n] = c;
+            else 
+                entry.sender[n] = '?';
         }
         entry.sender[n] = '\0';
         sRecvPendingCount++;
@@ -1061,8 +1060,7 @@ namespace mod::owr
 
             const char *name = "???";
             const uint32_t nameRgb = kRecvFeedColors[entry.cls];
-            if (entry.item >= 0 && entry.item < static_cast<int32_t>(sizeof(ttyd::item_data::itemDataTable) /
-                                                                     sizeof(ttyd::item_data::itemDataTable[0])))
+            if (entry.item >= 0 && entry.item < static_cast<int32_t>(sizeof(ttyd::item_data::itemDataTable) / sizeof(ttyd::item_data::itemDataTable[0])))
             {
                 const char *nameKey = ttyd::item_data::itemDataTable[entry.item].name;
                 if (nameKey)
@@ -1077,8 +1075,7 @@ namespace mod::owr
 
             // "Received <Item> from <player>" (item in its classification color)
             const char *prefixText = "Received ";
-            const float prefixWidth =
-                static_cast<float>(ttyd::fontmgr::FontGetMessageWidth(prefixText)) * kRecvFeedTextScale;
+            const float prefixWidth = static_cast<float>(ttyd::fontmgr::FontGetMessageWidth(prefixText)) * kRecvFeedTextScale;
             const float nameWidth = static_cast<float>(ttyd::fontmgr::FontGetMessageWidth(name)) * kRecvFeedTextScale;
 
             char senderText[kRecvFeedSenderLen + 8];
@@ -1086,21 +1083,17 @@ namespace mod::owr
             if (entry.sender[0] != '\0')
             {
                 snprintf(senderText, sizeof(senderText), " from %s", entry.sender);
-                senderWidth = static_cast<float>(ttyd::fontmgr::FontGetMessageWidth(senderText)) *
-                              kRecvFeedTextScale;
+                senderWidth = static_cast<float>(ttyd::fontmgr::FontGetMessageWidth(senderText)) * kRecvFeedTextScale;
             }
 
             uint32_t plateColor = (static_cast<uint32_t>(alpha) * 2) / 5; // translucent black plate
-            ttyd::windowdrv::windowDispGX_Waku_col(0, &plateColor, kRecvFeedX - 8.0f, y + 4.0f,
-                                                   prefixWidth + nameWidth + senderWidth + 16.0f, kRecvFeedRowHeight,
-                                                   8.0f);
+            ttyd::windowdrv::windowDispGX_Waku_col(0, &plateColor, kRecvFeedX - 8.0f, y + 4.0f, prefixWidth + nameWidth + senderWidth + 16.0f, kRecvFeedRowHeight, 8.0f);
 
             const uint32_t textAlpha = static_cast<uint32_t>(alpha);
             gSelf->DrawString(prefixText, kRecvFeedX, y, 0xC8C8C800 | textAlpha, kRecvFeedTextScale);
             gSelf->DrawString(name, kRecvFeedX + prefixWidth, y, nameRgb | textAlpha, kRecvFeedTextScale);
             if (senderWidth != 0.0f)
-                gSelf->DrawString(senderText, kRecvFeedX + prefixWidth + nameWidth, y, 0xC8C8C800 | textAlpha,
-                                  kRecvFeedTextScale);
+                gSelf->DrawString(senderText, kRecvFeedX + prefixWidth + nameWidth, y, 0xC8C8C800 | textAlpha, kRecvFeedTextScale);
         }
     }
 
@@ -1148,8 +1141,7 @@ namespace mod::owr
         // so the seed can't be casually read out of RAM mid-run; the client verifies against
         // the same encoding. Keep in sync with SEED_OBFUSCATION_KEY in the apworld's Data.py.
         constexpr uintptr_t kSeedNameAddr = 0x80003210;
-        constexpr uint8_t kSeedObfuscationKey[16] = {0xA5, 0x1C, 0x7E, 0x33, 0xC9, 0x58, 0xE2, 0x0F,
-                                                     0x96, 0x41, 0xDB, 0x6A, 0x24, 0xB7, 0x5D, 0xF0};
+        constexpr uint8_t kSeedObfuscationKey[16] = {0xA5, 0x1C, 0x7E, 0x33, 0xC9, 0x58, 0xE2, 0x0F, 0x96, 0x41, 0xDB, 0x6A, 0x24, 0xB7, 0x5D, 0xF0};
 
         // Run-integrity state, persisted in the save file. The (still obfuscated) seed is
         // stamped into GSW bytes 1680-1695 the first frame a file is active, binding the file
@@ -1355,9 +1347,7 @@ namespace mod::owr
                 const int32_t rtcDelta = static_cast<int32_t>(rtc - sLastRtc);
                 const int32_t frameSeconds = static_cast<int32_t>((frames - sLastFrames) / 60);
                 const int32_t drift = rtcDelta - frameSeconds;
-                const bool driftForgiven = drift <= kGraceMaxDriftSeconds &&
-                                           (sSeqChangedSinceLastPoll || sExiBusySinceLastPoll ||
-                                            sDiscReadSinceLastPoll || sGracePollsRemaining != 0);
+                const bool driftForgiven = drift <= kGraceMaxDriftSeconds && (sSeqChangedSinceLastPoll || sExiBusySinceLastPoll || sDiscReadSinceLastPoll || sGracePollsRemaining != 0);
                 if (rtcDelta < -1 || (drift > 1 && !driftForgiven))
                     *reinterpret_cast<uint8_t *>(kRunDirtyFlagAddr) |= kDirtyWallClockJump;
 
@@ -1462,8 +1452,7 @@ namespace mod::owr
             }
             if (!name)
                 return -1;
-            const bool jingle = strncmp(name, "BGM_FF_", 7) == 0 || strcmp(name, "BGM_BATTLE_WIN1") == 0 ||
-                                strcmp(name, "BGM_BATTLE_WIN2") == 0 || strcmp(name, "BGM_BATTLE_LOSE1") == 0;
+            const bool jingle = strncmp(name, "BGM_FF_", 7) == 0 || strcmp(name, "BGM_BATTLE_WIN1") == 0 || strcmp(name, "BGM_BATTLE_WIN2") == 0 || strcmp(name, "BGM_BATTLE_LOSE1") == 0;
             if (!jingle)
                 return -1;
         }
@@ -1569,8 +1558,7 @@ namespace mod::owr
             ttyd::swdrv::swByteSet(kPaperModeSaveGsw, 3);
         else if (motion == MarioMotion::kPlane)
             ttyd::swdrv::swByteSet(kPaperModeSaveGsw, 4);
-        else if (motion == MarioMotion::kStay || motion == MarioMotion::kWalk || motion == MarioMotion::kDash ||
-                 motion == MarioMotion::kLand)
+        else if (motion == MarioMotion::kStay || motion == MarioMotion::kWalk || motion == MarioMotion::kDash || motion == MarioMotion::kLand)
         {
             ttyd::swdrv::swByteSet(kPaperModeSaveGsw, 0);
         }
@@ -1594,9 +1582,7 @@ namespace mod::owr
         const uint8_t dirtyMask = *reinterpret_cast<uint8_t *>(kRunDirtyFlagAddr);
 
         char text[32];
-        snprintf(text, sizeof(text), "%u:%02u:%02u.%02u", static_cast<unsigned int>(seconds / 3600),
-                 static_cast<unsigned int>((seconds / 60) % 60), static_cast<unsigned int>(seconds % 60),
-                 static_cast<unsigned int>(centis));
+        snprintf(text, sizeof(text), "%u:%02u:%02u.%02u", static_cast<unsigned int>(seconds / 3600), static_cast<unsigned int>((seconds / 60) % 60), static_cast<unsigned int>(seconds % 60), static_cast<unsigned int>(centis));
         gSelf->DrawString(text, -272.0f, -196.0f, dirtyMask != 0 ? 0xFF5050FF : 0xFFFFFFC8, 0.8f);
 
         if (dirtyMask != 0)
@@ -1618,8 +1604,7 @@ namespace mod::owr
                 if ((dirtyMask & kDirtyLabels[i].bit) == 0)
                     continue;
                 if (pos < sizeof(reasons))
-                    pos += snprintf(reasons + pos, sizeof(reasons) - pos, "%s%s", first ? "" : ", ",
-                                    kDirtyLabels[i].label);
+                    pos += snprintf(reasons + pos, sizeof(reasons) - pos, "%s%s", first ? "" : ", ", kDirtyLabels[i].label);
                 first = false;
             }
             gSelf->DrawString(reasons, -272.0f, -176.0f, 0xFF5050FF, 0.62f);
@@ -1667,9 +1652,7 @@ namespace mod::owr
 
         char timeLine[40];
         char seedLine[40];
-        snprintf(timeLine, sizeof(timeLine), "Time: %u:%02u:%02u.%02u%s", static_cast<unsigned int>(seconds / 3600),
-                 static_cast<unsigned int>((seconds / 60) % 60), static_cast<unsigned int>(seconds % 60),
-                 static_cast<unsigned int>(centis), dirtyMark);
+        snprintf(timeLine, sizeof(timeLine), "Time: %u:%02u:%02u.%02u%s", static_cast<unsigned int>(seconds / 3600), static_cast<unsigned int>((seconds / 60) % 60), static_cast<unsigned int>(seconds % 60), static_cast<unsigned int>(centis), dirtyMark);
         snprintf(seedLine, sizeof(seedLine), "Seed: %s", seed);
 
         // Verification code: the frame count and dirty mask are the payload, authenticated
@@ -1685,21 +1668,17 @@ namespace mod::owr
         uint32_t msgLen = 0;
         while (scratch[msgLen] != '\0')
             msgLen++;
-        const uint32_t mac =
-            fnv1a32(scratch, msgLen, fnv1a32(kSeedObfuscationKey, sizeof(kSeedObfuscationKey), 0x811C9DC5u));
+        const uint32_t mac = fnv1a32(scratch, msgLen, fnv1a32(kSeedObfuscationKey, sizeof(kSeedObfuscationKey), 0x811C9DC5u));
 
         snprintf(scratch, sizeof(scratch), "%08X|%s", static_cast<unsigned int>(mac), seed);
         msgLen = 0;
         while (scratch[msgLen] != '\0')
             msgLen++;
-        const uint32_t mask =
-            fnv1a32(scratch, msgLen, fnv1a32(kSeedObfuscationKey, sizeof(kSeedObfuscationKey), 0xCBF29CE4u));
+        const uint32_t mask = fnv1a32(scratch, msgLen, fnv1a32(kSeedObfuscationKey, sizeof(kSeedObfuscationKey), 0xCBF29CE4u));
         const uint32_t whitened = payload ^ mask;
 
         char codeLine[40];
-        snprintf(codeLine, sizeof(codeLine), "Code: %04X-%04X-%04X-%04X", static_cast<unsigned int>(whitened >> 16),
-                 static_cast<unsigned int>(whitened & 0xFFFF), static_cast<unsigned int>(mac >> 16),
-                 static_cast<unsigned int>(mac & 0xFFFF));
+        snprintf(codeLine, sizeof(codeLine), "Code: %04X-%04X-%04X-%04X", static_cast<unsigned int>(whitened >> 16), static_cast<unsigned int>(whitened & 0xFFFF), static_cast<unsigned int>(mac >> 16), static_cast<unsigned int>(mac & 0xFFFF));
 
         gSelf->DrawString(timeLine, -272.0f, -128.0f, 0xFFFFFFFF, 0.9f);
         gSelf->DrawString(seedLine, -272.0f, -154.0f, 0xFFFFFFFF, 0.9f);
@@ -1799,8 +1778,8 @@ namespace mod::owr
             ttyd::swdrv::swSet(6305);
         else if (strncmp(map, "mri", 3) == 0)
             ttyd::swdrv::swSet(6306);
-        else if (!ttyd::mario::marioCtrlOffChk() && // marioCtrlOffChk because of flurries missing necklace cutscene
-                 strcmp(map, "win_04") == 0)
+        // marioCtrlOffChk because of flurries missing necklace cutscene
+        else if (!ttyd::mario::marioCtrlOffChk() && strcmp(map, "win_04") == 0)
             ttyd::swdrv::swSet(6307);
         else if (strncmp(map, "tou", 3) == 0)
             ttyd::swdrv::swSet(6308);
@@ -1864,12 +1843,7 @@ namespace mod::owr
 
     // Get destination map and bero given source map and bero
     // Returns true if found, false if not found
-    KEEP_FUNC bool getDestination(EntranceData *entranceData,
-                                  size_t count,
-                                  const char *srcMap,
-                                  const char *srcBero,
-                                  const char **outDestMap,
-                                  const char **outDestBero)
+    KEEP_FUNC bool getDestination(EntranceData *entranceData, size_t count, const char *srcMap, const char *srcBero, const char **outDestMap, const char **outDestBero)
     {
         if (!srcBero)
         {
@@ -1922,6 +1896,38 @@ namespace mod::owr
         }
         return false;
     }
+
+    struct CutsceneEntry {
+        int32_t bytes[2];
+        int32_t values[2];
+        int32_t set_byte;
+        int32_t set_value;
+    } cutscenes[] = {
+        {{1711, -1},   {1, -1},  1711, 3 }, // Hooktail's Castle Intro
+        {{1718, -1},   {3, -1},  1718, 5 }, // Rougeport Sewers Punio Post Passageway Opened
+        {{1713, -1},   {3, -1},  1713, 4 }, // The Great Tree Ms. Mowz Knocks Out X-Naut
+        {{2400, 1703}, {1, 12},  1703, 14}, // Glitz Pit Rawk Hawk Defeated
+        {{1703, -1},   {15, -1}, 1703, 17}, // Glitz Pit Air Vent (Champ's Room -> Grubba's Office)
+        {{1703, -1},   {18, -1}, 1703, 19}, // Glitz Pit Finding Grubba's Paper in Desk
+        {{1714, -1},   {5, -1},  1714, 6 }, // Creepy Steeple Intro
+        {{1719, -1},   {2, -1},  1719, 3 }, // Keelhaul Key After Saving Bobbery from Tree
+        {{1717, -1},   {1, -1},  1717, 3 }, // Pirate's Grotto Post Entry
+        {{1717, -1},   {7, -1},  1717, 9 }, // Pirate's Grotto Pre-Cortez
+        {{1709, -1},   {5, -1},  1709, 6 }, // Keelhaul Key Frankie's 100 I Love Yous
+        {{1709, -1},   {10, -1}, 1709, 11}, // Rougeport Westside Post Train Ticket Check
+        {{1706, -1},   {2, -1},  1706, 6 }, // Excess Express Long Intro
+        {{1706, -1},   {7, -1},  1706, 10}, // Excess Express Talking to Pennington
+        {{1706, -1},   {11, -1}, 1706, 12}, // Excess Express Agreed to Help Bub the Bob-omb
+        {{1706, -1},   {15, -1}, 1706, 18}, // Excess Express Agreed to Help the Conductor
+        {{1706, -1},   {23, -1}, 1706, 24}, // Excess Express Talked to Pennington & Ratooey Businessman
+        {{1706, -1},   {26, -1}, 1706, 27}, // Excess Express Examined Paper in Cabin 005
+        {{1720, -1},   {4, -1},  1720, 5 }, // Riverside Station Seeing Smorgs
+        {{1706, -1},   {33, -1}, 1706, 35}, // Excess Express Pre-Smorg
+        {{1706, -1},   {38, -1}, 1706, 40}, // Poshley Heights Pre-Garnet Star
+        {{1707, -1},   {7, -1},  1707, 8 }, // X-Naut Fortress Entry
+        {{1708, -1},   {5, -1},  1708, 6 }, // Riddle Tower Intro
+        {{1708, -1},   {14, -1}, 1708, 15}, // Palace of Shadow Pre-Grodus
+    };
 
     KEEP_FUNC void seqSetSeqHook(SeqIndex seq, const char *map, const char *bero)
     {
@@ -1981,88 +1987,30 @@ namespace mod::owr
             ttyd::swdrv::swSet(2884);
 
         // Advance Ch.5 prologue if post-cortez
-        if (ttyd::swdrv::swByteGet(1717) >= 10 && ttyd::swdrv::swByteGet(1705) < 7 && strncmp(map, "muj", 3) != 0 &&
-            strncmp(map, "dou", 3) != 0)
+        if (ttyd::swdrv::swByteGet(1717) >= 10 && ttyd::swdrv::swByteGet(1705) < 7 && strncmp(map, "muj", 3) != 0 && strncmp(map, "dou", 3) != 0)
             ttyd::swdrv::swByteSet(1705, 11);
 
         const ttyd::mario::Player *playerPtr = ttyd::mario::marioGetPtr();
-        if (strncmp(map, "tou", 3) == 0 && ttyd::swdrv::swGet(6075) == 1 &&
-            playerPtr->prevFollowerId == ttyd::party::PartyMembers::kEgg)
+        if (strncmp(map, "tou", 3) == 0 && ttyd::swdrv::swGet(6075) == 1 && playerPtr->prevFollowerId == ttyd::party::PartyMembers::kEgg)
             ttyd::party::partyKill2(1);
 
         if (gState->apSettings->cutsceneSkip)
         {
-            if (ttyd::swdrv::swByteGet(1711) == 1) // Hooktail's Castle Intro
-                ttyd::swdrv::swByteSet(1711, 3);
-
-            if (ttyd::swdrv::swByteGet(1718) == 3) // Rougeport Sewers Punio Post Passageway Opened
-                ttyd::swdrv::swByteSet(1718, 5);
-
-            if (ttyd::swdrv::swByteGet(1713) == 3) // The Great Tree Ms. Mowz Knocks Out X-Naut
-                ttyd::swdrv::swByteSet(1713, 4);
-
-            if (ttyd::swdrv::swGet(2400) == 1 && ttyd::swdrv::swByteGet(1703) == 12) // Glitz Pit Rawk Hawk Defeated
-                ttyd::swdrv::swByteSet(1703, 14);
-
-            if (ttyd::swdrv::swByteGet(1703) == 15) // Glitz Pit Air Vent (Champ's Room -> Grubba's Office)
-                ttyd::swdrv::swByteSet(1703, 17);
-
-            if (ttyd::swdrv::swByteGet(1703) == 18) // Glitz Pit Finding Grubba's Paper in Desk
-                ttyd::swdrv::swByteSet(1703, 19);
-
-            if (ttyd::swdrv::swByteGet(1714) == 5) // Creepy Steeple Intro
-                ttyd::swdrv::swByteSet(1714, 6);
-
-            if (ttyd::swdrv::swByteGet(1719) == 2) // Keelhaul Key After Saving Bobbery from Tree
-                ttyd::swdrv::swByteSet(1719, 3);
-
-            if (ttyd::swdrv::swByteGet(1717) == 1) // Pirate's Grotto Post Entry
-                ttyd::swdrv::swByteSet(1717, 3);
-
-            if (ttyd::swdrv::swByteGet(1717) == 7) // Pirate's Grotto Pre-Cortez
-                ttyd::swdrv::swByteSet(1717, 9);
-
-            if (ttyd::swdrv::swByteGet(1709) == 5) // Keelhaul Key Frankie's 100 I Love Yous
-                ttyd::swdrv::swByteSet(1709, 6);
-
-            if (ttyd::swdrv::swByteGet(1709) == 10) // Rougeport Westside Post Train Ticket Check
-                ttyd::swdrv::swByteSet(1709, 11);
-
-            if (ttyd::swdrv::swByteGet(1706) == 2) // Excess Express Long Intro
-                ttyd::swdrv::swByteSet(1706, 6);
-
-            if (ttyd::swdrv::swByteGet(1706) == 7) // Excess Express Talking to Pennington
-                ttyd::swdrv::swByteSet(1706, 10);
-
-            if (ttyd::swdrv::swByteGet(1706) == 11) // Excess Express Agreed to Help Bub the Bob-omb
-                ttyd::swdrv::swByteSet(1706, 12);
-
-            if (ttyd::swdrv::swByteGet(1706) == 15) // Excess Express Agreed to Help the Conductor
-                ttyd::swdrv::swByteSet(1706, 18);
-
-            if (ttyd::swdrv::swByteGet(1706) == 23) // Excess Express Talked to Pennington & Ratooey Businessman
-                ttyd::swdrv::swByteSet(1706, 24);
-
-            if (ttyd::swdrv::swByteGet(1706) == 26) // Excess Express Examined Paper in Cabin 005
-                ttyd::swdrv::swByteSet(1706, 27);
-
-            if (ttyd::swdrv::swByteGet(1720) == 4) // Riverside Station Seeing Smorgs
-                ttyd::swdrv::swByteSet(1720, 5);
-
-            if (ttyd::swdrv::swByteGet(1706) == 33) // Excess Express Pre-Smorg
-                ttyd::swdrv::swByteSet(1706, 35);
-
-            if (ttyd::swdrv::swByteGet(1706) == 38) // Poshley Heights Pre-Garnet Star
-                ttyd::swdrv::swByteSet(1706, 40);
-
-            if (ttyd::swdrv::swByteGet(1707) == 7) // X-Naut Fortress Entry
-                ttyd::swdrv::swByteSet(1707, 8);
-
-            if (ttyd::swdrv::swByteGet(1708) == 5) // Riddle Tower Intro
-                ttyd::swdrv::swByteSet(1708, 6);
-
-            if (ttyd::swdrv::swByteGet(1708) == 14) // Palace of Shadow Pre-Grodus
-                ttyd::swdrv::swByteSet(1708, 15);
+            for (int i = 0; i < sizeof(cutscenes) / sizeof(*cutscenes); i++) {
+                bool isMatch = true;
+                for (int j = 0; j < sizeof(cutscenes[0].bytes) / sizeof(*cutscenes[0].bytes); j++) {
+                    if (cutscenes[i].bytes[j] < 0) 
+                        break;
+                    
+                    if (ttyd::swdrv::swByteGet(cutscenes[i].bytes[j]) != cutscenes[i].values[j]) {
+                        isMatch = false;
+                        break;
+                    }
+                }
+                if (isMatch) {
+                    ttyd::swdrv::swByteSet(cutscenes[i].set_byte, cutscenes[i].set_byte);
+                }
+            }
         }
 
         // Update the map name if entering the pit with a checkpoint
@@ -2113,8 +2061,10 @@ namespace mod::owr
 
             if (followerPtr)
             {
-                if (followerPtr->currentMemberId != PartyMembers::kPunio)
+                if (followerPtr->currentMemberId != PartyMembers::kPunio) 
+                {
                     spawnPartnerOrFollower(PartyMembers::kPunio);
+                }
             }
             else
             {
@@ -2126,36 +2076,36 @@ namespace mod::owr
         {
             uint8_t value = ttyd::swdrv::swByteGet(1706);
 
-            if ((value >= 8 && value < 14) || (value >= 29 && value < 30))
+            if ((value >= 8 && value < 14) || value == 29)
                 map = "rsh_01_b";
-            else if ((value >= 14 && value < 22) || (value >= 30 && value < 31))
+            else if ((value >= 14 && value < 22) || value == 30)
                 map = "rsh_01_c";
         }
         else if (strcmp(map, "rsh_02_a") == 0)
         {
             uint8_t value = ttyd::swdrv::swByteGet(1706);
 
-            if ((value >= 8 && value < 14) || (value >= 29 && value < 30))
+            if ((value >= 8 && value < 14) || value == 29)
                 map = "rsh_02_b";
-            else if ((value >= 14 && value < 22) || (value >= 30 && value < 31))
+            else if ((value >= 14 && value < 22) || value == 30)
                 map = "rsh_02_c";
         }
         else if (strcmp(map, "rsh_03_a") == 0)
         {
             uint8_t value = ttyd::swdrv::swByteGet(1706);
 
-            if ((value >= 8 && value < 14) || (value >= 29 && value < 30))
+            if ((value >= 8 && value < 14) || value == 29)
                 map = "rsh_03_b";
-            else if ((value >= 14 && value < 22) || (value >= 30 && value < 31))
+            else if ((value >= 14 && value < 22) || value == 30)
                 map = "rsh_03_c";
         }
         else if (strcmp(map, "rsh_04_a") == 0)
         {
             uint8_t value = ttyd::swdrv::swByteGet(1706);
 
-            if ((value >= 8 && value < 14) || (value >= 29 && value < 30))
+            if ((value >= 8 && value < 14) || value == 29)
                 map = "rsh_04_b";
-            else if ((value >= 14 && value < 22) || (value >= 30 && value < 31))
+            else if ((value >= 14 && value < 22) || value == 30)
                 map = "rsh_04_c";
         }
         else if (strcmp(map, "aaa_00") == 0)
@@ -2218,7 +2168,8 @@ namespace mod::owr
     {
         mod::save_block::ResetMap();
         g__load_trampoline(mapName, entranceName, beroName);
-        for (int i = 8; i < 16; i++) gState->state_msgWork[i] = 0;
+        for (int i = 8; i < 16; i++) 
+            gState->state_msgWork[i] = 0;
         ttyd::msgdrv::msgLoad("mod", 2);
         ttyd::msgdrv::msgLoad("desc", 3);
     }
@@ -2283,8 +2234,7 @@ namespace mod::owr
             return;
         const EnemyLoadout &loadout = gState->enemyLoadouts[index];
         const int32_t count = loadout.enemyCount;
-        if (!group || !group->enemy_data || group->num_enemies < 1 ||
-            group->num_enemies > 5 || count < 1 || count > 5)
+        if (!group || !group->enemy_data || group->num_enemies < 1 || group->num_enemies > 5 || count < 1 || count > 5)
             return;
 
         BattleUnitKind *kinds[5];
@@ -2331,8 +2281,7 @@ namespace mod::owr
 
     KEEP_FUNC void ApplyEnemyGroups(BattleGroupSetup *const *groups, const BattleGroupIndexRange &range)
     {
-        if (!groups || range.start < 0 ||
-            range.end >= NUM_BATTLE_GROUPS || range.start > range.end)
+        if (!groups || range.start < 0 || range.end >= NUM_BATTLE_GROUPS || range.start > range.end)
             return;
         // Capture every vanilla template before any formation's species is replaced.
         // The source may appear before or after its alternate in the area table.
@@ -2378,86 +2327,89 @@ namespace mod::owr
         return nullptr;
     }
 
+    int32_t bossExclusionsHp[] = {
+        0x09, // gesso_left_arm
+        0x0A, // gesso_right_arm
+        0x15, // chorobon_gundan
+        0x23, // rocket_punch
+        0x50, // gullible_christine
+        0x51, // gullible_nokotarou
+        0x52, // gullible_yoshi
+        0x53, // gullible_clauda
+        0x5F, // cortez_claw
+        0x60, // cortez_rapier
+        0x61, // cortez_sword
+        0x62, // cortez_saber
+        0x64, // gundan_zako
+        0x65, // gundan_zako
+        0x66, // gundan_zako
+        0x6C, // moamoa_tentacle
+        0x6D, // moamoa_tentacle
+        0x6E, // moamoa_tentacle
+        0x6F, // moamoa_mouth
+        0x7A, // rocket_punch_mkII
+        0x95, // SQ hand
+        0x97, // SQ hand
+        0x98, // SQ hand
+    };
     static bool IsBossHpScaleExcluded(int32_t unitType)
     {
-        switch (unitType)
-        {
-            case 0x09: // gesso_left_arm
-            case 0x0A: // gesso_right_arm
-            case 0x15: // chorobon_gundan
-            case 0x23: // rocket_punch
-            case 0x50: // gullible_christine
-            case 0x51: // gullible_nokotarou
-            case 0x52: // gullible_yoshi
-            case 0x53: // gullible_clauda
-            case 0x5F: // cortez_claw
-            case 0x60: // cortez_rapier
-            case 0x61: // cortez_sword
-            case 0x62: // cortez_saber
-            case 0x64: // gundan_zako
-            case 0x65: // gundan_zako
-            case 0x66: // gundan_zako
-            case 0x6C: // moamoa_tentacle
-            case 0x6D: // moamoa_tentacle
-            case 0x6E: // moamoa_tentacle
-            case 0x6F: // moamoa_mouth
-            case 0x7A: // rocket_punch_mkII
-            case 0x95: // SQ hand
-            case 0x97: // SQ hand
-            case 0x98: // SQ hand
+        for (int i = 0; i < sizeof(bossExclusionsHp) / sizeof(*bossExclusionsHp); i++) {
+            if (bossExclusionsHp[i] == unitType) 
                 return true;
-            default:
-                return false;
         }
+        return false;
     }
 
+    int32_t bossExclusionsDef[] = {
+        0x09, // gesso_left_arm
+        0x0A, // gesso_right_arm
+        0x15, // chorobon_gundan
+        0x23, // rocket_punch
+        0x50, // gullible_christine
+        0x51, // gullible_nokotarou
+        0x52, // gullible_yoshi
+        0x53, // gullible_clauda
+        0x5F, // cortez_claw
+        0x60, // cortez_rapier
+        0x61, // cortez_sword
+        0x62, // cortez_saber
+        0x64, // gundan_zako
+        0x65, // gundan_zako
+        0x66, // gundan_zako
+        0x6C, // moamoa_tentacle
+        0x6D, // moamoa_tentacle
+        0x6E, // moamoa_tentacle
+        0x6F, // moamoa_mouth
+        0x7A, // rocket_punch_mkII
+        0x93, // batten_satellite
+        0x95, // SQ hand
+        0x97, // SQ hand
+        0x98, // SQ hand
+    };
     static bool IsBossDefScaleExcluded(int32_t unitType)
     {
-        switch (unitType)
-        {
-            case 0x09: // gesso_left_arm
-            case 0x0A: // gesso_right_arm
-            case 0x15: // chorobon_gundan
-            case 0x23: // rocket_punch
-            case 0x50: // gullible_christine
-            case 0x51: // gullible_nokotarou
-            case 0x52: // gullible_yoshi
-            case 0x53: // gullible_clauda
-            case 0x5F: // cortez_claw
-            case 0x60: // cortez_rapier
-            case 0x61: // cortez_sword
-            case 0x62: // cortez_saber
-            case 0x64: // gundan_zako
-            case 0x65: // gundan_zako
-            case 0x66: // gundan_zako
-            case 0x6C: // moamoa_tentacle
-            case 0x6D: // moamoa_tentacle
-            case 0x6E: // moamoa_tentacle
-            case 0x6F: // moamoa_mouth
-            case 0x7A: // rocket_punch_mkII
-            case 0x93: // batten_satellite
-            case 0x95: // SQ hand
-            case 0x97: // SQ hand
-            case 0x98: // SQ hand
+        for (int i = 0; i < sizeof(bossExclusionsDef) / sizeof(*bossExclusionsDef); i++) {
+            if (bossExclusionsDef[i] == unitType) 
                 return true;
-            default:
-                return false;
         }
+        return false;
     }
 
+    int32_t bossExclusionsPow[] = {
+        0x50, // gullible_christine
+        0x51, // gullible_nokotarou
+        0x52, // gullible_yoshi
+        0x53, // gullible_clauda
+    };
     static bool IsBossPowScaleExcluded(int32_t unitType)
     {
-        switch (unitType)
-        {
-            // The "gullible" partners in the fake mario fight have a gimmick where they match the POW of how much you've upgraded them, so best not to scale it.
-            case 0x50: // gullible_christine
-            case 0x51: // gullible_nokotarou
-            case 0x52: // gullible_yoshi
-            case 0x53: // gullible_clauda
-                return true; 
-            default:
-                return false;
+        // The "gullible" partners in the fake mario fight have a gimmick where they match the POW of how much you've upgraded them, so best not to scale it.
+        for (int i = 0; i < sizeof(bossExclusionsPow) / sizeof(*bossExclusionsPow); i++) {
+            if (bossExclusionsPow[i] == unitType) 
+                return true;
         }
+        return false;
     }
 
     static constexpr int32_t kHpScaleBlacklist[] = {
@@ -2465,7 +2417,6 @@ namespace mod::owr
         BattleUnitType::MINI_Z_YUX, // 0x74
         BattleUnitType::MINI_X_YUX, // 0x76
     };
-
     static bool IsHpScaleBlacklisted(int32_t unitType)
     {
         constexpr int32_t count = sizeof(kHpScaleBlacklist) / sizeof(kHpScaleBlacklist[0]);
@@ -2480,7 +2431,6 @@ namespace mod::owr
     static constexpr int32_t kEnemyPowScaleBlacklist[] = {
         0x46, // twinkling_pansy (Amazy Dayzee)
     };
-
     static bool IsEnemyPowScaleBlacklisted(int32_t unitType)
     {
         constexpr int32_t count = sizeof(kEnemyPowScaleBlacklist) / sizeof(kEnemyPowScaleBlacklist[0]);
@@ -2517,8 +2467,6 @@ namespace mod::owr
             case 0x79: // magnum_battender_mkII
                 MagnumBattenderMKIIPatches(scaledHp);
                 break;
-            default:
-                break;
         }
     }
 
@@ -2528,36 +2476,41 @@ namespace mod::owr
     {
         if (!group || !group->enemy_data || group->num_enemies <= 0)
             return 255;
+
         BattleUnitKind *first = group->enemy_data[0].unit_kind_params;
-        if (!first) return 255;
+        if (!first) 
+            return 255;
+        
         const int32_t vanillaLevel = static_cast<uint8_t>(first->level);
-        if (!(gState->apSettings->enemyStatScaling != 0)) return vanillaLevel;
+        if (!(gState->apSettings->enemyStatScaling != 0)) 
+            return vanillaLevel;
 
         const OSModuleInfo *rel = _globalWorkPtr->relocationBase;
-        const BattleStatRelValues *chapter = rel ? GetBattleStats(static_cast<RelId>(rel->id)) : nullptr;
+        const BattleStatRelValues *chapter = (rel ? GetBattleStats(static_cast<RelId>(rel->id)) : nullptr);
         int32_t highestLevel = 0;
         bool scaled = false;
         for (int32_t i = 0; i < group->num_enemies; ++i)
         {
             BattleUnitSetup *setup = &group->enemy_data[i];
             BattleUnitKind *kind = setup->unit_kind_params;
-            if (!kind) return 255;
+            if (!kind) 
+                return 255;
+
             int32_t level = static_cast<uint8_t>(kind->level);
             OrigKindEntry *entry = LookupOriginalEntry(setup);
-            if (entry && !entry->boss && (gState->apSettings->enemyRandomizer != 0) &&
-                !IsHpScaleBlacklisted(kind->unit_type))
+            if (entry && !entry->boss && (gState->apSettings->enemyRandomizer != 0) && !IsHpScaleBlacklisted(kind->unit_type))
             {
                 level = static_cast<uint8_t>(entry->level);
                 scaled = true;
             }
-            else if (!entry && chapter && rel->id != static_cast<uint32_t>(RelId::JON) &&
-                     (gState->apSettings->enemyRandomizer != 0) &&
-                     GetUnitKindById(kind->unit_type) && !IsHpScaleBlacklisted(kind->unit_type))
+            else if (!entry && chapter && rel->id != static_cast<uint32_t>(RelId::JON) && (gState->apSettings->enemyRandomizer != 0) && GetUnitKindById(kind->unit_type) && !IsHpScaleBlacklisted(kind->unit_type))
             {
                 level = static_cast<uint8_t>(chapter->level);
                 scaled = true;
             }
-            if (level > highestLevel) highestLevel = level;
+
+            if (level > highestLevel) 
+                highestLevel = level;
         }
         return scaled ? highestLevel : vanillaLevel;
     }
@@ -2570,27 +2523,27 @@ namespace mod::owr
             if (kind && kind->unit_type == BattleUnitType::SYSTEM)
             {
                 mod::vm::VM_UnlockAll(); // SYSTEM is first unit each battle: drop last fight's pins
-                for (auto &k : g_endScriptKind) k = nullptr;
-                for (auto &k : g_powOrigKind) k = nullptr;
+                for (auto &k : g_endScriptKind) 
+                    k = nullptr;
+                for (auto &k : g_powOrigKind) 
+                    k = nullptr;
                 g_currentBossOrigKind = nullptr;
             }
             mod::vm::VM_PrefetchForKind(reinterpret_cast<uint32_t>(kind), true);
         }
 
         OrigKindEntry *origEntry = LookupOriginalEntry(setup);
-        BattleUnitKind *bossOrigKind = (origEntry && origEntry->boss) ? origEntry->kind : nullptr;
-        BattleUnitKind *enemyOrigKind = (origEntry && !origEntry->boss) ? origEntry->kind : nullptr;
+        BattleUnitKind *bossOrigKind = ((origEntry && origEntry->boss) ? origEntry->kind : nullptr);
+        BattleUnitKind *enemyOrigKind = ((origEntry && !origEntry->boss) ? origEntry->kind : nullptr);
         if (bossOrigKind)
             g_currentBossOrigKind = bossOrigKind;
         else if (!origEntry && g_currentBossOrigKind && kind && kind->unit_type <= BattleUnitType::BONETAIL)
             bossOrigKind = g_currentBossOrigKind;
 
-
         // A unit standing in its own vanilla slot needs no scaling at all - skipping it
         // keeps its untouched vanilla stats regardless of what earlier fights may have
         // written into the shared kind structs.
-        const bool vanillaPlacement = origEntry && origEntry->kind && setup && setup->unit_kind_params &&
-                                      origEntry->kind->unit_type == setup->unit_kind_params->unit_type;
+        const bool vanillaPlacement = origEntry && origEntry->kind && setup && setup->unit_kind_params && origEntry->kind->unit_type == setup->unit_kind_params->unit_type;
 
         const OSModuleInfo *relPtr = _globalWorkPtr->relocationBase;
         if (relPtr && setup && setup->unit_kind_params)
@@ -2607,40 +2560,44 @@ namespace mod::owr
                     // event-spawned extra units, which are HP/DEF-excluded below anyway.
                     const int32_t origLevel = origEntry ? origEntry->level : bossOrigKind->level;
                     int32_t origHp = origEntry ? origEntry->maxHp : bossOrigKind->max_hp;
-                    if (bossOrigKind->unit_type >= 0x1F && bossOrigKind->unit_type <= 0x21)
-                        origHp = 31;
-                    if (bossOrigKind->unit_type == 0x5D || bossOrigKind->unit_type == 0x5E)
-                        origHp = 60;
-                    if (bossOrigKind->unit_type >= 0x85 && bossOrigKind->unit_type <= 0x87)
-                        origHp = 110;
-                    if (bossOrigKind->unit_type == 0x90 || bossOrigKind->unit_type == 0x91)
-                        origHp = 120;
+                    switch (bossOrigKind->unit_type) {
+                        case 0x1F ... 0x21:
+                            origHp = 31;
+                            break;
+                        case 0x5D ... 0x5E:
+                            origHp = 60;
+                            break;
+                        case 0x85 ... 0x87:
+                            origHp = 110;
+                            break;
+                        case 0x90 ... 0x91:
+                            origHp = 120;
+                            break;
+                    }
 
                     int32_t newHp = origHp;
-
                     BattleUnitKind *newKind = setup->unit_kind_params;
                     if (!IsBossHpScaleExcluded(newKind->unit_type))
                     {
                         if (gState->apSettings->bossScalingNerfs)
                         {
-                            if (newKind->unit_type >= 0x1F && newKind->unit_type <= 0x21) // boss_majolyne, boss_marilyn, boss_vivian
-                            {
-                                newHp = (origHp * newKind->max_hp) / 31;
-                            }
-
-                            if (newKind->unit_type == 0x5D || newKind->unit_type == 0x5E) // boss_cortez, boss_honeduka
-                            {
-                                newHp = (origHp * newKind->max_hp) / 60;
-                            }
-
-                            if (newKind->unit_type >= 0x85 && newKind->unit_type <= 0x87) // boss_majolyne_las, boss_marilyn_las, boss_rampell_las
-                            {
-                                newHp = (origHp * newKind->max_hp) / 110;
-                            }
-
-                            if (newKind->unit_type == 0x90 || newKind->unit_type == 0x91) // boss_koopa, boss_kamec_obaba
-                            {
-                                newHp = (origHp * newKind->max_hp) / 120;
+                            switch (newKind->unit_type) {
+                                case 0x1F ... 0x21:
+                                    // boss_majolyne, boss_marilyn, boss_vivian
+                                    newHp = (origHp * newKind->max_hp) / 31;
+                                    break;
+                                case 0x5D ... 0x5E:
+                                    // boss_cortez, boss_honeduka
+                                    newHp = (origHp * newKind->max_hp) / 60;
+                                    break;
+                                case 0x85 ... 0x87:
+                                    // boss_majolyne_las, boss_marilyn_las, boss_rampell_las
+                                    newHp = (origHp * newKind->max_hp) / 110;
+                                    break;
+                                case 0x90 ... 0x91:
+                                    // boss_koopa, boss_kamec_obaba
+                                    newHp = (origHp * newKind->max_hp) / 120;
+                                    break;
                             }
                         }
 
@@ -2655,19 +2612,20 @@ namespace mod::owr
 
                         newKind->max_hp = newHp;
                     }
+
                     if (!IsBossDefScaleExcluded(newKind->unit_type) && newKind->parts && bossOrigKind->parts)
                     {
-                        int32_t partCount = newKind->num_parts < bossOrigKind->num_parts ? newKind->num_parts : bossOrigKind->num_parts;
-                        for (int32_t i = 0; i < partCount; i++) newKind->parts[i].defense = bossOrigKind->parts[i].defense;
+                        int32_t partCount = (newKind->num_parts < bossOrigKind->num_parts ? newKind->num_parts : bossOrigKind->num_parts);
+                        for (int32_t i = 0; i < partCount; i++) 
+                            newKind->parts[i].defense = bossOrigKind->parts[i].defense;
                     }
+
                     // A Horde spawned by vanilla Gold Fuzzy retains its native 20 HP.
-                    const int32_t scriptHp = newKind->unit_type == 0x15 && !origEntry &&
-                                             bossOrigKind->unit_type == 0x14 ? 20 : origHp;
+                    const int32_t scriptHp = (newKind->unit_type == 0x15 && !origEntry && bossOrigKind->unit_type == 0x14 ? 20 : origHp);
                     ApplyBossScriptPatches(newKind->unit_type, scriptHp);
                 }
             }
-            else if (enemyOrigKind && (gState->apSettings->enemyRandomizer != 0) && (gState->apSettings->enemyStatScaling != 0) &&
-                     !IsHpScaleBlacklisted(setup->unit_kind_params->unit_type))
+            else if (enemyOrigKind && (gState->apSettings->enemyRandomizer != 0) && (gState->apSettings->enemyStatScaling != 0) && !IsHpScaleBlacklisted(setup->unit_kind_params->unit_type))
             {
                 // Enemy scaling mirrors boss scaling: the replacement fights with the
                 // vanilla HP, DEF and level of the enemy it replaced.
@@ -2676,9 +2634,9 @@ namespace mod::owr
                 newKind->level = origEntry->level;
                 if (newKind->parts && enemyOrigKind->parts)
                 {
-                    int32_t partCount =
-                        newKind->num_parts < enemyOrigKind->num_parts ? newKind->num_parts : enemyOrigKind->num_parts;
-                    for (int32_t i = 0; i < partCount; i++) newKind->parts[i].defense = enemyOrigKind->parts[i].defense;
+                    int32_t partCount = newKind->num_parts < enemyOrigKind->num_parts ? newKind->num_parts : enemyOrigKind->num_parts;
+                    for (int32_t i = 0; i < partCount; i++) 
+                        newKind->parts[i].defense = enemyOrigKind->parts[i].defense;
                 }
             }
             else
@@ -2697,14 +2655,13 @@ namespace mod::owr
         if (entered)
         {
             int32_t slot = entered->unit_id & 0x3F;
-            g_endScriptKind[slot] = (origEntry && origEntry->boss) ? origEntry->kind : nullptr;
+            g_endScriptKind[slot] = ((origEntry && origEntry->boss) ? origEntry->kind : nullptr);
             g_powOrigKind[slot] = nullptr;
             if (kind && !IsBossPowScaleExcluded(kind->unit_type))
             {
                 if (bossOrigKind && (gState->apSettings->bossStatScaling != 0) && (gState->apSettings->bossRandomizer != 0))
                     g_powOrigKind[slot] = bossOrigKind;
-                else if (enemyOrigKind && (gState->apSettings->enemyRandomizer != 0) && (gState->apSettings->enemyStatScaling != 0) &&
-                         !IsEnemyPowScaleBlacklisted(kind->unit_type))
+                else if (enemyOrigKind && (gState->apSettings->enemyRandomizer != 0) && (gState->apSettings->enemyStatScaling != 0) && !IsEnemyPowScaleBlacklisted(kind->unit_type))
                     g_powOrigKind[slot] = enemyOrigKind;
             }
         }
@@ -2720,42 +2677,39 @@ namespace mod::owr
             if (!u)
                 continue;
             BattleUnitKind *orig = g_endScriptKind[i];
-            void *evt = orig ? GetData_FromTable(orig->data_table, 0x3F) : ttyd::battle_unit::BtlUnit_GetData(u, 0x3F);
+            void *evt = (orig ? GetData_FromTable(orig->data_table, 0x3F) : ttyd::battle_unit::BtlUnit_GetData(u, 0x3F));
             if (!evt)
                 continue;
             ttyd::evtmgr::EvtEntry *th = ttyd::evtmgr::evtEntry(evt, 0xa, 0);
-            *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(th) + 0x160) = u->unit_id;
+            *((int32_t *)th->wActorThisPtr) = u->unit_id;
         }
     }
+
     KEEP_FUNC void ScaleUnitStats(BattleUnitKind *unit, RelId rel)
     {
         if (!unit)
             return;
         if (gState->apSettings->enemyRandomizer == 0 || gState->apSettings->enemyStatScaling == 0)
             return;
+
         const BattleStatRelValues *statRelValues = GetBattleStats(rel);
         BattleUnitKind *unit_kind = GetUnitKindById(unit->unit_type);
         if (!unit_kind || !statRelValues || rel == RelId::JON)
             return;
         if (IsHpScaleBlacklisted(unit->unit_type))
             return;
+
         unit->max_hp = statRelValues->base_hp;
         unit->level = statRelValues->level;
     }
 
-    KEEP_FUNC int32_t AlterDamageCalculation(BattleWorkUnit *attacker,
-                                             BattleWorkUnit *target,
-                                             BattleWorkUnitPart *target_part,
-                                             BattleWeapon *weapon,
-                                             uint32_t *unk0,
-                                             uint32_t unk1)
+    KEEP_FUNC int32_t AlterDamageCalculation(BattleWorkUnit *attacker, BattleWorkUnit *target, BattleWorkUnitPart *target_part, BattleWeapon *weapon, uint32_t *unk0, uint32_t unk1)
     {
-        int32_t base_atk = weapon ? static_cast<int32_t>(weapon->damage_function_params[0]) : 0;
+        int32_t base_atk = (weapon ? static_cast<int32_t>(weapon->damage_function_params[0]) : 0);
         bool overrode = false;
         // g_powOrigKind slots are only populated when the matching stat-scaling
         // option (boss or enemy) is enabled, so no settings check is needed here.
-        if (attacker && weapon && weapon->damage_function && !weapon->item_id &&
-            !(weapon->target_property_flags & 0x100000) && base_atk > 0)
+        if (attacker && weapon && weapon->damage_function && !weapon->item_id && !(weapon->target_property_flags & 0x100000) && base_atk > 0)
         {
             BattleUnitKind *origKind = g_powOrigKind[attacker->unit_id & 0x3F];
             if (origKind)
@@ -2765,7 +2719,7 @@ namespace mod::owr
                     atk = GetEnemyAtk(origKind->unit_type);
                 if (atk >= 0)
                 {
-                    if (atk < 1)
+                    if (atk == 0)
                         atk = 1;
                     if (atk > 99)
                         atk = 99;
@@ -2776,7 +2730,6 @@ namespace mod::owr
         }
 
         int32_t damage = g_BattleCalculateDamage_trampoline(attacker, target, target_part, weapon, unk0, unk1);
-
         if (overrode)
             weapon->damage_function_params[0] = static_cast<uint32_t>(base_atk);
         return damage;
@@ -2792,14 +2745,14 @@ namespace mod::owr
                 ttyd::battle::BattleWork *bw = ttyd::battle::g_BattleWork;
                 for (int32_t i = 0; i < 0x40; i++)
                 {
-                    BattleWorkUnit *u = reinterpret_cast<BattleWorkUnit *>(ttyd::battle::BattleGetUnitPtr(bw, i));
+                    BattleWorkUnit *u = ttyd::battle::BattleGetUnitPtr(bw, i);
                     if (!u || u->current_kind > BattleUnitType::BONETAIL)
                         continue;
-                    uint8_t *p = reinterpret_cast<uint8_t *>(u);
-                    *reinterpret_cast<int16_t *>(p + 0x10c) = 0;
-                    *reinterpret_cast<uint32_t *>(p + 0x104) |= 0x20000;
+
+                    u->max_fp = 0;
+                    u->attribute_flags |= 0x20000;
                 }
-                *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(bw) + 0xef4) |= 0x10;
+                bw->battle_flags |= 0x10;
                 return 2;
             }
         }
@@ -2817,19 +2770,17 @@ namespace mod::owr
                 bool enemyAlive = false;
                 for (int32_t i = 0; i < 0x40; i++)
                 {
-                    BattleWorkUnit *u = reinterpret_cast<BattleWorkUnit *>(ttyd::battle::BattleGetUnitPtr(battleWork, i));
+                    BattleWorkUnit *u = BattleGetUnitPtr(battleWork, i);
                     if (!u || u->current_kind > BattleUnitType::BONETAIL)
                         continue;
-                    uint8_t *p = reinterpret_cast<uint8_t *>(u);
-                    if ((*reinterpret_cast<uint32_t *>(p + 0x104) & 0x20000) == 0 &&
-                        *reinterpret_cast<int16_t *>(p + 0x10c) > 0)
-                    {
+                    
+                    if ((u->attribute_flags & 0x20000) == 0 && u->max_fp > 0) {
                         enemyAlive = true;
                         break;
                     }
                 }
                 if (!enemyAlive)
-                    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(battleWork) + 0xef4) |= 0x20;
+                    battleWork->battle_flags |= 0x20;
             }
         }
         return concluded;
@@ -2856,14 +2807,14 @@ namespace mod::owr
     {
         if ((gState->apSettings->enemyRandomizer != 0))
         {
-            uint8_t *info = *reinterpret_cast<uint8_t **>(reinterpret_cast<uint8_t *>(battleWork) + 0x2738);
-            int32_t *firstAttackType = info ? reinterpret_cast<int32_t *>(info + 8) : nullptr;
+            auto *info = battleWork->fbat_info;
+            uint32_t *firstAttackType = (info ? &info->wFirstAttack : nullptr);
             if (firstAttackType && *firstAttackType >= 9)
             {
                 for (int32_t i = 0; i < 0x40; i++)
                 {
                     BattleWorkUnit *u = reinterpret_cast<BattleWorkUnit *>(ttyd::battle::BattleGetUnitPtr(battleWork, i));
-                    if (!u || *(reinterpret_cast<int8_t *>(u) + 0xC) != 1) // first enemy-alliance unit only
+                    if (!u || u->alliance != 1) // first enemy-alliance unit only
                         continue;
                     if (IsFirstStrikeUnsafe(u->current_kind))
                         *firstAttackType = 0;

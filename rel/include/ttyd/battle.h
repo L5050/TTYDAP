@@ -2,6 +2,7 @@
 
 #include <gc/types.h>
 #include <ttyd/battle_database_common.h>
+#include <ttyd/npcdrv.h>
 
 #include <cstdint>
 
@@ -10,10 +11,6 @@ namespace ttyd::battle_unit
     struct BattleWorkUnit;
     struct BattleWorkUnitPart;
 } // namespace ttyd::battle_unit
-namespace ttyd::npcdrv
-{
-    struct FbatBattleInformation;
-}
 
 namespace ttyd::battle
 {
@@ -542,7 +539,7 @@ namespace ttyd::battle
         int8_t pad_work[0x1fc * 4];
         BattleWorkCommand command_work;
         BattleWorkActionCommandManager ac_manager_work;
-        npcdrv::FbatBattleInformation *fbat_info;
+        ttyd::npcdrv::FbatBattleInformation *fbat_info;
         int8_t status_window_related[0x14];
         int8_t unk_02750[4];
         int8_t camera_work[0x104];
