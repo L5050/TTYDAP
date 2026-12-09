@@ -338,6 +338,20 @@ namespace mod::owr
             ttyd::mario_party::partyJoin(gState->apSettings->startingPartner);
             ttyd::mario_party::marioPartyHello(gState->apSettings->startingPartner);
 
+            PouchData *pouchData = pouchGetPtr();
+            ttyd::mario_pouch::pouchGetPtr()->star_powers_obtained = 0;
+            int32_t star = ttyd::system::irand(7);
+            ttyd::mario_pouch::pouchGetPtr()->star_powers_obtained |= (1 << (star));
+            const int32_t maxSP = pouchData->max_sp;
+
+            g_pouchGetStarstone_trampoline(star);
+
+            const int32_t newMaxSP = star * 100;
+            if (newMaxSP < maxSP)
+            {
+                pouchData->max_sp = static_cast<int16_t>(maxSP);
+            }
+
             if (gState->apSettings->openWestside)
                 ttyd::swdrv::swSet(6124); // Zess T. guards her kitchen instead of the west gate
         }
