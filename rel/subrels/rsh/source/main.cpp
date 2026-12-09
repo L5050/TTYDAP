@@ -132,7 +132,7 @@ extern int32_t rsh_item_tbl2[];
 extern int32_t rsh_item_tbl_04[];
 extern int32_t rsh_item_tbl2_04[];
 
-const char madam1[] = "\x83\x7D\x83\x5F\x83\x80";
+const char madam1[] = "ƒ}ƒ_ƒ€";
 
 // Assembly
 extern int32_t rsh_prolog[];

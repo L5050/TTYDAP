@@ -76,7 +76,7 @@ extern int32_t pik_evt_roten[];
 extern int32_t pik_04_init_evt[];
 extern int32_t pik_talk_madam_ring_return[];
 
-const char madam2[] = "\x83\x7D\x83\x5F\x83\x80";
+const char madam2[] = "ƒ}ƒ_ƒ€";
 
 // clang-format off
 EVT_BEGIN(miyageya_talk_evt)

@@ -41,7 +41,7 @@ extern int32_t gra_03_init_evt[];
 // Assembly
 extern int32_t gra_evt_kagemario_init[];
 
-const char doopliss[] = "\x82\xC9\x82\xB9\x83\x7D\x83\x8A\x83\x49";
+const char doopliss[] = "‚É‚¹ƒ}ƒŠƒI";
 
 // clang-format off
 EVT_BEGIN(evt_machibuse_evt)

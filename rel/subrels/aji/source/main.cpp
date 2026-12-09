@@ -119,12 +119,12 @@ extern int32_t aji_shuryolight_tue_normal;
 extern int32_t aji_check_kou_evt[];
 extern int32_t aji_mario_chk[];
 
-const char npc1[] = "\x8C\xA4\x8B\x86\x88\xF5";
-const char npc2[] = "\x91\xE6\x8E\x4F\x90\xA8\x97\xCD\x8C\xA4\x8B\x86\x88\xF5";
-const char npc3[] = "\x82\xDD\x82\xCD\x82\xE8";
-const char npc4[] = "\x83\x6F\x83\x8A\x83\x41\x81\x5B\x83\x93\x83\x4A\x83\x58\x83\x5E\x83\x80";
-const char npcEnt3[] = "\x83\x6F\x83\x8A\x83\x41\x81\x5B\x83\x93\x83\x4A\x83\x58\x83\x5E\x83\x80";
-const char npcEnt4[] = "\x83\x56\x83\x85\x83\x8A\x83\x87\x81\x5B";
+const char npc1[] = "研究員";
+const char npc2[] = "第三勢力研究員";
+const char npc3[] = "みはり";
+const char npc4[] = "バリアーンカスタム";
+const char npcEnt3[] = "バリアーンカスタム";
+const char npcEnt4[] = "シュリョー";
 
 EVT_DEFINE_USER_FUNC(checkIntermission)
 {

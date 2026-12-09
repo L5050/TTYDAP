@@ -122,10 +122,10 @@ extern int32_t muj_koburon_dead[];
 extern int32_t muj_all_party_lecture[];
 extern int32_t muj_make_itemsel_table[];
 
-const char marco[] = "\x83\x7D\x83\x8B\x83\x52";
-const char sanders_tribe_01[] = "\x83\x54\x83\x93\x83\x5F\x81\x5B\x83\x58\x82\xD6\x82\xEB\x82\xD6\x82\xEB";
-const char sanders_tribe_02[] = "\x83\x54\x83\x93\x83\x5F\x81\x5B\x83\x58\x82\xCB\x82\xDE\x82\xE9";
-const char sanders_05[] = "\x83\x54\x83\x93\x83\x5F\x81\x5B\x83\x58";
+const char marco[] = "マルコ";
+const char sanders_tribe_01[] = "サンダースへろへろ";
+const char sanders_tribe_02[] = "サンダースねむる";
+const char sanders_05[] = "サンダース";
 
 EVT_DEFINE_USER_FUNC(coconut_remove)
 {

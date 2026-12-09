@@ -48,7 +48,7 @@ extern int32_t hei_10_init_evt[];
 extern int32_t hei_evt_anm_kan[];
 extern int32_t hei_13_init_evt[];
 
-const char koops[] = "\x83\x6D\x83\x52\x83\x5E\x83\x8D\x83\x45";
+const char koops[] = "ƒmƒRƒ^ƒƒE";
 
 // clang-format off
 EVT_BEGIN(hei_party_evt)

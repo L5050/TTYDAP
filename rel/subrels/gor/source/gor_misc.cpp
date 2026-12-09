@@ -59,7 +59,7 @@ extern "C" {
     void bIraiMainCompleteCheck(); void bIraiMainCompleteCheckReturn();
 }
 
-const char goombella[] = "\x83\x4C\x83\x6D\x82\xB6\x82\xA2";
+const char goombella[] = "ƒLƒm‚¶‚¢";
 
 // Array of new story thresholds for each chapter
 uint32_t new_thresholds[8] = {

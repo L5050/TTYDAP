@@ -52,7 +52,7 @@ extern int32_t win_first_evt_dokan[];
 extern int32_t win_welcome_wonderforest[];
 extern int32_t win_06_init_evt[];
 
-const char flurrie[] = "\x83\x4E\x83\x89\x83\x45\x83\x5F";
+const char flurrie[] = "ƒNƒ‰ƒEƒ_";
 
 // clang-format off
 EVT_BEGIN(win_vivian_init_evt)

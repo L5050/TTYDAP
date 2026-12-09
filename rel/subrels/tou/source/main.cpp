@@ -208,9 +208,9 @@ extern int32_t tou_make_monitor[];
 extern int32_t tou_rankingInit[];
 extern int32_t tou_chk[];
 
-const char jolene[] = "\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F";
-const char tamago[] = "\x82\xBD\x82\xDC\x82\xB2"; // "tamago" (the Yoshi egg NPC)
-const char grubba[] = "\x83\x4B\x83\x93\x83\x58";
+const char jolene[] = "ÉLÉmÉVÉRÉè";
+const char tamago[] = "ÇΩÇ‹Ç≤"; // "tamago" (the Yoshi egg NPC)
+const char grubba[] = "ÉKÉìÉX";
 
 EVT_DECLARE_USER_FUNC(setRanking, 1)
 EVT_DEFINE_USER_FUNC(setRanking)
@@ -300,7 +300,7 @@ EVT_DEFINE_USER_FUNC(iri_13_get_item)
 
 // evt_item_entry takes its collected-flag argument UNEVALUATED (the raw evt
 // word; vanilla always writes a GSWF immediate there), so the flag can never be
-// passed through an LW ‚Äî itemdrv was receiving the literal LW(7) encoding and
+// passed through an LW ‚Ä? itemdrv was receiving the literal LW(7) encoding and
 // GSWF(6333+i) never got set, leaving every trunk check undetected. Delegate to
 // the REAL evt_item_entry wrapper (the exact vanilla spawn path) with a
 // temporary argument list whose flag word is a proper GSWF immediate.

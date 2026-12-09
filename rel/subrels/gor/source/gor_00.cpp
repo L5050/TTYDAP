@@ -96,8 +96,8 @@ extern int32_t gor_nannpc_entry_data;
 extern int32_t gor_nannpc_ext_main_sub_fast;
 extern int32_t gor_make_itemsel_table[];
 
-const char npcEnt[] = "\x83\x8B\x83\x43\x81\x5B\x83\x57";
-const char npcEnt2[] = "\x83\x89\x83\x4E\x83\x4B\x83\x93";
+const char npcEnt[] = "ルイージ";
+const char npcEnt2[] = "ラクガン";
 
 // clang-format off
 EVT_BEGIN(garawaru_init_evt)

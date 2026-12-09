@@ -99,13 +99,13 @@ extern int32_t usu_all_party_lecture[];
 // Assembly
 extern int32_t usu_evt_kagemario_init[];
 
-const char usuVillagerA[] = "\x91\xBA\x90\x6C\x82\x60";
-const char gatekeeper_pig[] = "\x83\x75\x83\x5E\x96\xE5\x94\xD4";
-const char gatekeeper[] = "\x96\xE5\x94\xD4";
-const char doopliss[] = "\x82\xC9\x82\xB9\x83\x7D\x83\x8A\x83\x49";
-const char mayor_pig[] = "\x83\x75\x83\x5E\x91\xBA\x92\xB7";
-const char mayor[] = "\x91\xBA\x92\xB7";
-const char vivian[] = "\x83\x72\x83\x72\x83\x41\x83\x93";
+const char usuVillagerA[] = "村人Ａ";
+const char gatekeeper_pig[] = "ブタ門番";
+const char gatekeeper[] = "門番";
+const char doopliss[] = "にせマリオ";
+const char mayor_pig[] = "ブタ村長";
+const char mayor[] = "村長";
+const char vivian[] = "ビビアン";
 
 // clang-format off
 EVT_BEGIN(villagerA_init_evt)
