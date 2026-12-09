@@ -1,5 +1,6 @@
 #include "errorHandling.h"
 #include "mod.h"
+#include "hard_mode.h"
 #include "tracker.h"
 #include "patch.h"
 #include "relmgr.h"
@@ -31,6 +32,7 @@ namespace mod
 
         // Run the init rel to handle function hooks/patches/etc
         relMgr.runInitRel();
+        mod::hard_mode_main();
     }
 
     void exit() {}

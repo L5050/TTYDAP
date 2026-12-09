@@ -1898,5 +1898,9 @@ namespace ttyd::battle_unit
         int BtlUnit_GetUnitId(void *unit_ptr);
         void *BtlUnit_GetData(BattleWorkUnit *unit, int32_t id);
         BattleWorkUnit *BtlUnit_Entry(battle_database_common::BattleUnitSetup *unit_setup);
+        uint32_t BtlUnit_SetStatus(
+            BattleWorkUnit* unit, int8_t status_type, int8_t turns, int8_t strength);
+        void BtlUnit_GetStatus(
+            BattleWorkUnit* unit, int8_t status_type, int8_t* turns, int8_t* strength);
     }
 } // namespace ttyd::battle_unit

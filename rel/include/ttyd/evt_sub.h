@@ -56,12 +56,12 @@ namespace ttyd::evt_sub
         // evt_sub_spline_get_value_manual
         // evt_sub_spline_get_value
         // evt_sub_spline_init
-        // evt_sub_intpl_msec_get_value_para
-        // evt_sub_intpl_msec_get_value
-        // evt_sub_intpl_get_float
-        // evt_sub_intpl_init_float
-        // evt_sub_intpl_get_value_para
-        // evt_sub_intpl_get_value
-        // evt_sub_intpl_init
+        EVT_DECLARE_USER_FUNC(evt_sub_intpl_msec_get_value_para, 2)
+        EVT_DECLARE_USER_FUNC(evt_sub_intpl_msec_get_value, 0)
+        EVT_DECLARE_USER_FUNC(evt_sub_intpl_get_float, 2)
+        EVT_DECLARE_USER_FUNC(evt_sub_intpl_init_float, 4)
+        EVT_DECLARE_USER_FUNC(evt_sub_intpl_get_value_para, 2)
+        EVT_DECLARE_USER_FUNC(evt_sub_intpl_get_value, 0)
+        EVT_DECLARE_USER_FUNC(evt_sub_intpl_init, 4)
     }
 } // namespace ttyd::evt_sub
