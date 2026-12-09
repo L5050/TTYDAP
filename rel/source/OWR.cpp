@@ -2652,10 +2652,16 @@ namespace mod::owr
             ttyd::msgdrv::msgLoad(mapName, 15);
         }
 
-        BattleWorkUnit *entered = g_BtlUnit_Entry_trampoline(setup);
-        if (entered)
+        BattleWorkUnit *unit = g_BtlUnit_Entry_trampoline(setup);
+        if (unit)
         {
-            int32_t slot = entered->unit_id & 0x3F;
+            if (unit->alliance == 1 && gState->apSettings->hardMode != 0)
+            {
+              unit->current_hp *= 2;
+              unit->max_hp *= 2;
+              unit->base_max_hp *= 2;
+            }
+            int32_t slot = unit->unit_id & 0x3F;
             g_endScriptKind[slot] = ((origEntry && origEntry->boss) ? origEntry->kind : nullptr);
             g_powOrigKind[slot] = nullptr;
             if (kind && !IsBossPowScaleExcluded(kind->unit_type))
@@ -2666,7 +2672,7 @@ namespace mod::owr
                     g_powOrigKind[slot] = enemyOrigKind;
             }
         }
-        return entered;
+        return unit;
     }
 
     KEEP_FUNC void ExecAllUnitBattleEndEvent_Hook()
@@ -2836,7 +2842,7 @@ namespace mod::owr
     // keep their encounters.
     //
     // Note the single trampoline call. This was disabled by commenting out the
-    // guard, which left the unconditional call above it â€? uncommenting as-is
+    // guard, which left the unconditional call above it ï¿½? uncommenting as-is
     // would have called the original twice and set the battle up regardless.
     KEEP_FUNC void npcSetupBattleInfoHook(::NpcEntry *npc, void *info)
     {
@@ -3531,7 +3537,7 @@ namespace mod::owr
             {
                 // pouchGetItemHook parks the first copy of these in the key items
                 // inventory while their trouble is active, but pouchCheckItem is
-                // range-based and never scans key items for consumable ids â€? so
+                // range-based and never scans key items for consumable ids ï¿½? so
                 // possession checks (trouble talk evts, item-select windows) missed
                 // the protected copy. Only count it on the field: battle keeps the
                 // vanilla count so in-battle effects (e.g. Life Shroom's auto-

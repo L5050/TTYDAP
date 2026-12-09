@@ -1,5 +1,6 @@
 #include "patch.h"
 #include "mod.h"
+#include "OWR.h"
 #include "hard_mode.h"
 #include "evt_cmd.h"
 #include "ttyd/dispdrv.h"
@@ -29,7 +30,7 @@ ttyd::battle_unit::BattleWorkUnit* ( * BtlUnit_Entry_tramp)(ttyd::battle_databas
 
 void BattleDamageDirect_new(int32_t unit_idx, ttyd::battle_unit::BattleWorkUnit* target, ttyd::battle_unit::BattleWorkUnitPart* part, int32_t damage, int32_t fp_damage, uint32_t unk0, uint32_t damage_pattern, uint32_t unk1)
 {
-  gc::os::OSReport("%d target alliance\n", target->alliance);
+  //gc::os::OSReport("%d target alliance\n", target->alliance);
   if (target->alliance == 0)
   {
     damage *= 2;
@@ -53,14 +54,14 @@ ttyd::battle_unit::BattleWorkUnit* BtlUnit_Entry_new(ttyd::battle_database_commo
 
 ttyd::evtmgr::EvtEntry *evtEntry_new(void *evtCode, int32_t executionOrder, uint32_t flags)
 {
-    gc::os::OSReport("%p address\n", evtCode);
+    //gc::os::OSReport("%p address\n", evtCode);
     if (evtCode == ttyd::battle_mario::marioAttackEvent_NormalHammer_Core)
     {
         return evtEntry_tramp((void *)override_hammer_evt, executionOrder, flags);
     }
     if (evtCode == ttyd::unit_party_vivian::vivian_hide_event)
     {
-        gc::os::OSReport("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\n");
+        //gc::os::OSReport("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\n");
         return ttyd::evtmgr::evtEntry((void *)return_from_shadows, executionOrder, flags);
         //return evtEntry_tramp(evtCode, executionOrder, flags);
     }
@@ -143,6 +144,10 @@ static void patchItems()
 
 void hard_mode_main()
 {
+  if (owr::gState->apSettings->hardMode == 0)
+  {
+    return;
+  }
   patchFunctions();
   patchItems();
   return;
