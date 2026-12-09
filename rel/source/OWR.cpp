@@ -2413,9 +2413,10 @@ namespace mod::owr
     }
 
     static constexpr int32_t kHpScaleBlacklist[] = {
-        BattleUnitType::MINI_YUX,   // 0x1E
-        BattleUnitType::MINI_Z_YUX, // 0x74
-        BattleUnitType::MINI_X_YUX, // 0x76
+        BattleUnitType::MINI_YUX,    // 0x1E
+        BattleUnitType::BULLET_BILL, // 0x5B
+        BattleUnitType::MINI_Z_YUX,  // 0x74
+        BattleUnitType::MINI_X_YUX,  // 0x76
     };
     static bool IsHpScaleBlacklisted(int32_t unitType)
     {
