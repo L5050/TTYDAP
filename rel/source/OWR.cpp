@@ -231,8 +231,8 @@ namespace mod::owr
     KEEP_VAR void (*g_swSet_trampoline)(int) = nullptr;
     KEEP_VAR int32_t (*g_BattleCalculateDamage_trampoline)(BattleWorkUnit *, BattleWorkUnit *, BattleWorkUnitPart *, BattleWeapon *, uint32_t *, uint32_t) = nullptr;
     KEEP_VAR int32_t (*g_InterruptStop_trampoline)(ttyd::evtmgr::EvtEntry *, bool) = nullptr;
-    KEEP_VAR int32_t (*g_BattleCheckConcluded_trampoline)(void *) = nullptr;
-    KEEP_VAR void (*g_btlseqFirstAct_trampoline)(void *) = nullptr;
+    KEEP_VAR int32_t (*g_BattleCheckConcluded_trampoline)(ttyd::battle::BattleWork *) = nullptr;
+    KEEP_VAR void (*g_btlseqFirstAct_trampoline)(ttyd::battle::BattleWork *) = nullptr;
     KEEP_VAR ttyd::dvdmgr::DvdMgrFile *(*g_DVDMgrOpen_trampoline)(const char *, int, uint16_t) = nullptr;
     KEEP_VAR int32_t (*g_psndBGMOn_f_d_trampoline)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = nullptr;
 

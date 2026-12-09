@@ -1160,11 +1160,11 @@ namespace mod::owr
         g_InterruptStop_trampoline =
             patch::hookFunction(reinterpret_cast<InterruptStopFn>(0x80105368), InterruptStopHook);
 
-        using BattleCheckConcludedFn = int32_t (*)(void *);
+        using BattleCheckConcludedFn = int32_t (*)(ttyd::battle::BattleWork *);
         g_BattleCheckConcluded_trampoline =
             patch::hookFunction(reinterpret_cast<BattleCheckConcludedFn>(0x8011AA34), BattleCheckConcludedHook);
 
-        using BtlseqFirstActFn = void (*)(void *);
+        using BtlseqFirstActFn = void (*)(ttyd::battle::BattleWork *);
         g_btlseqFirstAct_trampoline =
             patch::hookFunction(reinterpret_cast<BtlseqFirstActFn>(0x8011E5C0), btlseqFirstAct_Hook);
 

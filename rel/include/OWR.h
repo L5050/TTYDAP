@@ -6,6 +6,7 @@
 #include <gc/os.h>
 #include <gc/types.h>
 #include <StateManager.h>
+#include <ttyd/battle.h>
 #include <ttyd/battle_database_common.h>
 #include <ttyd/battle_unit.h>
 #include <ttyd/dvdmgr.h>
@@ -103,8 +104,8 @@ namespace mod::owr
                                    uint32_t *unk0,
                                    uint32_t unk1);
     int32_t InterruptStopHook(ttyd::evtmgr::EvtEntry *evt, bool isFirstCall);
-    int32_t BattleCheckConcludedHook(void *battleWork);
-    void btlseqFirstAct_Hook(void *battleWork);
+    int32_t BattleCheckConcludedHook(ttyd::battle::BattleWork *battleWork);
+    void btlseqFirstAct_Hook(ttyd::battle::BattleWork *battleWork);
     ttyd::dvdmgr::DvdMgrFile *DVDMgrOpenHook(const char *path, int priority, uint16_t wZero);
 
     extern const char *kChampStageGlobalDir;
@@ -276,8 +277,8 @@ namespace mod::owr
                                                          uint32_t *,
                                                          uint32_t);
     extern int32_t (*g_InterruptStop_trampoline)(ttyd::evtmgr::EvtEntry *, bool);
-    extern int32_t (*g_BattleCheckConcluded_trampoline)(void *);
-    extern void (*g_btlseqFirstAct_trampoline)(void *);
+    extern int32_t (*g_BattleCheckConcluded_trampoline)(ttyd::battle::BattleWork *);
+    extern void (*g_btlseqFirstAct_trampoline)(ttyd::battle::BattleWork *);
     extern ttyd::dvdmgr::DvdMgrFile *(*g_DVDMgrOpen_trampoline)(const char *, int, uint16_t);
     extern int32_t (*g_psndBGMOn_f_d_trampoline)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
     int32_t psndBGMOn_f_d_Hook(uint32_t flags, uint32_t idOrName, uint32_t a3, uint32_t a4, uint32_t a5);
