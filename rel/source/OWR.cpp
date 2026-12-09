@@ -2126,8 +2126,7 @@ namespace mod::owr
         {
             if (ttyd::swdrv::swByteGet(1708) < 17)
             {
-                uint32_t namePtr = 0x802c0298;
-                const char *mapName = reinterpret_cast<char *>(namePtr);
+                const char *mapName = reinterpret_cast<char *>(0x802c0298);
                 return g_seqSetSeq_trampoline(seq, mapName, bero);
             }
         }
@@ -2846,30 +2845,6 @@ namespace mod::owr
         g_btlseqFirstAct_trampoline(battleWork);
     }
 
-    // Suppress overworld battles for the duration of a hide-and-seek round.
-    // Passing a null battle info leaves the NPC alone but gives it nothing to
-    // start a fight with, so touching an enemy while hiding no longer drops you
-    // into a battle you cannot escape from while the timer runs.
-    //
-    // Gated on selfGameRole rather than on "a match exists": the role is only
-    // non-zero during HIDE and SEEK, so normal play and the gaps between rounds
-    // keep their encounters.
-    //
-    // Note the single trampoline call. This was disabled by commenting out the
-    // guard, which left the unconditional call above it ï¿½? uncommenting as-is
-    // would have called the original twice and set the battle up regardless.
-    KEEP_FUNC void npcSetupBattleInfoHook(::NpcEntry *npc, void *info)
-    {
-      /*
-        if (ghosts::g_ghostState != nullptr &&
-            ghosts::g_ghostState->selfGameRole != ghosts::kGameRoleNone)
-        {
-            info = nullptr;
-        }
-        */
-        g_npcSetupBattleInfo_trampoline(npc, info);
-    }
-
     static void applyShopFlagLive(int flag)
     {
         char *shopWork = *reinterpret_cast<char **>(0x8041EB60);
@@ -2946,6 +2921,7 @@ namespace mod::owr
             uint16_t itemState = *reinterpret_cast<uint16_t *>(entry + 0x24);
             if (itemState == kItemStateGetItem)
                 return; // local player is picking this up; leave it alone
+
             ttyd::itemdrv::itemDelete(entry + 0xC);
             return;
         }
@@ -3193,8 +3169,7 @@ namespace mod::owr
     static uint32_t pouchGetItemHookImpl(int32_t item)
     {
         const int32_t ingredientIdx = mod::ap_cooking::ingredientIndex(item);
-        if (gState->apSettings->cooksanity && ingredientIdx >= 0 && item != mod::ap_cooking::gCookGiveItem &&
-            !ttyd::swdrv::swGet(mod::ap_cooking::kIngredientFlagBase + ingredientIdx))
+        if (gState->apSettings->cooksanity && ingredientIdx >= 0 && item != mod::ap_cooking::gCookGiveItem && !ttyd::swdrv::swGet(mod::ap_cooking::kIngredientFlagBase + ingredientIdx))
         {
             ttyd::swdrv::swSet(mod::ap_cooking::kIngredientFlagBase + ingredientIdx);
             queueIngredientToast(item);
@@ -3520,8 +3495,7 @@ namespace mod::owr
 
         const int32_t targetId = ttyd::evtmgr_cmd::evtGetValue(evt, evt->evtArguments[1]);
         const int32_t unitIdx = ttyd::battle::BattleTransID(evt, targetId);
-        const BattleWorkUnit *unit =
-            reinterpret_cast<BattleWorkUnit *>(ttyd::battle::BattleGetUnitPtr(ttyd::battle::g_BattleWork, unitIdx));
+        const BattleWorkUnit *unit = ttyd::battle::BattleGetUnitPtr(ttyd::battle::g_BattleWork, unitIdx);
         if (!unit)
             return ret;
 
@@ -3551,7 +3525,7 @@ namespace mod::owr
             {
                 // pouchGetItemHook parks the first copy of these in the key items
                 // inventory while their trouble is active, but pouchCheckItem is
-                // range-based and never scans key items for consumable ids ï¿½? so
+                // range-based and never scans key items for consumable ids ?¿½? so
                 // possession checks (trouble talk evts, item-select windows) missed
                 // the protected copy. Only count it on the field: battle keeps the
                 // vanilla count so in-battle effects (e.g. Life Shroom's auto-
@@ -3644,7 +3618,7 @@ namespace mod::owr
     // Skip logo
     KEEP_FUNC void logoSkip(SeqInfo *info)
     {
-#ifdef TTYD_JP
+        #ifdef TTYD_JP
         // No H&S screen so states are different
         // Skip from first logo fadeout wait directly
         // TODO: More efficient logo skip
@@ -3652,14 +3626,14 @@ namespace mod::owr
         {
             info->state = 9;
         }
-#else
+        #else
         // Skip states from H&S fadeout wait directly to demo fadeout start
         // TODO: Skip H&S
         if (info->state == 8)
         {
             info->state = 17;
         }
-#endif
+        #endif
         return g_seq_logoMain_trampoline(info);
     }
 
@@ -3722,8 +3696,7 @@ namespace mod::owr
             return;
 
         // Don't try to display SP if the status bar is not on-screen.
-        float menu_height =
-            *reinterpret_cast<float *>(reinterpret_cast<uintptr_t>(ttyd::statuswindow::g_StatusWindowWork) + 0x24);
+        float menu_height = *reinterpret_cast<float *>(reinterpret_cast<uintptr_t>(ttyd::statuswindow::g_StatusWindowWork) + 0x24);
 
         if (menu_height < 100.f || menu_height > 330.f)
             return;
@@ -3734,7 +3707,7 @@ namespace mod::owr
         const int32_t current_AP = pouchGetAP();
         uint32_t color = ~0U;
 
-        ttyd::icondrv::iconNumberDispGx(&matrix, current_AP, /* is_small = */ 1, &color);
+        ttyd::icondrv::iconNumberDispGx(&matrix, current_AP, 1, &color);
         return g_statusWinDisp_trampoline();
     }
 
@@ -3776,8 +3749,7 @@ namespace mod::owr
             // Stop current music from certain areas
             ttyd::pmario_sound::psndBGMOff(513);
 
-            uint32_t namePtr = 0x802c0298;
-            const char *mapName = reinterpret_cast<char *>(namePtr);
+            const char *mapName = reinterpret_cast<char *>(0x802c0298);
             const char *bero = nullptr;
 
             WarpType warpType = static_cast<WarpType>(ttyd::evtmgr_cmd::evtGetValue(evt, evt->evtArguments[1]));
@@ -3951,6 +3923,7 @@ namespace mod::owr
                 continue;
             if (!(pouch->party_data[id].flags & 1))
                 continue;
+
             list[count++] = reinterpret_cast<uint32_t>(entry);
         }
 
@@ -3964,8 +3937,7 @@ namespace mod::owr
     {
         if (menu->itemMenuState == 10)
         {
-            if ((menu->buttonsPressed & gc::pad::PadInput::PAD_A) && (menu->itemSubmenuId == 1) &&
-                (marioGetPtr()->characterId == MarioCharacters::kMario))
+            if ((menu->buttonsPressed & gc::pad::PadInput::PAD_A) && (menu->itemSubmenuId == 1) && (marioGetPtr()->characterId == MarioCharacters::kMario))
             {
                 const int16_t hovered = menu->keyItemIds[menu->itemsCursorIdx[1]];
                 // Params taken from `evtEntryType` call in `mobjRunEvent` for running `mobj_save_blk_sysevt`, as using
@@ -4064,8 +4036,7 @@ namespace mod::owr
         constexpr float kMaxRowWidth = kWidth - 24.0f;
 
         uint32_t plateColor = 215; // near-opaque black plate over the list area
-        ttyd::windowdrv::windowDispGX_Waku_col(0, &plateColor, kLeft - 8.0f, kTop + 8.0f, kWidth + 16.0f, 360.0f,
-                                               10.0f);
+        ttyd::windowdrv::windowDispGX_Waku_col(0, &plateColor, kLeft - 8.0f, kTop + 8.0f, kWidth + 16.0f, 360.0f, 10.0f);
 
         gSelf->DrawString(sTrackerScreenTitle, kLeft, kTop - 4.0f, 0xFFFFFFFF, 0.78f);
 
@@ -4084,8 +4055,7 @@ namespace mod::owr
                 availableCount++;
         }
         char summary[64];
-        snprintf(summary, sizeof(summary), "Checked: %d/%d    In logic: %d", static_cast<int>(checkedCount),
-                 static_cast<int>(sTrackerScreenRows), static_cast<int>(availableCount));
+        snprintf(summary, sizeof(summary), "Checked: %d/%d    In logic: %d", static_cast<int>(checkedCount), static_cast<int>(sTrackerScreenRows), static_cast<int>(availableCount));
         gSelf->DrawString(summary, kLeft, kTop - 28.0f, 0xFFFFFFFF, 0.55f);
 
         float y = kTop - 54.0f;
@@ -4112,8 +4082,7 @@ namespace mod::owr
             last = sTrackerScreenRows;
         const float footerY = kTop - 56.0f - kTrackerVisibleRows * kRowHeight;
         constexpr float kFooterScale = 0.52f;
-        snprintf(footer, sizeof(footer), "%d-%d / %d   Up/Down: scroll   L/R: page", static_cast<int>(first),
-                 static_cast<int>(last), static_cast<int>(sTrackerScreenRows));
+        snprintf(footer, sizeof(footer), "%d-%d / %d   Up/Down: scroll   L/R: page", static_cast<int>(first), static_cast<int>(last), static_cast<int>(sTrackerScreenRows));
         gSelf->DrawString(footer, kLeft, footerY, 0xC8C8C8FF, kFooterScale);
 
         // "[B] Close" with the real button sprite
@@ -4126,8 +4095,7 @@ namespace mod::owr
         constexpr float kLegendScale = 0.5f;
         constexpr float kLegendGap = 14.0f;
         const char *legendWords[3] = {"Available", "Out of logic", "Checked"};
-        const uint8_t legendStatus[3] = {mod::tracker::LOC_AVAILABLE, mod::tracker::LOC_OUT_OF_LOGIC,
-                                         mod::tracker::LOC_CHECKED};
+        const uint8_t legendStatus[3] = {mod::tracker::LOC_AVAILABLE, mod::tracker::LOC_OUT_OF_LOGIC, mod::tracker::LOC_CHECKED};
         float legendWidths[3];
         float legendTotal = 0.0f;
         for (int32_t i = 0; i < 3; i++)
@@ -4139,8 +4107,7 @@ namespace mod::owr
         float legendX = kLeft + kWidth - legendTotal;
         for (int32_t i = 0; i < 3; i++)
         {
-            gSelf->DrawString(legendWords[i], legendX, kTop - 6.0f, kTrackerRowColors[legendStatus[i]] | 0xFF,
-                              kLegendScale);
+            gSelf->DrawString(legendWords[i], legendX, kTop - 6.0f, kTrackerRowColors[legendStatus[i]] | 0xFF, kLegendScale);
             legendX += legendWidths[i] + kLegendGap;
         }
     }
@@ -4163,13 +4130,11 @@ namespace mod::owr
                 else
                 {
                     (void)repeated;
-                    const int32_t maxScroll =
-                        sTrackerScreenRows > kTrackerVisibleRows ? sTrackerScreenRows - kTrackerVisibleRows : 0;
+                    const int32_t maxScroll = sTrackerScreenRows > kTrackerVisibleRows ? sTrackerScreenRows - kTrackerVisibleRows : 0;
 
                     static int32_t sTrackerScrollHoldFrames = 0;
                     const uint32_t heldButtons = keyGetButton(gc::pad::PadId::CONTROLLER_ONE);
-                    const int8_t stickY =
-                        static_cast<int8_t>(keyGetStickY(gc::pad::PadId::CONTROLLER_ONE) & 0xFF);
+                    const int8_t stickY = keyGetStickY(gc::pad::PadId::CONTROLLER_ONE) & 0xFF;
                     const bool holdUp = (heldButtons & gc::pad::PadInput::PAD_DPAD_UP) || stickY > 40;
                     const bool holdDown = (heldButtons & gc::pad::PadInput::PAD_DPAD_DOWN) || stickY < -40;
                     int32_t delta = 0;
@@ -4180,8 +4145,7 @@ namespace mod::owr
                     if (holdUp || holdDown)
                     {
                         sTrackerScrollHoldFrames++;
-                        if (sTrackerScrollHoldFrames == 1 && !(pressed & (gc::pad::PadInput::PAD_DPAD_UP |
-                                                                          gc::pad::PadInput::PAD_DPAD_DOWN)))
+                        if (sTrackerScrollHoldFrames == 1 && !(pressed & (gc::pad::PadInput::PAD_DPAD_UP | gc::pad::PadInput::PAD_DPAD_DOWN)))
                             delta += holdDown ? 1 : -1;
                         if (sTrackerScrollHoldFrames > 12 && (sTrackerScrollHoldFrames & 1) == 0)
                             delta += holdDown ? 1 : -1;
@@ -4201,8 +4165,7 @@ namespace mod::owr
                     if (sTrackerScreenScroll < 0)
                         sTrackerScreenScroll = 0;
 
-                    ttyd::dispdrv::dispEntry(ttyd::dispdrv::CameraId::kDebug3d, 1, 150.0f, trackerScreenDisp,
-                                             nullptr);
+                    ttyd::dispdrv::dispEntry(ttyd::dispdrv::CameraId::kDebug3d, 1, 150.0f, trackerScreenDisp, nullptr);
                 }
 
                 return 0;
@@ -4212,13 +4175,10 @@ namespace mod::owr
                 return g_winLogMain_trampoline(menu);
 
             // The extended marker table (93 vanilla + tattle/cook virtual nodes)
-            const char *prefix =
-                reinterpret_cast<const ttyd::win_log::MapMarker *>(ap_map_markers)[menu->mapCursorIdx].map_prefix;
-            const bool virtualNode =
-                prefix && (strncmp(prefix, "tattle", 7) == 0 || strncmp(prefix, "cook", 7) == 0);
+            const char *prefix = reinterpret_cast<const ttyd::win_log::MapMarker *>(ap_map_markers)[menu->mapCursorIdx].map_prefix;
+            const bool virtualNode = prefix && (strncmp(prefix, "tattle", 7) == 0 || strncmp(prefix, "cook", 7) == 0);
 
-            const bool fastTravel = gState->apSettings->fastTravel != 0 && !virtualNode &&
-                                    ttyd::swdrv::swGet(0x189C + win_log_mapGX_arr[menu->mapCursorIdx]);
+            const bool fastTravel = gState->apSettings->fastTravel != 0 && !virtualNode && ttyd::swdrv::swGet(0x189C + win_log_mapGX_arr[menu->mapCursorIdx]);
             const bool trackerReady = mod::tracker::trackerReady();
             if (trackerReady || fastTravel)
             {
@@ -4297,12 +4257,9 @@ namespace mod::owr
     {
         updateRtaTimer();
         updatePaperModePersistence();
-        //boss_preview::Update();
-        //mod::field_enemy::Update();
         client_teleport::Update();
 
-        if (checkIfInGameNotBattle() && ttyd::swdrv::swByteGet(1700) != 0 &&
-            marioGetPtr()->characterId == MarioCharacters::kMario)
+        if (checkIfInGameNotBattle() && ttyd::swdrv::swByteGet(1700) != 0 && marioGetPtr()->characterId == MarioCharacters::kMario)
         {
             if (!containsKeyItem(ItemId::INVALID_ITEM_PAPER_0054))
                 ttyd::mario_pouch::pouchGetItem(ItemId::INVALID_ITEM_PAPER_0054);
@@ -4335,9 +4292,7 @@ namespace mod::owr
         // Wait for pickups/cutscenes to release Mario, including the chest's
         // parent event. kGame alone is also true during the get animation.
         // Mark completion only when the deferred transition is actually safe.
-        if (checkIfInGameNotBattle() && ttyd::mario::marioChkKey() != 0 &&
-            !ttyd::mario::marioCtrlOffChk() && !gState->starItemPtr &&
-            ttyd::swdrv::swGet(6121) == 1 && ttyd::swdrv::swGet(6120) != 1)
+        if (checkIfInGameNotBattle() && ttyd::mario::marioChkKey() != 0 && !ttyd::mario::marioCtrlOffChk() && !gState->starItemPtr && ttyd::swdrv::swGet(6121) == 1 && ttyd::swdrv::swGet(6120) != 1)
         {
             ttyd::swdrv::swSet(6120);
             ttyd::swdrv::swClear(6121); // deferral consumed

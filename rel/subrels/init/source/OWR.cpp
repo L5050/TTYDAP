@@ -1138,7 +1138,6 @@ namespace mod::owr
         g__load_trampoline = patch::hookFunction(seq_mapchange::_load, _load_Hook);
         g_BtlUnit_Entry_trampoline = patch::hookFunction(battle_unit::BtlUnit_Entry, BtlUnit_Entry_Hook);
         g_ExecAllUnitBattleEndEvent_trampoline = patch::hookFunction(battle::_ExecAllUnitBattleEndEvent, ExecAllUnitBattleEndEvent_Hook);
-        g_npcSetupBattleInfo_trampoline = patch::hookFunction(::npcSetupBattleInfo, npcSetupBattleInfoHook);
         g_pouchRemoveItem_trampoline = patch::hookFunction(mario_pouch::pouchRemoveItem, pouchRemoveItemHook);
         // itemseq_GetItem's full-inventory replacement/discard selection.
         patch::writeBranchBL(reinterpret_cast<void *>(0x800AC6FC), pouchRemoveDiscardedItem);

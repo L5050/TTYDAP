@@ -91,7 +91,6 @@ namespace mod::owr
     bool checkIfInGameNotBattle();
     void checkRecipeGoal();
     void ScaleUnitStats(BattleUnitKind *unit, RelId rel);
-    void npcSetupBattleInfoHook(::NpcEntry *npc, void *info);
     int32_t pouchRemoveItemHook(int32_t item);
     int32_t pouchRemoveDiscardedItem(int32_t item);
     int32_t pouchCheckItemHook(int32_t item);
