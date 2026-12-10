@@ -12,6 +12,7 @@
 #include "ttyd/battle.h"
 #include "ttyd/battle_mario.h"
 #include "ttyd/battle_damage.h"
+#include "ttyd/battle_audience.h"
 #include "ttyd/battle_unit.h"
 #include "ttyd/battle_database_common.h"
 #include "ttyd/unit_party_vivian.h"
@@ -23,6 +24,7 @@ namespace mod {
 ttyd::evtmgr::EvtEntry *( *evtEntry_tramp)(void *evtCode, int32_t executionOrder, uint32_t flags);
 ttyd::evtmgr::EvtEntry *( *evtEntryChild_tramp)(ttyd::evtmgr::EvtEntry *parentEvt, void *evtCode, uint32_t flags);
 void ( *BtlUnit_GetStatus_tramp)(ttyd::battle_unit::BattleWorkUnit* unit, int8_t status_type, int8_t* turns, int8_t* strength);
+void ( *bakuGameAudienceSurprise)();
 
 void ( * BattleDamageDirect_tramp)(int32_t unit_idx, ttyd::battle_unit::BattleWorkUnit* target, ttyd::battle_unit::BattleWorkUnitPart* part, int32_t damage, int32_t fp_damage, uint32_t unk0, uint32_t damage_pattern, uint32_t unk1);
 
@@ -106,7 +108,7 @@ EVT_END()
 
 ttyd::evtmgr::EvtEntry *evtEntryChild_new(ttyd::evtmgr::EvtEntry *parentEvt, void *evtCode, uint32_t flags)
 {
-  gc::os::OSReport("%p address\n", evtCode);
+  //gc::os::OSReport("%p address\n", evtCode);
   if (evtCode == ttyd::sac_bakugame::hitCheck_MarioTeam) {
     return evtEntryChild_tramp(parentEvt, (void *)clock_out_hit_mario_evt, flags);
   }
@@ -116,6 +118,13 @@ ttyd::evtmgr::EvtEntry *evtEntryChild_new(ttyd::evtmgr::EvtEntry *parentEvt, voi
   return evtEntryChild_tramp(parentEvt, evtCode, flags);
 }
 
+static void new_bakuGameAudienceSurprise()
+{
+  ttyd::battle::SpBonusInfo Sp = {&ttyd::battle_mario::marioDefaultWeapon_Hammer, 5.0f, 1, 5, 0, 50};
+  ttyd::battle_audience::BattleAudience_ApRecoveryBuild(&Sp);
+  return bakuGameAudienceSurprise();
+}
+
 static void patchFunctions()
 {
   BattleDamageDirect_tramp = patch::hookFunction(ttyd::battle_damage::BattleDamageDirect, BattleDamageDirect_new);
@@ -123,6 +132,7 @@ static void patchFunctions()
   BtlUnit_GetStatus_tramp = patch::hookFunction(ttyd::battle_unit::BtlUnit_GetStatus, battleUnitGetStatusNew);
   evtEntry_tramp = patch::hookFunction(ttyd::evtmgr::evtEntry, evtEntry_new);
   evtEntryChild_tramp = patch::hookFunction(ttyd::evtmgr::evtChildEntry, evtEntryChild_new);
+  bakuGameAudienceSurprise = patch::hookFunction(ttyd::sac_bakugame::bakuGameAudienceSurprise, new_bakuGameAudienceSurprise);
   return;
 }
 
@@ -138,6 +148,18 @@ static void patchItems()
   ttyd::item_data::itemDataTable[ttyd::item_data::ItemType::PRETTY_LUCKY].bp_cost = 3;
   ttyd::item_data::itemDataTable[ttyd::item_data::ItemType::CLOSE_CALL].bp_cost = 4;
   ttyd::item_data::itemDataTable[ttyd::item_data::ItemType::LUCKY_DAY].bp_cost = 8;
+  ttyd::battle_mario::marioDefaultWeapon_Hammer.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
+  ttyd::battle_mario::marioDefaultWeapon_FirstAttackKaitenHammer.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
+  ttyd::battle_mario::marioDefaultWeapon_FirstAttackUltraHammer.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
+  ttyd::battle_mario::marioWeapon_KaitenHammer.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
+  ttyd::battle_mario::marioWeapon_KaitenHammerInvolved.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
+  ttyd::battle_mario::marioWeapon_UltraHammer.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
+  ttyd::battle_mario::marioWeapon_UltraHammerInvolved.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
+  ttyd::battle_mario::marioWeapon_UltraHammerFinish.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
+  ttyd::battle_mario::badgeWeapon_ConfuseHammer.target_property_flags = 0;
+  ttyd::battle_mario::badgeWeapon_ConfuseHammer.target_property_flags |= AttackTargetProperty_Flags::HAMMERLIKE;
+  ttyd::battle_mario::badgeWeapon_ConfuseHammer.special_property_flags |= AttackSpecialProperty_Flags::DIMINISHING_BY_HIT;
+  ttyd::battle_mario::marioWeapon_BakuGame.base_sp_cost = 3;
   return;
 }
 

@@ -16,7 +16,7 @@ EVT_DECLARE(hitCheck_AudienceTeam)
 // bakuGameDispStar
 // bakuGameDisp3D
 // bakuGameDisp2D
-// bakuGameAudienceSurprise
+void bakuGameAudienceSurprise();
 // bakuGameEnemySurprise
 // bakuGameMarioSurprise
 // bakuGameAudienceSurpriseReset

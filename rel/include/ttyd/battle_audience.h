@@ -1,4 +1,5 @@
 #pragma once
+#include "ttyd/battle.h"
 
 namespace ttyd::battle_audience
 {
@@ -8,5 +9,6 @@ namespace ttyd::battle_audience
         void BattleAudience_SetPresentTargetUnitId(int unit_id);
         void BattleAudience_SetPresentItemType(int item_type);
         void* BattleAudienceDetectTargetPlayer();
+        void BattleAudience_ApRecoveryBuild(ttyd::battle::SpBonusInfo* bonus_info);
     }
 }
