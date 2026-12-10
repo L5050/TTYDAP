@@ -2553,6 +2553,12 @@ namespace mod::owr
         return scaled ? highestLevel : vanillaLevel;
     }
 
+    void setUnitHP(BattleWorkUnit * unit, uint32_t HP)
+    {
+      unit->current_hp = HP;
+      unit->max_hp = HP;
+      unit->base_max_hp = HP;
+    }
     KEEP_FUNC BattleWorkUnit *BtlUnit_Entry_Hook(BattleUnitSetup *setup)
     {
         BattleUnitKind *kind = setup->unit_kind_params;
@@ -2693,10 +2699,94 @@ namespace mod::owr
         if (unit)
         {
             if (unit->alliance == 1 && gState->apSettings->hardMode != 0)
-            {
-              unit->current_hp *= 2;
-              unit->max_hp *= 2;
-              unit->base_max_hp *= 2;
+            { 
+              switch (unit->true_kind)
+              {
+              case BattleUnitType::ATOMIC_BOO:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::BLOOPER:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::GOLD_FUZZY:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::HOOKTAIL:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::BELDAM_CH_2:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::BELDAM_CH_8:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::MARILYN_CH_2:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::MARILYN_CH_8:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::MAGNUS:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::BOWSER_CH_3:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::RAWK_HAWK:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::MACHO_GRUBBA:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::DOOPLISS_CH_4_FIGHT_1:
+                setUnitHP(unit, 80);
+                break;
+              case BattleUnitType::DOOPLISS_CH_4_FIGHT_2:
+                setUnitHP(unit, 130);
+                break;
+              case BattleUnitType::CORTEZ:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::SMORG:
+              case BattleUnitType::SMORG_MIASMA_CLAW:
+              case BattleUnitType::SMORG_MIASMA_TENTACLE_A:
+              case BattleUnitType::SMORG_MIASMA_TENTACLE_B:
+              case BattleUnitType::SMORG_MIASMA_TENTACLE_C:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::MAGNUS_2_0:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::GLOOMTAIL:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::GRODUS:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::GRODUS_X:
+                setUnitHP(unit, unit->max_hp * 2);
+                BtlUnit_SetStatus(unit, 20, 1, 1);
+                break;
+              case BattleUnitType::BOWSER_CH_8:
+              case BattleUnitType::KAMMY_KOOPA:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::SHADOW_QUEEN_PHASE_1:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::SHADOW_QUEEN_PHASE_2:
+                setUnitHP(unit, unit->max_hp * 3);
+                break;
+              case BattleUnitType::BONETAIL:
+                setUnitHP(unit, unit->max_hp * 2.5);
+                break;
+              
+              default:
+                unit->current_hp *= 2;
+                unit->max_hp *= 2;
+                unit->base_max_hp *= 2;
+                break;
+              }
             }
             int32_t slot = unit->unit_id & 0x3F;
             g_endScriptKind[slot] = ((origEntry && origEntry->boss) ? origEntry->kind : nullptr);
@@ -3549,7 +3639,7 @@ namespace mod::owr
             {
                 // pouchGetItemHook parks the first copy of these in the key items
                 // inventory while their trouble is active, but pouchCheckItem is
-                // range-based and never scans key items for consumable ids ?¿½? so
+                // range-based and never scans key items for consumable ids ?ï¿½ï¿½? so
                 // possession checks (trouble talk evts, item-select windows) missed
                 // the protected copy. Only count it on the field: battle keeps the
                 // vanilla count so in-battle effects (e.g. Life Shroom's auto-
