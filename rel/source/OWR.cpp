@@ -1911,38 +1911,6 @@ namespace mod::owr
         return false;
     }
 
-    struct CutsceneEntry {
-        int32_t bytes[2];
-        int32_t values[2];
-        int32_t set_byte;
-        int32_t set_value;
-    } cutscenes[] = {
-        {{1711, -1},   {1, -1},  1711, 3 }, // Hooktail's Castle Intro
-        {{1718, -1},   {3, -1},  1718, 5 }, // Rougeport Sewers Punio Post Passageway Opened
-        {{1713, -1},   {3, -1},  1713, 4 }, // The Great Tree Ms. Mowz Knocks Out X-Naut
-        {{2400, 1703}, {1, 12},  1703, 14}, // Glitz Pit Rawk Hawk Defeated
-        {{1703, -1},   {15, -1}, 1703, 17}, // Glitz Pit Air Vent (Champ's Room -> Grubba's Office)
-        {{1703, -1},   {18, -1}, 1703, 19}, // Glitz Pit Finding Grubba's Paper in Desk
-        {{1714, -1},   {5, -1},  1714, 6 }, // Creepy Steeple Intro
-        {{1719, -1},   {2, -1},  1719, 3 }, // Keelhaul Key After Saving Bobbery from Tree
-        {{1717, -1},   {1, -1},  1717, 3 }, // Pirate's Grotto Post Entry
-        {{1717, -1},   {7, -1},  1717, 9 }, // Pirate's Grotto Pre-Cortez
-        {{1709, -1},   {5, -1},  1709, 6 }, // Keelhaul Key Frankie's 100 I Love Yous
-        {{1709, -1},   {10, -1}, 1709, 11}, // Rougeport Westside Post Train Ticket Check
-        {{1706, -1},   {2, -1},  1706, 6 }, // Excess Express Long Intro
-        {{1706, -1},   {7, -1},  1706, 10}, // Excess Express Talking to Pennington
-        {{1706, -1},   {11, -1}, 1706, 12}, // Excess Express Agreed to Help Bub the Bob-omb
-        {{1706, -1},   {15, -1}, 1706, 18}, // Excess Express Agreed to Help the Conductor
-        {{1706, -1},   {23, -1}, 1706, 24}, // Excess Express Talked to Pennington & Ratooey Businessman
-        {{1706, -1},   {26, -1}, 1706, 27}, // Excess Express Examined Paper in Cabin 005
-        {{1720, -1},   {4, -1},  1720, 5 }, // Riverside Station Seeing Smorgs
-        {{1706, -1},   {33, -1}, 1706, 35}, // Excess Express Pre-Smorg
-        {{1706, -1},   {38, -1}, 1706, 40}, // Poshley Heights Pre-Garnet Star
-        {{1707, -1},   {7, -1},  1707, 8 }, // X-Naut Fortress Entry
-        {{1708, -1},   {5, -1},  1708, 6 }, // Riddle Tower Intro
-        {{1708, -1},   {14, -1}, 1708, 15}, // Palace of Shadow Pre-Grodus
-    };
-
     KEEP_FUNC void seqSetSeqHook(SeqIndex seq, const char *map, const char *bero)
     {
         if (seq == SeqIndex::kGameOver && !gState->firstDeath)
@@ -2010,21 +1978,77 @@ namespace mod::owr
 
         if (gState->apSettings->cutsceneSkip)
         {
-            for (int i = 0; i < sizeof(cutscenes) / sizeof(*cutscenes); i++) {
-                bool isMatch = true;
-                for (int j = 0; j < sizeof(cutscenes[0].bytes) / sizeof(*cutscenes[0].bytes); j++) {
-                    if (cutscenes[i].bytes[j] < 0) 
-                        break;
-                    
-                    if (ttyd::swdrv::swByteGet(cutscenes[i].bytes[j]) != cutscenes[i].values[j]) {
-                        isMatch = false;
-                        break;
-                    }
-                }
-                if (isMatch) {
-                    ttyd::swdrv::swByteSet(cutscenes[i].set_byte, cutscenes[i].set_byte);
-                }
-            }
+            if (ttyd::swdrv::swByteGet(1711) == 1) // Hooktail's Castle Intro
+                ttyd::swdrv::swByteSet(1711, 3);
+
+            if (ttyd::swdrv::swByteGet(1718) == 3) // Rougeport Sewers Punio Post Passageway Opened
+                ttyd::swdrv::swByteSet(1718, 5);
+
+            if (ttyd::swdrv::swByteGet(1713) == 3) // The Great Tree Ms. Mowz Knocks Out X-Naut
+                ttyd::swdrv::swByteSet(1713, 4);
+
+            if (ttyd::swdrv::swGet(2400) == 1 && ttyd::swdrv::swByteGet(1703) == 12) // Glitz Pit Rawk Hawk Defeated
+                ttyd::swdrv::swByteSet(1703, 14);
+
+            if (ttyd::swdrv::swByteGet(1703) == 15) // Glitz Pit Air Vent (Champ's Room -> Grubba's Office)
+                ttyd::swdrv::swByteSet(1703, 17);
+
+            if (ttyd::swdrv::swByteGet(1703) == 18) // Glitz Pit Finding Grubba's Paper in Desk
+                ttyd::swdrv::swByteSet(1703, 19);
+
+            if (ttyd::swdrv::swByteGet(1714) == 5) // Creepy Steeple Intro
+                ttyd::swdrv::swByteSet(1714, 6);
+
+            if (ttyd::swdrv::swByteGet(1719) == 2) // Keelhaul Key After Saving Bobbery from Tree
+                ttyd::swdrv::swByteSet(1719, 3);
+
+            if (ttyd::swdrv::swByteGet(1717) == 1) // Pirate's Grotto Post Entry
+                ttyd::swdrv::swByteSet(1717, 3);
+
+            if (ttyd::swdrv::swByteGet(1717) == 7) // Pirate's Grotto Pre-Cortez
+                ttyd::swdrv::swByteSet(1717, 9);
+
+            if (ttyd::swdrv::swByteGet(1709) == 5) // Keelhaul Key Frankie's 100 I Love Yous
+                ttyd::swdrv::swByteSet(1709, 6);
+
+            if (ttyd::swdrv::swByteGet(1709) == 10) // Rougeport Westside Post Train Ticket Check
+                ttyd::swdrv::swByteSet(1709, 11);
+
+            if (ttyd::swdrv::swByteGet(1706) == 2) // Excess Express Long Intro
+                ttyd::swdrv::swByteSet(1706, 6);
+
+            if (ttyd::swdrv::swByteGet(1706) == 7) // Excess Express Talking to Pennington
+                ttyd::swdrv::swByteSet(1706, 10);
+
+            if (ttyd::swdrv::swByteGet(1706) == 11) // Excess Express Agreed to Help Bub the Bob-omb
+                ttyd::swdrv::swByteSet(1706, 12);
+
+            if (ttyd::swdrv::swByteGet(1706) == 15) // Excess Express Agreed to Help the Conductor
+                ttyd::swdrv::swByteSet(1706, 18);
+
+            if (ttyd::swdrv::swByteGet(1706) == 23) // Excess Express Talked to Pennington & Ratooey Businessman
+                ttyd::swdrv::swByteSet(1706, 24);
+
+            if (ttyd::swdrv::swByteGet(1706) == 26) // Excess Express Examined Paper in Cabin 005
+                ttyd::swdrv::swByteSet(1706, 27);
+
+            if (ttyd::swdrv::swByteGet(1720) == 4) // Riverside Station Seeing Smorgs
+                ttyd::swdrv::swByteSet(1720, 5);
+
+            if (ttyd::swdrv::swByteGet(1706) == 33) // Excess Express Pre-Smorg
+                ttyd::swdrv::swByteSet(1706, 35);
+
+            if (ttyd::swdrv::swByteGet(1706) == 38) // Poshley Heights Pre-Garnet Star
+                ttyd::swdrv::swByteSet(1706, 40);
+
+            if (ttyd::swdrv::swByteGet(1707) == 7) // X-Naut Fortress Entry
+                ttyd::swdrv::swByteSet(1707, 8);
+
+            if (ttyd::swdrv::swByteGet(1708) == 5) // Riddle Tower Intro
+                ttyd::swdrv::swByteSet(1708, 6);
+
+            if (ttyd::swdrv::swByteGet(1708) == 14) // Palace of Shadow Pre-Grodus
+                ttyd::swdrv::swByteSet(1708, 15);
         }
 
         // Update the map name if entering the pit with a checkpoint
