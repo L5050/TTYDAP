@@ -3226,6 +3226,49 @@ D,1,00004de8:jin_evt_kagemario_init
 // 80396fa0:party_win_reaction
 // 80396fd8:attack_audience_event
 
+// unit_party_chuchurina.o
+// .text
+80181370:mono_off
+801813f4:mono_on
+80181430:mono_capture_event
+80181498:mono_main
+801814ec:mono_disp
+80181814:mono_capture
+801818c4:_chuchu_item_steal
+80181b24:_get_itemsteal_param
+80181bdc:_make_madowase_weapon
+80181c74:_get_binta_hit_position
+80181db0:__makeTechMenuFunc_chuchurina
+8018208c:_chuchu_make_extra_work_area
+// .data
+80418230:defence
+80418238:defence_attr
+80418240:regist
+80381690:pose_table_chuchurina_stay
+80381750:data_table
+80381790:unitpartsdata_Party_Chuchurina
+803818c0:unitdata_Party_Chuchurina
+80381984:battle_entry_event
+80381a70:init_event
+80381b30:damage_event
+80418258:attack_event
+80418260:wait_event
+80381b70:partyWeapon_ChuchurinaNormalAttackLeft
+80381c30:partyWeapon_ChuchurinaNormalAttackRight
+80381cf0:partyWeapon_ChuchurinaNormalAttackLeftLast
+80381db0:partyWeapon_ChuchurinaNormalAttackRightLast
+80381e70:partyWeapon_ChuchurinaMadowaseAttack
+80381f30:partyWeapon_ChuchurinaItemSteal
+80381ff0:partyWeapon_ChuchurinaKiss
+803820b0:partyChuchurinaAttack_NormalAttack
+80418278:main_evt
+80383988:partyChuchurinaAttack_MadowaseAttack
+80385918:partyChuchurinaAttack_ItemSteal
+8038681c:partyChuchurinaAttack_Kiss
+803870fc:chuchurina_appeal_event
+80387254:party_win_reaction
+8038729c:attack_audience_event
+
 // filemgr.o
 8018a0e8:fileAsyncf
 8018a260:fileFree
