@@ -2832,7 +2832,16 @@ namespace mod::owr
             if (!u)
                 continue;
             BattleUnitKind *orig = g_endScriptKind[i];
-            void *evt = (orig ? GetData_FromTable(orig->data_table, 0x3F) : ttyd::battle_unit::BtlUnit_GetData(u, 0x3F));
+            if (!orig)
+                continue;
+            switch (u->current_kind)
+            {
+            case BattleUnitType::PIDER:
+            case BattleUnitType::ARANTULA:
+              continue;
+              break;
+            }
+            void *evt = (orig ? ttyd::battle_unit::BtlUnit_GetData(u, 0x3F) : GetData_FromTable(orig->data_table, 0x3F) );
             if (!evt)
                 continue;
             ttyd::evtmgr::EvtEntry *th = ttyd::evtmgr::evtEntry(evt, 0xa, 0);

@@ -269,6 +269,7 @@ size_t StateManager::LoadBossData()
             bossLoadouts[i].enemyIds[j] = 0;
             bossLoadouts[i].originalKinds[j] = nullptr;
         }
+        //memset((void *)bossLoadouts[i].enemyIds[0], 0, sizeof(uint8_t) * 5);
 
         for (uint8_t j = 0; j < enemyCount; j++)
         {
