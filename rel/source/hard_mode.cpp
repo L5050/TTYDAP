@@ -16,6 +16,7 @@
 #include "ttyd/battle_unit.h"
 #include "ttyd/battle_database_common.h"
 #include "ttyd/unit_party_vivian.h"
+#include "ttyd/unit_party_chuchurina.h"
 #include "gc/os.h"
 #include <gc/types.h>
 
@@ -136,7 +137,7 @@ static void patchFunctions()
   return;
 }
 
-static void patchItems()
+static inline void patchItems()
 {
   ttyd::item_data::itemDataTable[ttyd::item_data::ItemType::PEEKABOO].bp_cost = 0;
   ttyd::item_data::itemDataTable[ttyd::item_data::ItemType::PITY_FLOWER].bp_cost = 0;
@@ -148,6 +149,11 @@ static void patchItems()
   ttyd::item_data::itemDataTable[ttyd::item_data::ItemType::PRETTY_LUCKY].bp_cost = 3;
   ttyd::item_data::itemDataTable[ttyd::item_data::ItemType::CLOSE_CALL].bp_cost = 4;
   ttyd::item_data::itemDataTable[ttyd::item_data::ItemType::LUCKY_DAY].bp_cost = 8;
+  return;
+}
+
+static inline void patchWeapons()
+{
   ttyd::battle_mario::marioDefaultWeapon_Hammer.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
   ttyd::battle_mario::marioDefaultWeapon_FirstAttackKaitenHammer.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
   ttyd::battle_mario::marioDefaultWeapon_FirstAttackUltraHammer.target_property_flags &= ~AttackTargetProperty_Flags::ONLY_FRONT;
@@ -160,6 +166,20 @@ static void patchItems()
   ttyd::battle_mario::badgeWeapon_ConfuseHammer.target_property_flags |= AttackTargetProperty_Flags::HAMMERLIKE;
   ttyd::battle_mario::badgeWeapon_ConfuseHammer.special_property_flags |= AttackSpecialProperty_Flags::DIMINISHING_BY_HIT;
   ttyd::battle_mario::marioWeapon_BakuGame.base_sp_cost = 3;
+  ttyd::battle_mario::badgeWeapon_HammerNageru.base_fp_cost = 1;
+  ttyd::battle_mario::badgeWeapon_HammerNageru.special_property_flags |= AttackSpecialProperty_Flags::CANNOT_MISS;
+  ttyd::battle_mario::badgeWeapon_HammerNageru.special_property_flags |= AttackSpecialProperty_Flags::DEFENSE_PIERCING;
+  ttyd::battle_mario::badgeWeapon_HammerNageru.special_property_flags |= AttackSpecialProperty_Flags::FLIPS_SHELLED;
+  ttyd::battle_mario::badgeWeapon_HammerNageru.special_property_flags |= AttackSpecialProperty_Flags::GROUNDS_WINGED;
+  ttyd::unit_party_chuchurina::partyWeapon_ChuchurinaNormalAttackLeft.special_property_flags |= AttackSpecialProperty_Flags::CANNOT_MISS;
+  ttyd::unit_party_chuchurina::partyWeapon_ChuchurinaNormalAttackLeft.special_property_flags |= AttackSpecialProperty_Flags::DEFENSE_PIERCING;
+  ttyd::unit_party_chuchurina::partyWeapon_ChuchurinaNormalAttackRight.special_property_flags |= AttackSpecialProperty_Flags::CANNOT_MISS;
+  ttyd::unit_party_chuchurina::partyWeapon_ChuchurinaNormalAttackRight.special_property_flags |= AttackSpecialProperty_Flags::DEFENSE_PIERCING;
+  ttyd::unit_party_chuchurina::partyWeapon_ChuchurinaNormalAttackLeftLast.special_property_flags |= AttackSpecialProperty_Flags::CANNOT_MISS;
+  ttyd::unit_party_chuchurina::partyWeapon_ChuchurinaNormalAttackLeftLast.special_property_flags |= AttackSpecialProperty_Flags::DEFENSE_PIERCING;
+  ttyd::unit_party_chuchurina::partyWeapon_ChuchurinaNormalAttackRightLast.special_property_flags |= AttackSpecialProperty_Flags::CANNOT_MISS;
+  ttyd::unit_party_chuchurina::partyWeapon_ChuchurinaNormalAttackRightLast.special_property_flags |= AttackSpecialProperty_Flags::DEFENSE_PIERCING;
+
   return;
 }
 
@@ -171,7 +191,9 @@ void hard_mode_main()
     return;
   }
   patchFunctions();
+  // TODO: consider putting patchItems and patchWeapons in init.rel to save memory
   patchItems();
+  patchWeapons();
   return;
 }
 

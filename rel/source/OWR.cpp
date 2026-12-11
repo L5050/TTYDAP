@@ -90,6 +90,10 @@ using namespace ttyd::battle_database_common;
 using namespace mod::custom_warp;
 
 char warpTextBuffer[64];
+int8_t unitRawkHawk_defense[] = { 1, 1, 1, 1, 1 };
+int8_t unitRawkHawk_defense_attr[] = { 0, 0, 0, 0, 0 };
+int8_t unitSmorg_defense[] = { 3, 3, 3, 3, 3 };
+int8_t unitSmorg_defense_attr[] = { 0, 0, 0, 0, 0 };
 
 const uint16_t GSWF_ARR[] = {
     // Any of these being enabled will disable them
@@ -2734,6 +2738,11 @@ namespace mod::owr
                 break;
               case BattleUnitType::RAWK_HAWK:
                 setUnitHP(unit, unit->max_hp * 3);
+                if (unit->parts)
+                {
+                  unit->parts[0].defense = unitRawkHawk_defense;
+                  unit->parts[0].defense_attr = unitRawkHawk_defense_attr;
+                }
                 break;
               case BattleUnitType::MACHO_GRUBBA:
                 setUnitHP(unit, unit->max_hp * 3);
@@ -2747,12 +2756,24 @@ namespace mod::owr
               case BattleUnitType::CORTEZ:
                 setUnitHP(unit, unit->max_hp * 3);
                 break;
+              case BattleUnitType::SMORG_MIASMA_TENTACLE_B:
+                setUnitHP(unit, unit->max_hp * 3);
+                if (unit->parts)
+                {
+                  unit->parts[0].defense = unitSmorg_defense;
+                  unit->parts[0].defense_attr = unitSmorg_defense_attr;
+                }
+                break;
               case BattleUnitType::SMORG:
               case BattleUnitType::SMORG_MIASMA_CLAW:
               case BattleUnitType::SMORG_MIASMA_TENTACLE_A:
-              case BattleUnitType::SMORG_MIASMA_TENTACLE_B:
               case BattleUnitType::SMORG_MIASMA_TENTACLE_C:
                 setUnitHP(unit, unit->max_hp * 3);
+                if (unit->parts)
+                {
+                  unit->parts[0].defense = unitSmorg_defense;
+                  unit->parts[0].defense_attr = unitSmorg_defense_attr;
+                }
                 break;
               case BattleUnitType::MAGNUS_2_0:
                 setUnitHP(unit, unit->max_hp * 3);
