@@ -121,7 +121,7 @@ ttyd::evtmgr::EvtEntry *evtEntryChild_new(ttyd::evtmgr::EvtEntry *parentEvt, voi
 
 static void new_bakuGameAudienceSurprise()
 {
-  ttyd::battle::SpBonusInfo Sp = {&ttyd::battle_mario::marioDefaultWeapon_Hammer, 5.0f, 1, 5, 0, 50};
+  ttyd::battle::SpBonusInfo Sp = {&ttyd::battle_mario::marioDefaultWeapon_Hammer, 2.3f, 1, 5, 0, 50};
   ttyd::battle_audience::BattleAudience_ApRecoveryBuild(&Sp);
   return bakuGameAudienceSurprise();
 }
