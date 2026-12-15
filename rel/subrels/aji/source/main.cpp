@@ -119,12 +119,12 @@ extern int32_t aji_shuryolight_tue_normal;
 extern int32_t aji_check_kou_evt[];
 extern int32_t aji_mario_chk[];
 
-const char npc1[] = "Œ¤‹†ˆõ";
-const char npc2[] = "‘æO¨—ÍŒ¤‹†ˆõ";
-const char npc3[] = "‚İ‚Í‚è";
-const char npc4[] = "ƒoƒŠƒA[ƒ“ƒJƒXƒ^ƒ€";
-const char npcEnt3[] = "ƒoƒŠƒA[ƒ“ƒJƒXƒ^ƒ€";
-const char npcEnt4[] = "ƒVƒ…ƒŠƒ‡[";
+const char npc1[] = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½";
+const char npc2[] = "ï¿½ï¿½Oï¿½ï¿½ï¿½ÍŒï¿½ï¿½ï¿½ï¿½ï¿½";
+const char npc3[] = "ï¿½İ‚Í‚ï¿½";
+const char npc4[] = "ï¿½oï¿½ï¿½ï¿½Aï¿½[ï¿½ï¿½ï¿½Jï¿½Xï¿½^ï¿½ï¿½";
+const char npcEnt3[] = "ï¿½oï¿½ï¿½ï¿½Aï¿½[ï¿½ï¿½ï¿½Jï¿½Xï¿½^ï¿½ï¿½";
+const char npcEnt4[] = "ï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½[";
 
 EVT_DEFINE_USER_FUNC(checkIntermission)
 {
@@ -749,9 +749,7 @@ namespace mod
         aji_19_init_evt[44] = 8;
 
         {
-            BattleGroupSetup **groupList = battleGroupList;
-            asm("" : "+r"(groupList));
-            ApplyEnemyGroups(groupList, kBtlGrpRange_aji_aji);
+            ApplyEnemyGroups(battleGroupList, kBtlGrpRange_aji_aji);
         }
 
         ApplyBossGroups(kBossGrpRange_aji_aji);
