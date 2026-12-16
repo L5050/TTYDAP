@@ -3815,7 +3815,7 @@ D,1,00004de8:jin_evt_kagemario_init
 // 800AE67C:itemPickUpFromFieldCheck
 // 800AE6DC:itemGetNokoCheck
 // 800AE870:itemGetCheck
-// 800AEAAC:itemCoinDrop
+800AEAAC:itemCoinDrop
 // 800AEB20:itemReInit
 // 800AEC18:itemInit
 

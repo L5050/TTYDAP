@@ -43,7 +43,7 @@ namespace ttyd::itemdrv
         // unk024[US|JP] zz_800ae67c_
         // itemGetNokoCheck
         // itemGetCheck
-        // itemCoinDrop
+        void itemCoinDrop(float *param_1);
         // itemReInit
         // itemInit
     }

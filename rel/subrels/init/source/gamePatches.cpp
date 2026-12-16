@@ -3,6 +3,7 @@
 #include "patch.h"
 #include "assembly.h"
 #include "ttyd/seq_title.h"
+#include "ttyd/itemdrv.h"
 
 #include <cstdint>
 
@@ -181,4 +182,5 @@ void applyVariousGamePatches()
     mod::patch::writeBranchBL(autoMashThroughTextAddress1, autoMashText);
     mod::patch::writeBranchBL(autoMashThroughTextAddress2, autoMashText);
     mod::patch::writeBranchBL(autoMashThroughTextAddress3, autoMashText);
+    mod::patch::writeIntWithCache((void *)ttyd::itemdrv::itemCoinDrop, 0x4E800020); // BLR
 }
