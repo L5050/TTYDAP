@@ -20,15 +20,7 @@ namespace mod
 
     void main()
     {
-        if (platformIsConsole())
-        {
-            LoadBothCustomRelsVM();
-        }
-        else
-        {
-            relMgr.loadCustomRel("custom");
-            relMgr.loadCustomRel("custom2"); // no-op if absent; links after custom so it can import it
-        }
+        LoadBothCustomRelsVM();
 
         // Run the init rel to handle function hooks/patches/etc
         relMgr.runInitRel();

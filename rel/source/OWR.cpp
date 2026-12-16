@@ -2315,6 +2315,8 @@ namespace mod::owr
             RegisterOriginalKind(&units[j], templates.originalKinds[j], false);
             units[j].position.y = GetEnemyYPosition(loadout.enemyIds[j]);
             units[j].unit_kind_params = kinds[j];
+            //gc::os::OSReport("%s enemy name\n", units[j].unit_kind_params->unit_name);
+            //gc::os::OSReport("%p enemy name ptr\n", units[j].unit_kind_params->unit_name);
         }
         group->enemy_data = units;
         group->num_enemies = count;
