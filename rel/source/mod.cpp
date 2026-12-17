@@ -7,7 +7,6 @@
 #include "visibility.h"
 #include "ttyd/dispdrv.h"
 #include "ttyd/memory.h"
-#include "vm_customrel.h"
 
 #include <gc/os.h>
 #include <cstdio>
@@ -20,11 +19,12 @@ namespace mod
 
     void main()
     {
-        LoadBothCustomRelsVM();
+      relMgr.loadCustomRel("custom");
+      relMgr.loadCustomRel("custom2"); // no-op if absent; links after custom so it can import it
 
-        // Run the init rel to handle function hooks/patches/etc
-        relMgr.runInitRel();
-        mod::hard_mode_main();
+      // Run the init rel to handle function hooks/patches/etc
+      relMgr.runInitRel();
+      mod::hard_mode_main();
     }
 
     void exit() {}

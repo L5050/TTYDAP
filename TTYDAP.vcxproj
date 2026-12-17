@@ -253,7 +253,6 @@
     <ClInclude Include="rel\include\ug.h" />
     <ClInclude Include="rel\include\util.h" />
     <ClInclude Include="rel\include\visibility.h" />
-    <ClInclude Include="rel\include\vm_customrel.h" />
     <ClInclude Include="rel\include\vm_prefetch.h" />
     <ClInclude Include="rel\include\vm_probe.h" />
     <ClInclude Include="rel\include\vm_ttyd.h" />
@@ -343,7 +342,6 @@
     <ClCompile Include="rel\source\ttyd\battle_unit.cpp" />
     <ClCompile Include="rel\source\ug.cpp" />
     <ClCompile Include="rel\source\util.cpp" />
-    <ClCompile Include="rel\source\vm_customrel.cpp" />
     <ClCompile Include="rel\source\vm_dsi.cpp" />
     <ClCompile Include="rel\source\vm_prefetch.cpp" />
     <ClCompile Include="rel\source\vm_probe.cpp" />
