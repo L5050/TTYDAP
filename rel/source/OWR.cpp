@@ -2811,11 +2811,11 @@ namespace mod::owr
                 ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG8_KOOPA");
                 break;
               case BattleUnitType::SHADOW_QUEEN_PHASE_1:
-                setUnitHP(unit, unit->max_hp * 3);
+                setUnitHP(unit, 400);
                 ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG8_WITCH");
                 break;
               case BattleUnitType::SHADOW_QUEEN_PHASE_2:
-                setUnitHP(unit, unit->max_hp * 3);
+                setUnitHP(unit, 400);
                 ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG8_LAST_BOSS2");
                 break;
               case BattleUnitType::BONETAIL:
