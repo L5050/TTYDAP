@@ -202,9 +202,11 @@ namespace mod
         hei_07_init_evt[56] = GSW(1701);
         if (owr::gState->apSettings->cutsceneSkip)
         {
-        hei_07_init_evt[57] = 7;
-        } else {
-          hei_07_init_evt[57] = 8;
+            hei_07_init_evt[57] = 7;
+        }
+        else
+        {
+            hei_07_init_evt[57] = 8;
         }
 
         hei_evt_golden[267] = GSW(1701);
