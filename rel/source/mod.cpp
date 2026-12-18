@@ -7,6 +7,7 @@
 #include "visibility.h"
 #include "ttyd/dispdrv.h"
 #include "ttyd/memory.h"
+#include "ttyd/battle_information.h"
 
 #include <gc/os.h>
 #include <cstdio>
@@ -16,6 +17,49 @@ namespace mod
 {
     KEEP_VAR Mod *gMod = nullptr;
     KEEP_VAR void (*mPFN_marioStMain_trampoline)() = nullptr;
+    void (*g_BattleInit_trampoline)(FbatBattleInformation * info);
+
+    void BattleInit_hook(FbatBattleInformation * fbat_info)
+    {
+      int32_t numEnemies = fbat_info->pNpcBattleInfo->pConfiguration->num_enemies;
+
+      for (int32_t i = 0; i < numEnemies; i++)
+      {
+        switch (fbat_info->pNpcBattleInfo->pConfiguration->enemy_data[i].unit_kind_params->unit_type)
+          {
+          case BattleUnitType::ATOMIC_BOO:
+          case BattleUnitType::BLOOPER:
+          case BattleUnitType::GOLD_FUZZY:
+          case BattleUnitType::HOOKTAIL:
+          case BattleUnitType::BELDAM_CH_2:
+          case BattleUnitType::BELDAM_CH_8:
+          case BattleUnitType::MARILYN_CH_2:
+          case BattleUnitType::MARILYN_CH_8:
+          case BattleUnitType::MAGNUS:
+          case BattleUnitType::BOWSER_CH_3:
+          case BattleUnitType::RAWK_HAWK:
+          case BattleUnitType::MACHO_GRUBBA:
+          case BattleUnitType::DOOPLISS_CH_4_FIGHT_1:
+          case BattleUnitType::DOOPLISS_CH_4_FIGHT_2:
+          case BattleUnitType::CORTEZ:
+          case BattleUnitType::SMORG:
+          case BattleUnitType::MAGNUS_2_0:
+          case BattleUnitType::GLOOMTAIL:
+          case BattleUnitType::GRODUS:
+          case BattleUnitType::BOWSER_CH_8:
+          case BattleUnitType::KAMMY_KOOPA:
+          case BattleUnitType::SHADOW_QUEEN_PHASE_1:
+          case BattleUnitType::SHADOW_QUEEN_PHASE_2:
+          case BattleUnitType::BONETAIL:
+            ttyd::battle_information::BattleInformationSetFirstAttack(fbat_info, 0);
+            break;
+          
+          default:
+            break;
+          }
+      }
+      return g_BattleInit_trampoline(fbat_info);
+    }
 
     void main()
     {
@@ -25,6 +69,7 @@ namespace mod
       // Run the init rel to handle function hooks/patches/etc
       relMgr.runInitRel();
       mod::hard_mode_main();
+      g_BattleInit_trampoline = patch::hookFunction(ttyd::battle::BattleInit, BattleInit_hook);
     }
 
     void exit() {}

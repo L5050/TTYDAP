@@ -3,6 +3,7 @@
 
 #include "gc/mtx.h"
 #include "ttyd/database.h"
+#include "ttyd/battle_database_common.h"
 
 #include <cstdint>
 
@@ -57,7 +58,7 @@ struct NpcBattleInfo
     uint32_t wItemDropped;
     uint32_t wHeartsDroppedBaseCount;
     uint32_t wFlowersDroppedBaseCount;
-    void *pConfiguration; // Reference to unimplemented type BattleSetupConfiguration
+    ttyd::battle_database_common::BattleGroupSetup *pConfiguration; // Reference to unimplemented type BattleSetupConfiguration
     uint32_t wHeldItems[8];
     uint32_t *pItemDropLists[8];
     int32_t wStolenItems[8];
@@ -215,7 +216,7 @@ struct FbatBattleInformation
     uint32_t wParty;
     uint32_t wFirstAttack;
 
-    uint8_t gap_c[0x4];
+    NpcBattleInfo * pNpcBattleInfo;
 
     uint32_t wResult;
     int32_t wCoinDropCount;

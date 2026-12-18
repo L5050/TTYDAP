@@ -12,6 +12,7 @@ namespace ttyd::pmario_sound
 
     extern "C"
     {
+        int psndBGMOn(uint32_t channelId, const char * name);
         int psndBGMOff(int channelFlags);
         int psndBGMOff_f_d(uint32_t bgmSlot, uint16_t fadeTime, uint32_t mode);
         int psndSFXOn(int channelFlags);

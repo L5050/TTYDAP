@@ -36,6 +36,7 @@
 #include <ttyd/mario_pouch.h>
 #include <ttyd/mariost.h>
 #include <ttyd/msgdrv.h>
+#include <ttyd/npcdrv.h>
 #include <ttyd/party.h>
 #include <ttyd/pmario_sound.h>
 #include <ttyd/seq_mapchange.h>
@@ -2709,12 +2710,17 @@ namespace mod::owr
                 break;
               case BattleUnitType::HOOKTAIL:
                 setUnitHP(unit, unit->max_hp * 3);
+                unit->position.x += 300.0f;
+                unit->home_position.x += 300.0f;
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG1_GONBABA1");
                 break;
               case BattleUnitType::BELDAM_CH_2:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG3_3WOMEN1");
                 break;
               case BattleUnitType::BELDAM_CH_8:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG3_3WOMEN1");
                 break;
               case BattleUnitType::MARILYN_CH_2:
                 setUnitHP(unit, unit->max_hp * 3);
@@ -2724,9 +2730,11 @@ namespace mod::owr
                 break;
               case BattleUnitType::MAGNUS:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG3_3RDLEADER1");
                 break;
               case BattleUnitType::BOWSER_CH_3:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG8_KOOPA");
                 break;
               case BattleUnitType::RAWK_HAWK:
                 setUnitHP(unit, unit->max_hp * 3);
@@ -2738,15 +2746,19 @@ namespace mod::owr
                 break;
               case BattleUnitType::MACHO_GRUBBA:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG3_GANCE1");
                 break;
               case BattleUnitType::DOOPLISS_CH_4_FIGHT_1:
                 setUnitHP(unit, 80);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG4_FAKEMARIO1");
                 break;
               case BattleUnitType::DOOPLISS_CH_4_FIGHT_2:
                 setUnitHP(unit, 130);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG4_FAKEMARIO1");
                 break;
               case BattleUnitType::CORTEZ:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG5_KORTESS1");
                 break;
               case BattleUnitType::SMORG_MIASMA_TENTACLE_B:
                 setUnitHP(unit, unit->max_hp * 3);
@@ -2757,6 +2769,14 @@ namespace mod::owr
                 }
                 break;
               case BattleUnitType::SMORG:
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG6_GREAT_MOAMOA1");
+                setUnitHP(unit, unit->max_hp * 3);
+                if (unit->parts)
+                {
+                  unit->parts[0].defense = unitSmorg_defense;
+                  unit->parts[0].defense_attr = unitSmorg_defense_attr;
+                }
+                break;
               case BattleUnitType::SMORG_MIASMA_CLAW:
               case BattleUnitType::SMORG_MIASMA_TENTACLE_A:
               case BattleUnitType::SMORG_MIASMA_TENTACLE_C:
@@ -2769,12 +2789,17 @@ namespace mod::owr
                 break;
               case BattleUnitType::MAGNUS_2_0:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG3_3RDLEADER1");
                 break;
               case BattleUnitType::GLOOMTAIL:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG1_GONBABA1");
+                unit->position.x += 300.0f;
+                unit->home_position.x += 300.0f;
                 break;
               case BattleUnitType::GRODUS:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG8_3RDHEAD1");
                 break;
               case BattleUnitType::GRODUS_X:
                 setUnitHP(unit, unit->max_hp * 2);
@@ -2783,15 +2808,21 @@ namespace mod::owr
               case BattleUnitType::BOWSER_CH_8:
               case BattleUnitType::KAMMY_KOOPA:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG8_KOOPA");
                 break;
               case BattleUnitType::SHADOW_QUEEN_PHASE_1:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG8_WITCH");
                 break;
               case BattleUnitType::SHADOW_QUEEN_PHASE_2:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG8_LAST_BOSS2");
                 break;
               case BattleUnitType::BONETAIL:
-                setUnitHP(unit, unit->max_hp * 2.5);
+                setUnitHP(unit, unit->max_hp * 2);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_FILE_MENU1");
+                unit->position.x += 300.0f;
+                unit->home_position.x += 300.0f;
                 break;
               
               default:

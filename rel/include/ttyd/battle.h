@@ -648,7 +648,7 @@ namespace ttyd::battle
         void Btl_UnitSetup(BattleWork *battleWork);
         // BattleEnd
         // BattleMain
-        // BattleInit
+        void BattleInit(FbatBattleInformation * info);
         // battleSeqEndCheck
         // battleMain
 

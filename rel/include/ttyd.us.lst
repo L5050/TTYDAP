@@ -68,6 +68,7 @@ D,1,00004de8:jin_evt_kagemario_init
 
 //battle_information.o
 801141bc:main_BattleInformationSetDropMaterial
+80114588:BattleInformationSetFirstAttack
 
 //battle_seq.o
 8011c350:main_rule_disp
@@ -1606,7 +1607,7 @@ D,1,00004de8:jin_evt_kagemario_init
 800daefc:psndBGMOff
 800dabac:psndBGMOff_f_d
 // 800db778:unk_800db778
-// 800db7a0:psndBGMOn
+800db7a0:psndBGMOn
 // 800db7cc:psndBGMMain
 // 800dbc60:psndBGM_rate
 // 800dbcc4:L_psndBGM_stop
