@@ -383,7 +383,6 @@ EVT_BEGIN(aji_17_init_evt_hook)
 EVT_PATCH_END()
 // clang-format on
 
-inline constexpr BattleGroupIndexRange mod_kBtlGrpRange_aji_aji {9, 16};
 namespace mod
 {
     void main()
@@ -750,7 +749,7 @@ namespace mod
         aji_19_init_evt[44] = 8;
 
         {
-            ApplyEnemyGroups(battleGroupList, mod_kBtlGrpRange_aji_aji);
+            ApplyEnemyGroups(battleGroupList, kBtlGrpRange_aji_aji);
         }
 
         ApplyBossGroups(kBossGrpRange_aji_aji);

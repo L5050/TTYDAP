@@ -10,8 +10,6 @@
 #include <gc/OSModule.h>
 #include <gc/pad.h>
 #include <mod.h>
-#include "vm_prefetch.h"
-#include "vm_ttyd.h"
 #include <ttyd/common_types.h>
 #include <ttyd/countdown.h>
 #include <ttyd/evt_bero.h>
@@ -2567,20 +2565,12 @@ namespace mod::owr
     }
     KEEP_FUNC BattleWorkUnit *BtlUnit_Entry_Hook(BattleUnitSetup *setup)
     {
-        BattleUnitKind *kind = setup->unit_kind_params;
-        if (setup)
+        if (!setup)
         {
-            if (kind && kind->unit_type == BattleUnitType::SYSTEM)
-            {
-                mod::vm::VM_UnlockAll(); // SYSTEM is first unit each battle: drop last fight's pins
-                for (auto &k : g_endScriptKind) 
-                    k = nullptr;
-                for (auto &k : g_powOrigKind) 
-                    k = nullptr;
-                g_currentBossOrigKind = nullptr;
-            }
-            mod::vm::VM_PrefetchForKind(reinterpret_cast<uint32_t>(kind), true);
+          MOD_ASSERT("Empty Unit Setup");
         }
+
+        BattleUnitKind *kind = setup->unit_kind_params;
 
         OrigKindEntry *origEntry = LookupOriginalEntry(setup);
         BattleUnitKind *bossOrigKind = ((origEntry && origEntry->boss) ? origEntry->kind : nullptr);
