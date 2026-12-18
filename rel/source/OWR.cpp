@@ -2724,9 +2724,11 @@ namespace mod::owr
                 break;
               case BattleUnitType::MARILYN_CH_2:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG3_3WOMEN1");
                 break;
               case BattleUnitType::MARILYN_CH_8:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG3_3WOMEN1");
                 break;
               case BattleUnitType::MAGNUS:
                 setUnitHP(unit, unit->max_hp * 3);
@@ -2738,6 +2740,7 @@ namespace mod::owr
                 break;
               case BattleUnitType::RAWK_HAWK:
                 setUnitHP(unit, unit->max_hp * 3);
+                ttyd::pmario_sound::psndBGMOn(1, "BGM_BOSS_STG3_CHAMP1");
                 if (unit->parts)
                 {
                   unit->parts[0].defense = unitRawkHawk_defense;

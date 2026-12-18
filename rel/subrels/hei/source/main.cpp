@@ -48,7 +48,7 @@ extern int32_t hei_10_init_evt[];
 extern int32_t hei_evt_anm_kan[];
 extern int32_t hei_13_init_evt[];
 
-const char koops[] = "ƒmƒRƒ^ƒƒE";
+const char koops[] = "ï¿½mï¿½Rï¿½^ï¿½ï¿½ï¿½E";
 
 // clang-format off
 EVT_BEGIN(hei_party_evt)
@@ -200,7 +200,12 @@ namespace mod
         hei_a_sekizou_1[992] = 8;
 
         hei_07_init_evt[56] = GSW(1701);
-        hei_07_init_evt[57] = 8;
+        if (owr::gState->apSettings->cutsceneSkip)
+        {
+        hei_07_init_evt[57] = 7;
+        } else {
+          hei_07_init_evt[57] = 8;
+        }
 
         hei_evt_golden[267] = GSW(1701);
         hei_evt_golden[268] = 9;
