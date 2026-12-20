@@ -6,7 +6,10 @@
 #include "relmgr.h"
 #include "visibility.h"
 #include "ttyd/dispdrv.h"
+#include "ttyd/mariost.h"
 #include "ttyd/memory.h"
+#include "ttyd/swdrv.h"
+#include "ttyd/battle_database_common.h"
 #include "ttyd/battle_information.h"
 
 #include <gc/os.h>
@@ -18,14 +21,57 @@ namespace mod
     KEEP_VAR Mod *gMod = nullptr;
     KEEP_VAR void (*mPFN_marioStMain_trampoline)() = nullptr;
     void (*g_BattleInit_trampoline)(FbatBattleInformation * info);
+    BattleUnitKind *pit_floor_9_kinds[5];
+    BattleUnitKind *pit_floor_19_kinds[5];
+    BattleUnitKind *pit_floor_29_kinds[5];
 
     void BattleInit_hook(FbatBattleInformation * fbat_info)
     {
-      int32_t numEnemies = fbat_info->pNpcBattleInfo->pConfiguration->num_enemies;
+      ttyd::battle_database_common::BattleGroupSetup * setup = fbat_info->pNpcBattleInfo->pConfiguration;
+      if (strstr(_globalWorkPtr->currentMapName, "jon") != 0)
+      {
+        switch (ttyd::swdrv::swByteGet(1321))
+        {
+        case 0:
+           pit_floor_29_kinds[0] = GetUnitKindById(BattleUnitType::BOWSER_CH_3);
+           pit_floor_29_kinds[1] = GetUnitKindById(BattleUnitType::HOOKTAIL);
+           setup->num_enemies = 2;
+           for (int32_t i = 0; i < setup->num_enemies; i++)
+           {
+            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_29_kinds[i]->unit_type);
+            setup->enemy_data[i].unit_kind_params = pit_floor_29_kinds[i];
+           }
+           break;
+        case 9:
+           pit_floor_9_kinds[1] = GetUnitKindById(BattleUnitType::LORD_CRUMP_PROLOGUE);
+           pit_floor_9_kinds[0] = GetUnitKindById(BattleUnitType::BLOOPER);
+           setup->num_enemies = 2;
+           for (int32_t i = 0; i < setup->num_enemies; i++)
+           {
+            setup->enemy_data[i].unit_kind_params = pit_floor_9_kinds[i];
+           }
+          break;
+        case 19:
+           pit_floor_19_kinds[0] = GetUnitKindById(BattleUnitType::VIVIAN_CH_2);
+           //pit_floor_19_kinds[1] = GetUnitKindById(BattleUnitType::MARILYN_CH_2);
+           //pit_floor_19_kinds[2] = GetUnitKindById(BattleUnitType::BELDAM_CH_2);
+           setup->num_enemies = 1;
+           for (int32_t i = 0; i < setup->num_enemies; i++)
+           {
+            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_19_kinds[i]->unit_type);
+            setup->enemy_data[i].unit_kind_params = pit_floor_19_kinds[i];
+           }
+           break;
+        
+        default:
+          break;
+        }
+      }
+      int32_t numEnemies = setup->num_enemies;
 
       for (int32_t i = 0; i < numEnemies; i++)
       {
-        switch (fbat_info->pNpcBattleInfo->pConfiguration->enemy_data[i].unit_kind_params->unit_type)
+        switch (setup->enemy_data[i].unit_kind_params->unit_type)
           {
           case BattleUnitType::ATOMIC_BOO:
           case BattleUnitType::BLOOPER:
