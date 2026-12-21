@@ -24,6 +24,12 @@ namespace mod
     BattleUnitKind *pit_floor_9_kinds[5];
     BattleUnitKind *pit_floor_19_kinds[5];
     BattleUnitKind *pit_floor_29_kinds[5];
+    BattleUnitKind *pit_floor_39_kinds[5];
+    BattleUnitKind *pit_floor_49_kinds[5];
+    BattleUnitKind *pit_floor_59_kinds[5];
+    BattleUnitKind *pit_floor_69_kinds[5];
+    BattleUnitKind *pit_floor_79_kinds[5];
+    BattleUnitKind *pit_floor_85_kinds[5];
 
     void BattleInit_hook(FbatBattleInformation * fbat_info)
     {
@@ -32,7 +38,38 @@ namespace mod
       {
         switch (ttyd::swdrv::swByteGet(1321))
         {
-        case 0:
+        case 0: //testing
+           pit_floor_85_kinds[0] = GetUnitKindById(BattleUnitType::BOWSER_CH_8);
+           pit_floor_85_kinds[1] = GetUnitKindById(BattleUnitType::KAMMY_KOOPA);
+           setup->num_enemies = 2;
+           for (int32_t i = 0; i < setup->num_enemies; i++)
+           {
+            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_85_kinds[i]->unit_type);
+            setup->enemy_data[i].unit_kind_params = pit_floor_85_kinds[i];
+            //setup->enemy_data[i].position.x += 50;
+           }
+           break;
+        case 8:
+           setup->num_enemies = 4;
+           for (int32_t i = 0; i < setup->num_enemies; i++)
+           {
+            pit_floor_9_kinds[i] = GetUnitKindById(BattleUnitType::LORD_CRUMP_PROLOGUE);
+            fbat_info->pNpcBattleInfo->wHeldItems[i] = 299;
+            setup->enemy_data[i].unit_kind_params = pit_floor_9_kinds[i];
+           }
+          break;
+        case 18:
+           pit_floor_19_kinds[0] = GetUnitKindById(BattleUnitType::VIVIAN_CH_2);
+           //pit_floor_19_kinds[1] = GetUnitKindById(BattleUnitType::MARILYN_CH_2);
+           //pit_floor_19_kinds[2] = GetUnitKindById(BattleUnitType::BELDAM_CH_2);
+           setup->num_enemies = 1;
+           for (int32_t i = 0; i < setup->num_enemies; i++)
+           {
+            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_19_kinds[i]->unit_type);
+            setup->enemy_data[i].unit_kind_params = pit_floor_19_kinds[i];
+           }
+           break;
+        case 28:
            pit_floor_29_kinds[0] = GetUnitKindById(BattleUnitType::BOWSER_CH_3);
            pit_floor_29_kinds[1] = GetUnitKindById(BattleUnitType::HOOKTAIL);
            setup->num_enemies = 2;
@@ -42,24 +79,65 @@ namespace mod
             setup->enemy_data[i].unit_kind_params = pit_floor_29_kinds[i];
            }
            break;
-        case 9:
-           pit_floor_9_kinds[1] = GetUnitKindById(BattleUnitType::LORD_CRUMP_PROLOGUE);
-           pit_floor_9_kinds[0] = GetUnitKindById(BattleUnitType::BLOOPER);
-           setup->num_enemies = 2;
+        case 38:
+           pit_floor_39_kinds[0] = GetUnitKindById(BattleUnitType::DOOPLISS_CH_4_FIGHT_1);
+           pit_floor_39_kinds[1] = GetUnitKindById(BattleUnitType::ATOMIC_BOO);
+           pit_floor_39_kinds[2] = GetUnitKindById(BattleUnitType::AMAZY_DAYZEE);
+           setup->num_enemies = 3;
            for (int32_t i = 0; i < setup->num_enemies; i++)
            {
-            setup->enemy_data[i].unit_kind_params = pit_floor_9_kinds[i];
+            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_39_kinds[i]->unit_type);
+            setup->enemy_data[i].unit_kind_params = pit_floor_39_kinds[i];
            }
-          break;
-        case 19:
-           pit_floor_19_kinds[0] = GetUnitKindById(BattleUnitType::VIVIAN_CH_2);
-           //pit_floor_19_kinds[1] = GetUnitKindById(BattleUnitType::MARILYN_CH_2);
-           //pit_floor_19_kinds[2] = GetUnitKindById(BattleUnitType::BELDAM_CH_2);
+           break;
+        case 48:
+           pit_floor_49_kinds[0] = GetUnitKindById(BattleUnitType::CORTEZ);
            setup->num_enemies = 1;
            for (int32_t i = 0; i < setup->num_enemies; i++)
            {
-            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_19_kinds[i]->unit_type);
-            setup->enemy_data[i].unit_kind_params = pit_floor_19_kinds[i];
+            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_49_kinds[i]->unit_type);
+            setup->enemy_data[i].unit_kind_params = pit_floor_49_kinds[i];
+           }
+           break;
+        case 58:
+           pit_floor_59_kinds[0] = GetUnitKindById(BattleUnitType::GUS);
+           pit_floor_59_kinds[1] = GetUnitKindById(BattleUnitType::SMORG);
+           setup->num_enemies = 2;
+           for (int32_t i = 0; i < setup->num_enemies; i++)
+           {
+            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_59_kinds[i]->unit_type);
+            setup->enemy_data[i].unit_kind_params = pit_floor_59_kinds[i];
+           }
+           break;
+        case 68:
+           pit_floor_69_kinds[0] = GetUnitKindById(BattleUnitType::MAGNUS_2_0);
+           setup->num_enemies = 1;
+           for (int32_t i = 0; i < setup->num_enemies; i++)
+           {
+            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_69_kinds[i]->unit_type);
+            setup->enemy_data[i].unit_kind_params = pit_floor_69_kinds[i];
+           }
+           break;
+        case 78:
+           pit_floor_79_kinds[1] = GetUnitKindById(BattleUnitType::BONETAIL);
+           pit_floor_79_kinds[0] = GetUnitKindById(BattleUnitType::GLOOMTAIL);
+           setup->enemy_data[0].position.z -= 20;
+           setup->enemy_data[0].position.x -= 50;
+           setup->num_enemies = 2;
+           for (int32_t i = 0; i < setup->num_enemies; i++)
+           {
+            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_79_kinds[i]->unit_type);
+            setup->enemy_data[i].unit_kind_params = pit_floor_79_kinds[i];
+           }
+           break;
+        case 84:
+           pit_floor_85_kinds[0] = GetUnitKindById(BattleUnitType::DOOPLISS_CH_8);
+           setup->num_enemies = 1;
+           for (int32_t i = 0; i < setup->num_enemies; i++)
+           {
+            setup->enemy_data[i].position.y = GetEnemyYPosition(pit_floor_85_kinds[i]->unit_type);
+            setup->enemy_data[i].unit_kind_params = pit_floor_85_kinds[i];
+            //setup->enemy_data[i].position.x += 50;
            }
            break;
         

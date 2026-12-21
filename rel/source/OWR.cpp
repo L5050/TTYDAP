@@ -2699,6 +2699,9 @@ namespace mod::owr
             { 
               switch (unit->true_kind)
               {
+              case BattleUnitType::LORD_CRUMP_PROLOGUE:
+                setUnitHP(unit, 5);
+                break;
               case BattleUnitType::ATOMIC_BOO:
                 setUnitHP(unit, unit->max_hp * 3);
                 break;
